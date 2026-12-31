@@ -1,0 +1,74 @@
+---
+/** The recorded tour. It plays by itself, unless somebody prefers less movement. */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<figure class="tour not-content">
+  <video src={`${base}/demo.mp4`} poster={`${base}/demo.jpg`} width="1280" height="800" muted loop playsinline preload="metadata"
+    aria-label="Three questions with their answers. Each time, a white liquid turns into what the voice is talking about. Two tracks below show when the voice talks and when the director works."></video>
+  <figcaption>
+    <span>Three scripted questions, drawn by the app’s real renderer. The tracks show who is at work.</span>
+    <button type="button">Play</button>
+  </figcaption>
+</figure>
+
+<style>
+  .tour {
+    margin: 0 0 3rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--night);
+    color: #d7ddf0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  button {
+    flex: none;
+    min-width: 5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 2rem;
+    background: var(--night-deep);
+    color: var(--porcelain);
+    font: 700 0.875rem/1.2 var(--display);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--director);
+    color: var(--night-deep);
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--cue);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  for (const tour of document.querySelectorAll<HTMLElement>('.tour')) {
+    const video = tour.querySelector('video')!, button = tour.querySelector('button')!;
+    const name = () => {
+      button.textContent = video.paused ? 'Play' : 'Pause';
+    };
+    video.addEventListener('play', name);
+    video.addEventListener('pause', name);
+    button.addEventListener('click', () => void (video.paused ? video.play() : video.pause()));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => undefined);
+  }
+</script>

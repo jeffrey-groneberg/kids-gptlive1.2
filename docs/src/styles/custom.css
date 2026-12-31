@@ -1,0 +1,72 @@
+/* The colours come from the app: its night-blue wall, the white liquid, the director's blue and the yellow of a cue word. */
+:root {
+  --night: #26335f;
+  --night-deep: #1b2547;
+  --porcelain: #ffffff;
+  --director: #6ea0ff;
+  --cue: #ffbf3a;
+  --display: 'Andika', var(--sl-font-system);
+
+  --sl-color-accent-low: #1d2b5c;
+  --sl-color-accent: #4d78e6;
+  --sl-color-accent-high: #c4d5ff;
+  --sl-color-gray-5: #333e66;
+  --sl-color-gray-6: #1f2849;
+  --sl-color-gray-7: #171e39;
+  --sl-color-black: #11172c;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe5ff;
+  --sl-color-accent: #2c55c9;
+  --sl-color-accent-high: #1b2f6e;
+  --sl-color-white: #161c33;
+  --sl-color-gray-1: #232b48;
+  --sl-color-gray-2: #333c5e;
+  --sl-color-gray-3: #55607f;
+  --sl-color-gray-4: #8691b0;
+  --sl-color-gray-5: #c0c8de;
+  --sl-color-gray-6: #e9edf8;
+  --sl-color-gray-7: #f4f6fc;
+  --sl-color-black: #ffffff;
+}
+
+.site-title,
+h1,
+h2,
+h3,
+.card .title,
+.sl-link-card .title {
+  font-family: var(--display);
+}
+
+.hero {
+  padding-block: 2.5rem 1.5rem;
+}
+
+.hero h1 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.hero .tagline {
+  text-wrap: pretty;
+}
+
+.card {
+  border-radius: 0.5rem;
+}
+
+.for-ears {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Without icons, only their dividing line would be left in the header. */
+.social-icons:not(:has(a)) {
+  display: none;
+}

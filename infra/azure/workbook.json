@@ -1,0 +1,158 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "# Sessions and costs\n\nOne talk is one session and one trace. Costs are estimates in euro cents, made from the public price list. What counts is the invoice.\n\n**Nothing that somebody has said is in here**, only times, tokens, costs and names of models."
+      },
+      "name": "intro"
+    },
+    {
+      "type": 9,
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "style": "pills",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "parameters": [
+          {
+            "id": "8f0c1c43-6a3e-4c1c-9d5f-0f5f3f0a7a01",
+            "version": "KqlParameterItem/1.0",
+            "name": "Range",
+            "label": "Time",
+            "type": 4,
+            "isRequired": true,
+            "value": {
+              "durationMs": 86400000
+            },
+            "typeSettings": {
+              "selectableValues": [
+                {
+                  "durationMs": 3600000
+                },
+                {
+                  "durationMs": 14400000
+                },
+                {
+                  "durationMs": 86400000
+                },
+                {
+                  "durationMs": 604800000
+                },
+                {
+                  "durationMs": 2592000000
+                }
+              ],
+              "allowCustom": true
+            }
+          }
+        ]
+      },
+      "name": "parameters"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "dependencies\n| where isnotempty(session_Id)\n| extend Cents = todouble(customDimensions[\"assist.cost_cents\"]), Ended = datetime_add(\"millisecond\", tolong(duration), timestamp)\n| summarize Started = min(timestamp), Ended = max(Ended), Questions = countif(name == \"question\"), Voice = sumif(Cents, name == \"voice\"), Scenes = sumif(Cents, name == \"scene\"), Total = sum(Cents) by Session = session_Id\n| project Started, Minutes = round((Ended - Started) / 1m, 1), Questions, [\"Voice (ct)\"] = round(Voice, 2), [\"Scenes (ct)\"] = round(Scenes, 2), [\"Everything else (ct)\"] = round(Total - Voice - Scenes, 2), [\"Total (ct)\"] = round(Total, 2), Session\n| order by Started desc",
+        "size": 0,
+        "title": "Sessions: choose a row to see what happened in it",
+        "timeContextFromParameter": "Range",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table",
+        "exportFieldName": "Session",
+        "exportParameterName": "Session",
+        "noDataMessage": "Nobody has talked in this time, or the first traces are still on their way. That takes about five minutes.",
+        "exportDefaultValue": "none",
+        "gridSettings": {
+          "filter": true
+        }
+      },
+      "name": "sessions"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "let calls = dependencies\n| where session_Id == \"{Session}\"\n| extend Question = tolong(customDimensions[\"assist.question\"]), Cents = todouble(customDimensions[\"assist.cost_cents\"]);\ncalls\n| where name in (\"greeting\", \"question\", \"closing\")\n| join kind=leftouter (calls | where isnotnull(Cents) | summarize Calls = count(), Cents = sum(Cents) by Question) on Question\n| project timestamp, Part = name, Question, [\"First sound after (s)\"] = round(todouble(customDimensions[\"assist.answer.wait_ms\"]) / 1000, 1), [\"First picture on the display after (s)\"] = round(todouble(customDimensions[\"assist.display.first_picture_ms\"]) / 1000, 1), [\"Took (s)\"] = round(duration / 1000, 1), Calls, [\"Costs without the voice (ct)\"] = round(Cents1, 2)\n| order by timestamp asc",
+        "size": 0,
+        "title": "The chosen session: its questions",
+        "timeContextFromParameter": "Range",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "conditionalVisibility": {
+        "parameterName": "Session",
+        "comparison": "isNotEqualTo",
+        "value": "none"
+      },
+      "name": "questions"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "dependencies\n| where session_Id == \"{Session}\" and isnotempty(target)\n| project timestamp, Question = tolong(customDimensions[\"assist.question\"]), Step = name, Service = target, [\"Took (s)\"] = round(duration / 1000, 2), [\"First piece after (s)\"] = round(todouble(customDimensions[\"assist.first_piece_ms\"]) / 1000, 2), [\"Tokens in\"] = tolong(customDimensions[\"gen_ai.usage.input_tokens\"]), [\"of them cached\"] = tolong(customDimensions[\"gen_ai.usage.cache_read.input_tokens\"]), [\"Tokens out\"] = tolong(customDimensions[\"gen_ai.usage.output_tokens\"]), [\"Costs (ct)\"] = round(todouble(customDimensions[\"assist.cost_cents\"]), 4), Worked = success, Problem = tostring(customDimensions[\"assist.error\"])\n| order by timestamp asc",
+        "size": 0,
+        "title": "The chosen session: every call to a model or service",
+        "timeContextFromParameter": "Range",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "conditionalVisibility": {
+        "parameterName": "Session",
+        "comparison": "isNotEqualTo",
+        "value": "none"
+      },
+      "name": "calls"
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "**The same session as one timeline:** open Application Insights, choose **Search**, paste the session ID and open the result **session**. The voice is one long bar, and everything that the director and the helpers do runs below it at the same time."
+      },
+      "conditionalVisibility": {
+        "parameterName": "Session",
+        "comparison": "isNotEqualTo",
+        "value": "none"
+      },
+      "name": "timeline"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "dependencies\n| extend Cents = todouble(customDimensions[\"assist.cost_cents\"])\n| where Cents > 0\n| summarize Cents = sum(Cents) by bin(timestamp, {Range:grain}), name",
+        "size": 0,
+        "title": "Costs by step (ct)",
+        "timeContextFromParameter": "Range",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "barchart"
+      },
+      "name": "costs-by-step"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "dependencies\n| extend Cents = todouble(customDimensions[\"assist.cost_cents\"])\n| where isnotnull(Cents)\n| summarize Calls = count(), Failed = countif(success == false), [\"Usually took (s)\"] = round(percentile(duration, 50) / 1000, 2), [\"Slowest 5 % took (s)\"] = round(percentile(duration, 95) / 1000, 2), [\"Tokens in\"] = sum(tolong(customDimensions[\"gen_ai.usage.input_tokens\"])), [\"of them cached\"] = sum(tolong(customDimensions[\"gen_ai.usage.cache_read.input_tokens\"])), [\"Tokens out\"] = sum(tolong(customDimensions[\"gen_ai.usage.output_tokens\"])), [\"Costs (ct)\"] = round(sum(Cents), 2) by Service = target, Step = name\n| order by [\"Costs (ct)\"] desc",
+        "size": 0,
+        "title": "Costs by model and step",
+        "timeContextFromParameter": "Range",
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "name": "costs-by-model"
+    }
+  ],
+  "fallbackResourceIds": [
+    "{{application-insights}}"
+  ],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

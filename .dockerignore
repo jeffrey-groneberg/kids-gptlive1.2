@@ -1,0 +1,11 @@
+# Only what the image needs. Everything else, such as .azure and .env, never leaves this computer.
+*
+!mvnw
+!.mvn
+!pom.xml
+!app/pom.xml
+!app/src
+!tests/app/pom.xml
+!web
+web/node_modules
+web/dist

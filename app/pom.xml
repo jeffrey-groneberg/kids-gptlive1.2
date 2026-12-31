@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>de.jeffrey-groneberg</groupId>
+    <artifactId>kids-gptlive-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>kids-gptlive</artifactId>
+  <name>Kids GPT Live</name>
+  <description>A voice assistant that shows what it talks about. The server and the page that it delivers. Its tests are in the module tests/app.</description>
+
+  <dependencies>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-websocket</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-flyway</artifactId></dependency>
+    <!-- On your computer: one SQLite file, no database server to look after. -->
+    <dependency><groupId>org.hibernate.orm</groupId><artifactId>hibernate-community-dialects</artifactId></dependency>
+    <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId></dependency>
+    <!-- Signs in to Azure without keys and passwords: to the models, and to PostgreSQL. -->
+    <dependency><groupId>com.azure.spring</groupId><artifactId>spring-cloud-azure-starter-jdbc-postgresql</artifactId></dependency>
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-database-postgresql</artifactId></dependency>
+    <!-- OpenTelemetry, and the way to Application Insights. See the package telemetry. -->
+    <dependency><groupId>com.azure</groupId><artifactId>azure-monitor-opentelemetry-autoconfigure</artifactId><version>1.8.0</version></dependency>
+    <!-- The harness of the agent. Its native part is a separate file for each operating system, see the profiles. -->
+    <dependency><groupId>com.microsoft</groupId><artifactId>copilot-sdk</artifactId><version>${copilot.version}</version></dependency>
+    <dependency>
+      <groupId>com.microsoft</groupId><artifactId>copilot-sdk-runtime</artifactId><version>${copilot.version}</version>
+      <classifier>${copilot.platform}</classifier><scope>runtime</scope>
+    </dependency>
+    <!-- Draws the QR code that opens the camera page on a phone. -->
+    <dependency><groupId>com.google.zxing</groupId><artifactId>core</artifactId><version>3.6.0</version></dependency>
+  </dependencies>
+
+  <build>
+    <finalName>kids-gptlive</finalName>
+    <plugins>
+      <plugin>
+        <!-- The page is built before, with "npm run build" in the folder web. -->
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>page</id>
+            <phase>process-resources</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
+              <resources><resource><directory>../web/dist</directory></resource></resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- Otherwise a forgotten page would only be noticed in the browser. -->
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>page</id>
+            <phase>prepare-package</phase>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <!-- Not "requireFilesExist": that one also fails for a file that is there, if its path contains ".." or a link. -->
+                <requireFilesSize>
+                  <message>The page is missing. Build it first: "npm --prefix web ci" and then "npm --prefix web run build".</message>
+                  <files><file>${project.basedir}/../web/dist/index.html</file></files>
+                  <minsize>1</minsize>
+                  <maxsize>100000</maxsize>
+                </requireFilesSize>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
+        <!-- The runnable file gets a name of its own, because the tests need the ordinary one with our classes. -->
+        <configuration><classifier>exec</classifier></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

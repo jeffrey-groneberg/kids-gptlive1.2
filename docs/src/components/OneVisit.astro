@@ -1,0 +1,146 @@
+---
+/** A real eval from beginning to end: what the child says, what can be seen, and what both graders think of it. */
+import brain from '../assets/visit-1.jpg';
+import morning from '../assets/visit-2.jpg';
+import energy from '../assets/visit-3.jpg';
+import growing from '../assets/visit-4.jpg';
+
+const moments = [
+  {picture: brain, time: '2.9 s', asks: 'Why do I have to sleep?', says: 'Sleep helps your body and your brain rest. Then you can grow, learn, and play.', alt: 'A child sleeps in a blue bed. A magnifying glass shows the brain in its head.'},
+  {picture: morning, time: '13.1 s', asks: 'Why?', says: 'Because your body gets tired after a busy day. Sleep helps it feel strong for tomorrow.', alt: 'The child stands above the bed with raised arms, next to a ball.'},
+  {picture: energy, time: '22.1 s', asks: 'And why?', says: 'Because playing all day uses up your energy. Sleep helps fill it back up.', alt: 'The child stands next to a glass with the label “Energy”, which is almost empty.'},
+  {picture: growing, time: '30.6 s', asks: 'But why?', says: 'Because your body is still growing. It needs quiet rest to do its growing work.', alt: 'The child sleeps under the moon. Above it a flower grows, with the words “Little by little”.'},
+];
+const verdicts = [
+  {name: 'good-friend', does: 'has read the transcript', grade: 2, says: 'Blubb stays friendly and on topic through all the follow-up questions. The answers are short, the pictures fit, and the final reply gives the child another reason to sleep: rest helps the body grow.'},
+  {name: 'good-picture', does: 'has watched the film', grade: 3, says: 'The energy meter drops from nearly full to nearly empty while Blubb says sleep fills it back up. The child stays upright and the bed is empty, so the picture shows energy running out but never shows it returning.'},
+];
+---
+
+<figure class="visit not-content">
+  <ol>
+    {moments.map(({picture, time, asks, says, alt}) => (
+      <li>
+        <img src={picture.src} width={picture.width} height={picture.height} alt={alt} loading="lazy" />
+        <p class="child"><b>Child</b> <time>{time}</time><br /><span>{asks}</span></p>
+        <p><b>Blubb</b><br /><span>{says}</span></p>
+      </li>
+    ))}
+  </ol>
+  <div class="verdicts">
+    {verdicts.map(({name, does, grade, says}) => (
+      <blockquote>
+        <p class="grade">{grade}</p>
+        <div><p><code>{name}</code> {does}:</p><p>“{says}”</p></div>
+      </blockquote>
+    ))}
+  </div>
+  <figcaption>A real visit with the real models. Look at the third picture: the second grader has found a mistake there that no test could find.</figcaption>
+</figure>
+
+<style>
+  .visit {
+    margin: 1.5rem 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--porcelain);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  li p {
+    margin: 0;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  li p:last-child {
+    padding: 0 0.875rem 1rem;
+  }
+
+  b {
+    color: var(--director);
+  }
+
+  .child b {
+    color: var(--cue);
+  }
+
+  li span {
+    font-family: var(--display);
+    font-weight: 700;
+  }
+
+  time {
+    color: #aab4d6;
+    font-size: 0.8125rem;
+  }
+
+  .verdicts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--night-deep);
+  }
+
+  blockquote {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.125rem 1.25rem;
+    border: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  blockquote p {
+    margin: 0;
+  }
+
+  .grade {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--cue);
+    border-radius: 50%;
+    color: var(--cue);
+    font: 700 1.375rem/2.5rem var(--display);
+    text-align: center;
+  }
+
+  code {
+    font-size: 0.8125rem;
+  }
+
+  figcaption {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid #34406f;
+    background: var(--night-deep);
+    color: #c3cbe6;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 46rem) {
+    ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .verdicts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

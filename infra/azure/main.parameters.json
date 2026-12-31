@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {
+      "value": "${AZURE_ENV_NAME}"
+    },
+    "location": {
+      "value": "${AZURE_LOCATION}"
+    },
+    "databaseLocation": {
+      "value": "${DATABASE_LOCATION=swedencentral}"
+    },
+    "allowedUsers": {
+      "value": "${ALLOWED_USERS=}"
+    },
+    "hostApp": {
+      "value": "${HOST_APP=true}"
+    },
+    "directorCapacity": {
+      "value": "${DIRECTOR_CAPACITY=300}"
+    },
+    "helperCapacity": {
+      "value": "${HELPER_CAPACITY=100}"
+    },
+    "painterInEu": {
+      "value": "${PAINTER_IN_EU=false}"
+    },
+    "painterCapacity": {
+      "value": "${PAINTER_CAPACITY=4}"
+    },
+    "appImage": {
+      "value": "${SERVICE_APP_IMAGE_NAME=}"
+    }
+  }
+}

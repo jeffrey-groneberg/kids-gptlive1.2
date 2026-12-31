@@ -1,0 +1,83 @@
+---
+/** Where the points of a shape are measured: from the middle of the thing, not of the picture. */
+import axolotl from '../assets/axolotl.png';
+
+// The outline in the picture: its middle, and half of its longer side.
+const X = 258, Y = 242, HALF = 238;
+const points = [
+  {name: 'eye', x: -0.761, y: 0.126, dy: -14, anchor: 'middle'},
+  {name: 'mouth', x: -0.891, y: 0.017, dy: 30, anchor: 'start'},
+  {name: 'gills', x: -0.218, y: 0.176, dx: 14, dy: 5, anchor: 'start'},
+  {name: 'tail', x: 0.723, y: 0.084, dy: -14, anchor: 'middle'},
+].map(point => ({...point, px: X + point.x * HALF, py: Y - point.y * HALF}));
+---
+
+<figure class="points not-content">
+  <svg viewBox="0 84 512 316" role="img" aria-label="An axolotl of white porcelain. Its middle is 0/0. The longer side goes from -1 on the left to 1 on the right, and y points up. The eye is at -0.76 and 0.13, the tail at 0.72 and 0.08.">
+    <image href={axolotl.src} width="512" height="512" />
+    <g class="axes">
+      <path d={`M${X - HALF} ${Y}H${X + HALF}M${X} ${Y - 128}V${Y + 128}`} />
+      <text x={X - HALF + 2} y={Y + 128}>−1</text>
+      <text x={X + HALF - 2} y={Y + 128} text-anchor="end">1</text>
+      <text x={X + 9} y={Y + 126}>0 / 0</text>
+      <path d={`M${X - HALF} ${Y + 92}v18M${X + HALF} ${Y + 92}v18`} />
+    </g>
+    {points.map(({name, px, py, dx = 0, dy, anchor}) => (
+      <g>
+        <circle cx={px} cy={py} r="6" />
+        <text x={px + dx} y={py + dy} text-anchor={anchor}>{name}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>The middle of the thing is 0/0, not the middle of the picture. Its longer side goes from −1 to 1, and y points up.</figcaption>
+</figure>
+
+<style>
+  .points {
+    margin: 1.5rem 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--porcelain);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  text {
+    fill: var(--cue);
+    font: 700 17px var(--display);
+    paint-order: stroke;
+    stroke: var(--night);
+    stroke-width: 5px;
+  }
+
+  circle {
+    fill: var(--cue);
+    stroke: var(--night);
+    stroke-width: 3px;
+  }
+
+  .axes path {
+    fill: none;
+    stroke: var(--director);
+    stroke-dasharray: 5 5;
+    stroke-width: 2px;
+  }
+
+  .axes text {
+    fill: var(--director);
+    font-size: 15px;
+  }
+
+  figcaption {
+    padding: 0.75rem 1.25rem;
+    background: var(--night-deep);
+    color: #c3cbe6;
+    font-size: 0.8125rem;
+  }
+</style>

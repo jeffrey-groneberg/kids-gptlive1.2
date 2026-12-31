@@ -1,0 +1,129 @@
+---
+/** The two ways in which a model gets something to do. They look alike from the outside, but they begin in different places. */
+const calls = [
+  {
+    title: 'A tool call: the voice asks for help',
+    steps: [
+      {who: 'Child', text: '“Paint me a dragon!”', kind: 'child'},
+      {who: 'Voice', text: 'Notices that it can’t paint, and hands over', kind: 'voice'},
+      {who: 'Agent', text: 'Picks one of three tools', kind: 'helper'},
+      {who: 'Tool', text: 'Paints, searches or finds a photo', kind: 'helper'},
+      {who: 'Voice', text: 'Tells the result', kind: 'voice'},
+    ],
+    note: 'It happens only when somebody wants something that the voice can’t do alone.',
+  },
+  {
+    title: 'The director: the app asks',
+    steps: [
+      {who: 'Child', text: '“Why are there day and night?”', kind: 'child'},
+      {who: 'App', text: 'Notices that a sentence is complete', kind: 'helper'},
+      {who: 'Director', text: 'Writes a script', kind: 'director'},
+      {who: 'Screen', text: 'Shows each part on its word', kind: 'director'},
+    ],
+    note: 'It happens after every sentence. The voice isn’t part of it: it’s already answering.',
+  },
+];
+---
+
+<div class="calls not-content">
+  {calls.map(call => (
+    <section>
+      <h3>{call.title}</h3>
+      <ol>
+        {call.steps.map(step => <li class={step.kind}><b>{step.who}</b><span>{step.text}</span></li>)}
+      </ol>
+      <p>{call.note}</p>
+    </section>
+  ))}
+</div>
+
+<style>
+  .calls {
+    container-type: inline-size;
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: var(--night);
+    color: var(--porcelain);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  h3 {
+    margin: 0 0 0.625rem;
+    color: inherit;
+    font-size: 1.125rem;
+  }
+
+  ol {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    flex: 1;
+    padding: 0.625rem 0.75rem 0.75rem;
+    border-radius: 0.6rem;
+    background: rgb(255 255 255 / 10%);
+  }
+
+  li + li::before {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    left: -1.5rem;
+    width: 1.5rem;
+    color: var(--porcelain);
+    text-align: center;
+    translate: 0 -50%;
+  }
+
+  li b,
+  li span {
+    display: block;
+  }
+
+  li b {
+    font: 700 1rem/1.4 var(--display);
+  }
+
+  .child {
+    background: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%);
+  }
+
+  .voice {
+    background: var(--porcelain);
+    color: var(--night);
+  }
+
+  .director {
+    background: #3f63b8;
+  }
+
+  p {
+    margin: 0.625rem 0 0;
+    color: #d7ddf0;
+  }
+
+  @container (max-width: 38rem) {
+    ol {
+      flex-direction: column;
+    }
+
+    li + li::before {
+      content: '↓';
+      top: -1.5rem;
+      left: 50%;
+      height: 1.5rem;
+      line-height: 1.5rem;
+      translate: -50%;
+    }
+  }
+</style>

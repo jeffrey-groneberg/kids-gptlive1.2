@@ -1,0 +1,38 @@
+# Suggests newer versions once a month, as pull requests. The workflow Build tests each of them.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # The Azure starter only accepts certain versions of Spring Boot, so both change together.
+      spring-and-azure:
+        patterns: ["org.springframework.boot:*", "com.azure:*", "com.azure.spring:*"]
+      everything-else:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories: ["/web", "/docs", "/tests/page", "/evals"]
+    schedule:
+      interval: monthly
+    # A bad package is usually found within days, so new versions wait for two weeks.
+    cooldown:
+      default-days: 14
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # A new major version of Java or Node changes more than the image, so a person decides about it.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

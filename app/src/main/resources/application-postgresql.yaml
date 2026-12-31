@@ -1,0 +1,18 @@
+# PostgreSQL in place of the SQLite file. App Service switches this on with SPRING_PROFILES_ACTIVE, see infra/azure/app-service.bicep.
+spring:
+  datasource:
+    # Java already knows who signs the certificates of Azure, so the app can check that it talks to the right server.
+    url: jdbc:postgresql://${DATABASE_HOST}/${DATABASE_NAME}?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory
+    username: ${DATABASE_USER}
+    azure:
+      # There is no password: the app signs in with its managed identity.
+      passwordless-enabled: true
+    hikari:
+      maximum-pool-size: 5
+  flyway:
+    placeholders:
+      counter: BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+logging:
+  level:
+    # Here it is always the same identity, and every connection to the database would write three lines about it.
+    com.azure.identity: warn

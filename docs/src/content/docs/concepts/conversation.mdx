@@ -1,0 +1,117 @@
+---
+title: How a conversation flows
+description: The way of a sentence from the microphone to the answer, how speech is checked before it's heard, and what happens when a child interrupts.
+---
+
+import ToolCall from '../../../components/ToolCall.astro';
+
+The browser only records and plays. Everything that decides about the conversation happens in the app, because a sentence has to pass a check before a child hears it.
+
+## From the question to the answer
+
+1. **The browser records.** It uses its own echo cancellation, so the assistant doesn’t hear itself. The sound goes to the app over a WebSocket, 24 kHz in mono.
+2. **The app passes it on** to GPT-Live-1.2 over a second WebSocket.
+3. **GPT-Live answers** with two separate streams: the sound, and the words in it.
+4. **The speech gate** holds the sound until its words are checked.
+5. **The browser plays it**, with the words as subtitles.
+
+At the same time the app writes both sides down. After every sentence of the child, this text goes to [the director](./two-models.mdx), who decides about the picture.
+
+:::note[Why not WebRTC?]
+For most browser apps, Microsoft Learn recommends [WebRTC with a sideband connection](https://learn.microsoft.com/azure/foundry/openai/how-to/gpt-live-webrtc), because the sound takes the shortest way. The app’s server could then only watch while the child already hears the sentence. This showcase checks first and accepts the detour for it.
+:::
+
+## Checked before it’s heard
+
+A check costs time, and a conversation has none to spare. What helps is that GPT-Live sends the words earlier than their sound. While building the app we measured 0.2 seconds at the beginning of an answer and up to 1.8 seconds later on.
+
+| Check | What it does | Takes about |
+| --- | --- | --- |
+| Fast | Azure AI Content Safety rates the words | 0.1 seconds |
+| If the fast check isn’t sure | GPT-6 Luna reads the sentence and decides by its meaning. A cat that tells you something with its tail is harmless, even if single words sound suspicious in German | 1 second |
+| For children, after every sentence | GPT-6 Luna reads the answer so far together with the question. If something is wrong, the voice stops in the middle | 1 second |
+
+The rule in the gate is simple: **a piece of sound is played when all words that arrived before it are approved.** Usually the fast check is done before the sound arrives, so nobody notices it. If the fast check can’t be done at all, the answer isn’t played. The check after every sentence comes on top: if GPT-6 Luna doesn’t answer, it’s skipped.
+
+The voice always says why it stopped, for example that something is too scary. If possible, it then tries again in other words.
+
+These checks make a bad sentence less likely. They [can’t rule it out](../operate/privacy-and-limits.md).
+
+### The filter in Foundry
+
+Foundry filters by itself, too: what the GPT models read and what they write. Its default setting also stops harmless answers. We asked 16 questions as children do, six times each and in German. 28 of the 96 answers didn’t get through, among them every one about a hunting Tyrannosaurus and about the tail of a peacock. If this happens to the voice, GPT-Live ends its whole session.
+
+So the template brings its own filter, in `infra/azure/foundry.bicep`. For violence and sexual content, it only blocks what Foundry rates as **high**, and the same questions only failed once. The doubtful cases go to the checks above, which understand the sentence. Everything else stays as strict as in the default: an attempt to talk a model out of its rules is still blocked. Every customer [can change these thresholds](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/content-filters). Only turning a filter off needs an approval by Microsoft.
+
+The policy is called `family` and builds on `Microsoft.DefaultV2`. The template gives it to GPT-Live, GPT-6.2 Sol and GPT-6 Luna. Neither painter gets it, `MAI-Image-2.7-Flash` or `MAI-Image-2.6-Flash`: during a conversation, the app checks every painted picture and every new sculpture with Azure AI Content Safety before anybody sees it.
+
+## Taking turns with a child
+
+GPT-Live decides when it’s its turn. Children make that hard: they pause in the middle of a sentence, talk over the answer and change their minds. The app adds a few rules.
+
+| What happens | What the app does |
+| --- | --- |
+| The child pauses in the middle of a sentence | If GPT-Live answers too early and the child goes on, the answer waits. A model reads whether it still fits. If not, nobody hears it. After words like “how” or “and”, the app knows without a model that more will come |
+| The child talks over the answer | After about a second the voice stops, together with the sound that is already on its way. After a clear “stop”, it stops as soon as the word has been recognized |
+| Somebody says “mhm” or coughs | The voice goes on, a little more quietly |
+| “No, stop, a dragon instead!” | GPT-6 Luna reads what is still wanted. Pictures and searches that nobody wants any more are called off |
+| Somebody touches the drop | Silence until someone speaks again |
+
+## When the voice needs help
+
+GPT-Live can’t paint, and it doesn’t know tomorrow’s weather. For such wishes it [hands the task over](https://learn.microsoft.com/azure/foundry/openai/how-to/gpt-live-delegation) and goes on talking. This is one example from beginning to end:
+
+<ToolCall />
+
+### The three tools
+
+The agent runs in the app with the Microsoft Copilot SDK and GPT-6 Luna. It decides whether it needs a tool, which one, and what goes into the fields. Everything else the SDK could do by itself, such as reading files or running commands, is turned off.
+
+| Tool | Fields | What the app does | What the agent gets back |
+| --- | --- | --- | --- |
+| `paint` | A title, an exact description, and whether it replaces the last picture | Checks the wish, paints in the background, checks the picture and shows it | At once: painting has begun |
+| `search_web` | One short question, without names or personal details | Checks the question, searches, checks the result twice | After some seconds: what was found |
+| `show_photo` | A word for the encyclopedia, and what should be seen | Looks through an encyclopedia in simple language: [Simple English Wikipedia](https://simple.wikipedia.org), or [Klexikon](https://klexikon.zum.de) for German. Checks up to six photos and shows the best one | After some seconds: what the photo shows |
+
+If parents turn off the web, the agent only has `paint`. If a tool fails or a wish is refused, the agent gets the reason in words, so that the voice can tell it and suggest something else.
+
+Sums and difficult questions also go to the agent. It then answers without any tool.
+
+### How the app talks to the voice
+
+The app has three ways to tell GPT-Live something. The difference is what the voice does with it:
+
+| Event | What the voice does | The app uses it for |
+| --- | --- | --- |
+| `session.commentary.append` | Says it in its own words | The agent’s answer, or that a picture is finished |
+| `session.thinking.append` | Knows it, but says nothing | What is on the screen now, what time it is, what a photo shows |
+| `session.instructions.append` | Behaves differently from now on | Being quiet, or why an answer was stopped |
+
+### Why the app does this itself
+
+GPT-Live also offers [Responses delegation](https://learn.microsoft.com/azure/foundry/openai/how-to/gpt-live-delegation#choose-a-delegation-mode). It then calls a model with tools by itself, and Microsoft Learn recommends starting with it. This showcase uses client delegation, which is more work, for three reasons:
+
+- **Results are checked** before the voice gets them.
+- **The app chooses what the agent knows.** GPT-Live says only that it needs help, not with what.
+- **The director gets the answer, too**, so that it can show what the agent has found.
+
+### If nobody wants it any more
+
+Children change their minds. When somebody says “no, a unicorn instead!”, GPT-6 Luna reads which tasks are still wanted. The app calls off the others and tells the voice not to mention them again.
+
+## When something goes wrong
+
+- **The connection to GPT-Live breaks.** The app connects again and tells the model what was said so far. After three attempts within a minute it ends the conversation with a message on the screen.
+- **Nobody speaks.** After 45 seconds the conversation ends, because GPT-Live also costs money while it’s quiet.
+- **The daily limit is reached.** The voice announces it a little earlier. Nobody is cut off in the middle of a sentence.
+- **A child says something serious**, for example that someone hurts them. The voice stops and plays a fixed, recorded answer that suggests talking to a trusted adult, and a note appears in the parents’ area. That shows an idea. It’s no substitute for real help.
+
+## Where to find it in the code
+
+| Class | What it does |
+| --- | --- |
+| `FoundryVoiceModel` | Speaks the protocol of GPT-Live |
+| `RunningTalk` | One conversation. All events pass through a single queue, so nothing happens at the same time by accident |
+| `SpeechGate` | Decides which sound may be played. Knows no network and no model, so it’s easy to test |
+| `Dialog` | Joins the single words into sentences |
+| `CopilotTalkAgent` | The agent with its three tools |

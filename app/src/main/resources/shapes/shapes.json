@@ -1,0 +1,6878 @@
+[
+ {
+  "id": "elephant",
+  "look": "an elephant in side view, trunk raised, big ear",
+  "seen": "Standing in side view, facing left, trunk raised",
+  "points": {
+   "trunk": [
+    -0.913,
+    0.449
+   ],
+   "eye": [
+    -0.527,
+    0.294
+   ],
+   "ear": [
+    -0.046,
+    0.208
+   ],
+   "tusk": [
+    -0.744,
+    0.03
+   ],
+   "front leg": [
+    -0.071,
+    -0.483
+   ],
+   "tail": [
+    0.939,
+    -0.224
+   ]
+  }
+ },
+ {
+  "id": "whale",
+  "look": "a whale in side view, curved body, tail fluke up",
+  "seen": "Side view, faces left, body curved, tail up",
+  "points": {
+   "mouth": [
+    -0.781,
+    0.005
+   ],
+   "eye": [
+    -0.5,
+    -0.059
+   ],
+   "flipper": [
+    -0.121,
+    -0.442
+   ],
+   "dorsal fin": [
+    0.252,
+    0.138
+   ],
+   "tail fluke": [
+    0.723,
+    0.525
+   ]
+  }
+ },
+ {
+  "id": "shark",
+  "look": "a friendly shark in side view, large dorsal fin",
+  "seen": "Side view, swimming left, smiling, tall dorsal fin",
+  "points": {
+   "eye": [
+    -0.698,
+    -0.072
+   ],
+   "mouth": [
+    -0.719,
+    -0.253
+   ],
+   "gills": [
+    -0.376,
+    -0.147
+   ],
+   "dorsal fin": [
+    -0.147,
+    0.404
+   ],
+   "side fin": [
+    -0.168,
+    -0.404
+   ],
+   "tail fin": [
+    0.751,
+    -0.149
+   ]
+  }
+ },
+ {
+  "id": "dolphin",
+  "look": "a leaping dolphin in side view",
+  "seen": "Side view, leaping upward, facing right, tail down",
+  "points": {
+   "eye": [
+    0.506,
+    0.605
+   ],
+   "snout": [
+    0.851,
+    0.585
+   ],
+   "mouth": [
+    0.789,
+    0.568
+   ],
+   "dorsal fin": [
+    -0.298,
+    0.622
+   ],
+   "flipper": [
+    0.198,
+    0.171
+   ],
+   "tail": [
+    -0.792,
+    -0.622
+   ]
+  }
+ },
+ {
+  "id": "fish",
+  "look": "a round fish in side view with big fins",
+  "seen": "Round side view, facing left, tail spread wide",
+  "points": {
+   "eye": [
+    -0.665,
+    0.034
+   ],
+   "mouth": [
+    -0.883,
+    -0.081
+   ],
+   "top fin": [
+    -0.091,
+    0.71
+   ],
+   "side fin": [
+    -0.158,
+    -0.216
+   ],
+   "bottom fin": [
+    -0.233,
+    -0.73
+   ],
+   "tail fin": [
+    0.692,
+    -0.047
+   ]
+  }
+ },
+ {
+  "id": "octopus",
+  "look": "an octopus from the front, eight curled thick arms spread to both sides",
+  "seen": "Front view, faces viewer, eight curled arms spread sideways",
+  "points": {
+   "head": [
+    0.002,
+    0.396
+   ],
+   "left eye": [
+    -0.23,
+    0.079
+   ],
+   "right eye": [
+    0.234,
+    0.079
+   ],
+   "left arm": [
+    -0.631,
+    0.1
+   ],
+   "right arm": [
+    0.635,
+    0.1
+   ],
+   "suction cup": [
+    0.355,
+    -0.419
+   ]
+  }
+ },
+ {
+  "id": "turtle",
+  "look": "a turtle in side view, domed shell",
+  "seen": "Standing in side view, head extended to the right",
+  "points": {
+   "shell": [
+    -0.2,
+    0.24
+   ],
+   "eye": [
+    0.859,
+    0.125
+   ],
+   "neck": [
+    0.56,
+    -0.013
+   ],
+   "front leg": [
+    0.375,
+    -0.29
+   ],
+   "rear leg": [
+    -0.821,
+    -0.29
+   ],
+   "tail": [
+    -0.913,
+    -0.129
+   ]
+  }
+ },
+ {
+  "id": "penguin",
+  "look": "a penguin from the front, wings slightly spread",
+  "seen": "Standing, front view, facing viewer, wings slightly spread",
+  "points": {
+   "left eye": [
+    -0.226,
+    0.631
+   ],
+   "right eye": [
+    0.216,
+    0.626
+   ],
+   "beak": [
+    -0.002,
+    0.524
+   ],
+   "left wing": [
+    -0.725,
+    -0.044
+   ],
+   "right wing": [
+    0.726,
+    -0.044
+   ],
+   "belly": [
+    -0.002,
+    -0.247
+   ]
+  }
+ },
+ {
+  "id": "cat",
+  "look": "a sitting cat in side view, tail curled up",
+  "seen": "Sitting in side view, facing left, tail curled",
+  "points": {
+   "ear": [
+    -0.556,
+    0.848
+   ],
+   "eye": [
+    -0.816,
+    0.624
+   ],
+   "nose": [
+    -0.944,
+    0.544
+   ],
+   "front paw": [
+    -0.461,
+    -0.903
+   ],
+   "hind leg": [
+    0.194,
+    -0.591
+   ],
+   "tail": [
+    0.861,
+    -0.359
+   ]
+  }
+ },
+ {
+  "id": "dog",
+  "look": "a standing puppy in side view, tail up, floppy ear",
+  "seen": "Standing in side view, looks left, tail up",
+  "points": {
+   "eye": [
+    -0.717,
+    0.638
+   ],
+   "nose": [
+    -0.967,
+    0.557
+   ],
+   "floppy ear": [
+    -0.395,
+    0.514
+   ],
+   "tail": [
+    0.911,
+    0.365
+   ],
+   "front paw": [
+    -0.383,
+    -0.832
+   ],
+   "back paw": [
+    0.813,
+    -0.835
+   ]
+  }
+ },
+ {
+  "id": "horse",
+  "look": "a walking horse in side view",
+  "seen": "Side view, walking right with one foreleg raised",
+  "points": {
+   "eye": [
+    0.764,
+    0.622
+   ],
+   "ear": [
+    0.676,
+    0.784
+   ],
+   "mane": [
+    0.304,
+    0.525
+   ],
+   "muzzle": [
+    0.926,
+    0.408
+   ],
+   "tail": [
+    -0.808,
+    -0.142
+   ],
+   "raised hoof": [
+    0.907,
+    -0.678
+   ]
+  }
+ },
+ {
+  "id": "rabbit",
+  "look": "a sitting rabbit in side view with long upright ears",
+  "seen": "Sitting, side view, facing left, ears upright",
+  "points": {
+   "front ear": [
+    -0.049,
+    0.691
+   ],
+   "back ear": [
+    0.12,
+    0.76
+   ],
+   "eye": [
+    -0.337,
+    0.2
+   ],
+   "nose": [
+    -0.547,
+    0.103
+   ],
+   "front paw": [
+    -0.321,
+    -0.914
+   ],
+   "tail": [
+    0.508,
+    -0.733
+   ]
+  }
+ },
+ {
+  "id": "fox",
+  "look": "a sitting fox in side view with a bushy tail",
+  "seen": "Sitting in side view, facing left, bushy tail curled",
+  "points": {
+   "ear": [
+    -0.246,
+    0.801
+   ],
+   "eye": [
+    -0.466,
+    0.581
+   ],
+   "nose": [
+    -0.72,
+    0.48
+   ],
+   "front paw": [
+    -0.366,
+    -0.884
+   ],
+   "hind leg": [
+    0.262,
+    -0.388
+   ],
+   "tail": [
+    0.259,
+    -0.781
+   ]
+  }
+ },
+ {
+  "id": "bear",
+  "look": "a sitting bear from the front, round ears",
+  "seen": "Sitting, front view, looks toward the viewer",
+  "points": {
+   "left ear": [
+    -0.417,
+    0.834
+   ],
+   "right ear": [
+    0.417,
+    0.834
+   ],
+   "left eye": [
+    -0.209,
+    0.487
+   ],
+   "nose": [
+    0.0,
+    0.336
+   ],
+   "mouth": [
+    0.0,
+    0.185
+   ],
+   "right foot": [
+    0.463,
+    -0.765
+   ]
+  }
+ },
+ {
+  "id": "lion",
+  "look": "a standing lion in side view with a thick mane",
+  "seen": "Standing in side view, facing left, tail down",
+  "points": {
+   "eye": [
+    -0.808,
+    0.574
+   ],
+   "ear": [
+    -0.569,
+    0.68
+   ],
+   "mane": [
+    -0.578,
+    0.278
+   ],
+   "front paw": [
+    -0.545,
+    -0.781
+   ],
+   "hind paw": [
+    0.603,
+    -0.779
+   ],
+   "tail tuft": [
+    0.927,
+    -0.533
+   ]
+  }
+ },
+ {
+  "id": "giraffe",
+  "look": "a giraffe in side view with a long neck",
+  "seen": "Standing in side view, looking right, neck upright",
+  "points": {
+   "eye": [
+    0.377,
+    0.817
+   ],
+   "ear": [
+    0.239,
+    0.888
+   ],
+   "muzzle": [
+    0.532,
+    0.702
+   ],
+   "neck": [
+    0.13,
+    0.429
+   ],
+   "tail": [
+    -0.555,
+    -0.482
+   ],
+   "front hoof": [
+    0.048,
+    -0.963
+   ]
+  }
+ },
+ {
+  "id": "monkey",
+  "look": "a sitting monkey in side view with a curled tail",
+  "seen": "Sitting in side view, facing left, tail curled",
+  "points": {
+   "eye": [
+    -0.567,
+    0.719
+   ],
+   "ear": [
+    -0.292,
+    0.696
+   ],
+   "mouth": [
+    -0.677,
+    0.461
+   ],
+   "hand": [
+    -0.762,
+    -0.813
+   ],
+   "foot": [
+    -0.441,
+    -0.907
+   ],
+   "tail": [
+    0.75,
+    -0.541
+   ]
+  }
+ },
+ {
+  "id": "mouse",
+  "look": "a small mouse in side view with big round ears and a long tail",
+  "seen": "Side view, crouches facing left, tail curves upward",
+  "points": {
+   "nose": [
+    -0.967,
+    0.049
+   ],
+   "eye": [
+    -0.738,
+    0.156
+   ],
+   "ear": [
+    -0.338,
+    0.306
+   ],
+   "front paw": [
+    -0.501,
+    -0.444
+   ],
+   "hind paw": [
+    -0.057,
+    -0.456
+   ],
+   "tail": [
+    0.688,
+    -0.414
+   ]
+  }
+ },
+ {
+  "id": "frog",
+  "look": "a sitting frog in three-quarter front view with big eyes",
+  "seen": "Sitting, three-quarter front view, looking right",
+  "points": {
+   "near eye": [
+    -0.13,
+    0.725
+   ],
+   "far eye": [
+    0.595,
+    0.803
+   ],
+   "nostril": [
+    0.357,
+    0.575
+   ],
+   "mouth": [
+    0.279,
+    0.335
+   ],
+   "belly": [
+    0.159,
+    -0.306
+   ],
+   "front foot": [
+    -0.062,
+    -0.832
+   ]
+  }
+ },
+ {
+  "id": "snake",
+  "look": "a coiled snake with raised head in side view",
+  "seen": "Coiled, side view, raised head facing right",
+  "points": {
+   "eye": [
+    0.757,
+    0.833
+   ],
+   "mouth": [
+    0.791,
+    0.721
+   ],
+   "neck": [
+    0.53,
+    0.362
+   ],
+   "upper coil": [
+    -0.115,
+    -0.379
+   ],
+   "bottom coil": [
+    -0.109,
+    -0.728
+   ]
+  }
+ },
+ {
+  "id": "bird",
+  "look": "a flying bird in side view with raised wings",
+  "seen": "Side view, flying right with both wings raised",
+  "points": {
+   "eye": [
+    0.673,
+    -0.241
+   ],
+   "beak": [
+    0.808,
+    -0.31
+   ],
+   "near wing": [
+    -0.362,
+    0.102
+   ],
+   "far wing": [
+    0.003,
+    0.482
+   ],
+   "body": [
+    0.089,
+    -0.711
+   ],
+   "tail": [
+    -0.686,
+    -0.861
+   ]
+  }
+ },
+ {
+  "id": "owl",
+  "look": "an owl from the front with big eyes and ear tufts",
+  "seen": "Upright, front view, looking straight at the viewer",
+  "points": {
+   "left eye": [
+    -0.211,
+    0.449
+   ],
+   "right eye": [
+    0.198,
+    0.449
+   ],
+   "left tuft": [
+    -0.415,
+    0.869
+   ],
+   "right tuft": [
+    0.402,
+    0.869
+   ],
+   "beak": [
+    -0.007,
+    0.29
+   ],
+   "left foot": [
+    -0.245,
+    -0.867
+   ]
+  }
+ },
+ {
+  "id": "butterfly",
+  "look": "a butterfly seen from above with open wings",
+  "seen": "Top view, wings spread, head points up",
+  "points": {
+   "head": [
+    0.0,
+    0.245
+   ],
+   "antenna": [
+    -0.119,
+    0.528
+   ],
+   "forewing": [
+    -0.537,
+    0.299
+   ],
+   "hindwing": [
+    0.325,
+    -0.384
+   ],
+   "thorax": [
+    0.0,
+    0.046
+   ],
+   "abdomen": [
+    0.0,
+    -0.27
+   ]
+  }
+ },
+ {
+  "id": "bee",
+  "look": "a chubby bee in side view with two wings",
+  "seen": "Side view, faces right, wings raised, legs dangling",
+  "points": {
+   "front wing": [
+    -0.227,
+    0.615
+   ],
+   "rear wing": [
+    -0.621,
+    0.315
+   ],
+   "eye": [
+    0.703,
+    0.0
+   ],
+   "antenna": [
+    0.797,
+    0.602
+   ],
+   "leg": [
+    0.051,
+    -0.727
+   ],
+   "stinger": [
+    -0.841,
+    -0.529
+   ]
+  }
+ },
+ {
+  "id": "snail",
+  "look": "a snail in side view with a spiral shell and two feelers",
+  "seen": "Side view, facing right, head raised, feelers extended",
+  "points": {
+   "spiral shell": [
+    -0.534,
+    0.111
+   ],
+   "upper feeler": [
+    0.741,
+    0.271
+   ],
+   "lower feeler": [
+    0.879,
+    0.17
+   ],
+   "head": [
+    0.723,
+    -0.082
+   ],
+   "foot": [
+    -0.104,
+    -0.517
+   ],
+   "tail": [
+    -0.883,
+    -0.512
+   ]
+  }
+ },
+ {
+  "id": "trex",
+  "look": "a tyrannosaurus rex in side view, short arms, thick tail",
+  "seen": "Standing in side view, facing left, jaws open",
+  "points": {
+   "eye": [
+    -0.628,
+    0.624
+   ],
+   "lower jaw": [
+    -0.744,
+    0.268
+   ],
+   "short arm": [
+    -0.402,
+    -0.017
+   ],
+   "thigh": [
+    0.003,
+    0.02
+   ],
+   "front foot": [
+    -0.089,
+    -0.658
+   ],
+   "tail": [
+    0.517,
+    0.145
+   ]
+  }
+ },
+ {
+  "id": "longneck",
+  "look": "a brachiosaurus in side view with a very long neck",
+  "seen": "Side view, standing, looks right, neck raised high",
+  "points": {
+   "eye": [
+    0.801,
+    0.946
+   ],
+   "mouth": [
+    0.881,
+    0.859
+   ],
+   "neck": [
+    0.555,
+    0.447
+   ],
+   "body": [
+    0.007,
+    -0.163
+   ],
+   "tail": [
+    -0.637,
+    -0.49
+   ],
+   "front foot": [
+    0.237,
+    -0.946
+   ]
+  }
+ },
+ {
+  "id": "dragon",
+  "look": "a friendly dragon in side view with raised wings and a long tail",
+  "seen": "Side view, faces left, wing raised, tail curled",
+  "points": {
+   "eye": [
+    -0.657,
+    0.595
+   ],
+   "smile": [
+    -0.813,
+    0.391
+   ],
+   "wing": [
+    0.276,
+    0.34
+   ],
+   "front foot": [
+    -0.591,
+    -0.926
+   ],
+   "hind foot": [
+    0.031,
+    -0.926
+   ],
+   "tail tip": [
+    0.676,
+    -0.349
+   ]
+  }
+ },
+ {
+  "id": "unicorn",
+  "look": "a rearing unicorn in side view with a horn and flowing mane",
+  "seen": "Rearing in side view, facing left",
+  "points": {
+   "horn": [
+    -0.587,
+    0.889
+   ],
+   "eye": [
+    -0.482,
+    0.713
+   ],
+   "mane": [
+    -0.068,
+    0.554
+   ],
+   "front hoof": [
+    -0.675,
+    -0.129
+   ],
+   "hind hoof": [
+    0.014,
+    -0.958
+   ],
+   "tail": [
+    0.515,
+    -0.388
+   ]
+  }
+ },
+ {
+  "id": "rocket",
+  "look": "a space rocket standing upright with fins and one round window",
+  "seen": "Front view, standing upright, nose pointing straight up",
+  "points": {
+   "nose cone": [
+    0.0,
+    0.765
+   ],
+   "round window": [
+    0.0,
+    0.166
+   ],
+   "left fin": [
+    -0.408,
+    -0.554
+   ],
+   "right fin": [
+    0.408,
+    -0.554
+   ],
+   "front fin": [
+    0.0,
+    -0.65
+   ]
+  }
+ },
+ {
+  "id": "car",
+  "look": "a small car in side view",
+  "seen": "Side view, level, facing right",
+  "points": {
+   "rear wheel": [
+    -0.679,
+    -0.27
+   ],
+   "front wheel": [
+    0.607,
+    -0.27
+   ],
+   "roof": [
+    -0.25,
+    0.424
+   ],
+   "door handle": [
+    -0.207,
+    0.039
+   ],
+   "side mirror": [
+    0.247,
+    0.157
+   ],
+   "headlight": [
+    0.877,
+    -0.003
+   ]
+  }
+ },
+ {
+  "id": "train",
+  "look": "a steam locomotive in side view",
+  "seen": "Side view, faces left, smiling",
+  "points": {
+   "smokestack": [
+    -0.591,
+    0.383
+   ],
+   "eye": [
+    -0.73,
+    0.147
+   ],
+   "boiler": [
+    -0.163,
+    0.104
+   ],
+   "cab roof": [
+    0.287,
+    0.34
+   ],
+   "drive wheel": [
+    0.137,
+    -0.324
+   ],
+   "tender": [
+    0.694,
+    -0.024
+   ]
+  }
+ },
+ {
+  "id": "plane",
+  "look": "a passenger plane in side view",
+  "seen": "Side view, nose points right, wings level",
+  "points": {
+   "nose": [
+    0.946,
+    -0.126
+   ],
+   "cockpit": [
+    0.828,
+    -0.037
+   ],
+   "cabin windows": [
+    0.103,
+    -0.046
+   ],
+   "wing": [
+    -0.152,
+    -0.236
+   ],
+   "engine": [
+    0.182,
+    -0.343
+   ],
+   "tail fin": [
+    -0.766,
+    0.229
+   ]
+  }
+ },
+ {
+  "id": "ship",
+  "look": "a sailing ship in side view with full sails",
+  "seen": "Side view, bow points right, sails billow outward",
+  "points": {
+   "hull": [
+    -0.096,
+    -0.809
+   ],
+   "bow": [
+    0.685,
+    -0.534
+   ],
+   "stern": [
+    -0.853,
+    -0.488
+   ],
+   "main sail": [
+    -0.096,
+    -0.235
+   ],
+   "front sail": [
+    0.363,
+    -0.212
+   ],
+   "top flag": [
+    -0.05,
+    0.821
+   ]
+  }
+ },
+ {
+  "id": "digger",
+  "look": "an excavator in side view with a raised shovel",
+  "seen": "Side view, arm raised to the right, bucket curled",
+  "points": {
+   "cab window": [
+    -0.215,
+    0.018
+   ],
+   "track": [
+    -0.336,
+    -0.658
+   ],
+   "boom": [
+    0.321,
+    0.438
+   ],
+   "upper joint": [
+    0.658,
+    0.591
+   ],
+   "bucket": [
+    0.739,
+    -0.115
+   ]
+  }
+ },
+ {
+  "id": "bicycle",
+  "look": "a bicycle in side view with thick tires",
+  "seen": "Side view, upright, facing right, with thick tires",
+  "points": {
+   "rear tire": [
+    -0.939,
+    -0.2
+   ],
+   "front tire": [
+    0.943,
+    -0.2
+   ],
+   "seat": [
+    -0.345,
+    0.45
+   ],
+   "handlebar": [
+    0.495,
+    0.546
+   ],
+   "pedal": [
+    -0.24,
+    -0.419
+   ],
+   "frame": [
+    0.054,
+    0.311
+   ]
+  }
+ },
+ {
+  "id": "tree",
+  "look": "a leafy tree with a thick trunk",
+  "seen": "Front view, upright, branches spread left and right",
+  "points": {
+   "crown": [
+    0.0,
+    0.731
+   ],
+   "left leaves": [
+    -0.663,
+    0.069
+   ],
+   "right leaves": [
+    0.617,
+    0.091
+   ],
+   "branch": [
+    0.297,
+    -0.206
+   ],
+   "trunk": [
+    0.0,
+    -0.549
+   ],
+   "base": [
+    0.0,
+    -0.914
+   ]
+  }
+ },
+ {
+  "id": "flower",
+  "look": "a daisy flower with a stem and two leaves",
+  "seen": "Upright, front view, bloom faces the viewer",
+  "points": {
+   "flower center": [
+    0.044,
+    0.514
+   ],
+   "top petal": [
+    0.023,
+    0.833
+   ],
+   "stem": [
+    -0.02,
+    -0.506
+   ],
+   "left leaf": [
+    -0.275,
+    -0.06
+   ],
+   "right leaf": [
+    0.278,
+    -0.378
+   ]
+  }
+ },
+ {
+  "id": "mushroom",
+  "look": "a mushroom with a round cap",
+  "seen": "Upright, viewed from slightly below, round cap pointing up",
+  "points": {
+   "cap": [
+    0.0,
+    0.534
+   ],
+   "gills": [
+    0.443,
+    -0.027
+   ],
+   "stem": [
+    0.0,
+    -0.587
+   ]
+  }
+ },
+ {
+  "id": "apple",
+  "look": "an apple with a stem and one leaf",
+  "seen": "upright, front view from slightly above, leaf points right",
+  "points": {
+   "body": [
+    -0.12,
+    -0.218
+   ],
+   "stem": [
+    -0.081,
+    0.606
+   ],
+   "leaf": [
+    0.446,
+    0.723
+   ]
+  }
+ },
+ {
+  "id": "icecream",
+  "look": "an ice cream cone with two scoops",
+  "seen": "Front view, upright, with the tip pointing down",
+  "points": {
+   "top scoop": [
+    0.002,
+    0.68
+   ],
+   "bottom scoop": [
+    0.002,
+    0.287
+   ],
+   "rim": [
+    0.002,
+    0.14
+   ],
+   "waffle pattern": [
+    0.002,
+    -0.278
+   ],
+   "tip": [
+    0.002,
+    -0.941
+   ]
+  }
+ },
+ {
+  "id": "cake",
+  "look": "a birthday cake with three candles",
+  "seen": "Front view from slightly above, three candles pointing up",
+  "points": {
+   "left candle": [
+    -0.459,
+    0.374
+   ],
+   "middle candle": [
+    0.004,
+    0.374
+   ],
+   "right candle": [
+    0.463,
+    0.374
+   ],
+   "middle flame": [
+    0.004,
+    0.789
+   ],
+   "icing drip": [
+    0.001,
+    -0.488
+   ],
+   "bottom border": [
+    0.007,
+    -0.916
+   ]
+  }
+ },
+ {
+  "id": "volcano",
+  "look": "a volcano with a crater and lava flowing down",
+  "seen": "Upright, seen from slightly above, peak points up",
+  "points": {
+   "crater": [
+    -0.012,
+    0.676
+   ],
+   "crater rim": [
+    -0.012,
+    0.566
+   ],
+   "lava flow": [
+    0.0,
+    0.09
+   ],
+   "lava tip": [
+    0.013,
+    -0.533
+   ],
+   "slope": [
+    0.281,
+    -0.411
+   ],
+   "base": [
+    -0.061,
+    -0.705
+   ]
+  }
+ },
+ {
+  "id": "castle",
+  "look": "a knight's castle with towers, battlements and a gate",
+  "seen": "Upright, front view, gate faces the viewer",
+  "points": {
+   "central tower": [
+    -0.055,
+    0.357
+   ],
+   "left tower": [
+    -0.666,
+    -0.371
+   ],
+   "right tower": [
+    0.556,
+    -0.371
+   ],
+   "battlements": [
+    -0.055,
+    -0.089
+   ],
+   "gate": [
+    -0.055,
+    -0.583
+   ],
+   "steps": [
+    -0.055,
+    -0.888
+   ]
+  }
+ },
+ {
+  "id": "house",
+  "look": "a small house with a door, two windows and a chimney",
+  "seen": "Upright, seen straight from the front, roof pointing up",
+  "points": {
+   "roof": [
+    0.0,
+    0.347
+   ],
+   "chimney": [
+    0.55,
+    0.693
+   ],
+   "door": [
+    0.0,
+    -0.501
+   ],
+   "left window": [
+    -0.534,
+    -0.313
+   ],
+   "right window": [
+    0.534,
+    -0.313
+   ]
+  }
+ },
+ {
+  "id": "snowman",
+  "look": "a snowman with hat and scarf from the front",
+  "seen": "Front view, faces viewer, smiling with both arms raised",
+  "points": {
+   "top hat": [
+    0.062,
+    0.829
+   ],
+   "nose": [
+    0.004,
+    0.416
+   ],
+   "smile": [
+    -0.023,
+    0.28
+   ],
+   "scarf": [
+    0.083,
+    0.127
+   ],
+   "raised hand": [
+    0.606,
+    0.159
+   ],
+   "bottom button": [
+    -0.002,
+    -0.512
+   ]
+  }
+ },
+ {
+  "id": "christmastree",
+  "look": "a decorated Christmas tree with a star on top",
+  "seen": "Upright, seen from the front, points straight up",
+  "points": {
+   "star": [
+    0.0,
+    0.843
+   ],
+   "striped ornament": [
+    0.133,
+    -0.175
+   ],
+   "bead garland": [
+    0.044,
+    -0.706
+   ],
+   "branch tip": [
+    0.531,
+    -0.75
+   ],
+   "trunk": [
+    0.0,
+    -0.927
+   ]
+  }
+ },
+ {
+  "id": "tooth",
+  "look": "a molar tooth with two roots",
+  "seen": "upright, front view, two roots pointing down",
+  "points": {
+   "crown": [
+    0.0,
+    0.387
+   ],
+   "chewing groove": [
+    0.0,
+    0.689
+   ],
+   "left root": [
+    -0.329,
+    -0.546
+   ],
+   "right root": [
+    0.329,
+    -0.546
+   ]
+  }
+ },
+ {
+  "id": "heart",
+  "look": "a heart symbol, plump and rounded",
+  "seen": "Front view, upright, rounded lobes above downward tip",
+  "points": {
+   "left lobe": [
+    -0.535,
+    0.586
+   ],
+   "right lobe": [
+    0.535,
+    0.586
+   ],
+   "notch": [
+    0.0,
+    0.65
+   ],
+   "bottom tip": [
+    0.0,
+    -0.866
+   ]
+  }
+ },
+ {
+  "id": "brain",
+  "look": "a human brain in side view with clear folds",
+  "seen": "Side view, front left, stem pointing down right",
+  "points": {
+   "cerebrum": [
+    -0.04,
+    0.398
+   ],
+   "cerebellum": [
+    0.509,
+    -0.462
+   ],
+   "brainstem": [
+    0.294,
+    -0.7
+   ]
+  }
+ },
+ {
+  "id": "skeleton",
+  "look": "a simple friendly cartoon skeleton standing from the front with thick bones",
+  "seen": "Standing upright, arms down, smiling toward the viewer",
+  "points": {
+   "skull": [
+    -0.002,
+    0.854
+   ],
+   "teeth": [
+    -0.006,
+    0.518
+   ],
+   "ribs": [
+    0.123,
+    0.155
+   ],
+   "pelvis": [
+    0.127,
+    -0.121
+   ],
+   "hand": [
+    0.418,
+    -0.329
+   ],
+   "knee": [
+    -0.18,
+    -0.521
+   ]
+  }
+ },
+ {
+  "id": "robot",
+  "look": "a friendly robot from the front with two arms and antenna",
+  "seen": "Front view, faces viewer, standing with arms down",
+  "points": {
+   "antenna": [
+    0.0,
+    0.94
+   ],
+   "eye": [
+    -0.147,
+    0.443
+   ],
+   "smile": [
+    0.0,
+    0.294
+   ],
+   "heart": [
+    0.0,
+    -0.184
+   ],
+   "left arm": [
+    -0.475,
+    -0.207
+   ],
+   "right arm": [
+    0.475,
+    -0.207
+   ]
+  }
+ },
+ {
+  "id": "guitar",
+  "look": "an acoustic guitar standing upright",
+  "seen": "Upright, front facing viewer, neck pointing up",
+  "points": {
+   "headstock": [
+    0.002,
+    0.864
+   ],
+   "tuning peg": [
+    0.153,
+    0.869
+   ],
+   "neck": [
+    0.002,
+    0.326
+   ],
+   "sound hole": [
+    0.002,
+    -0.329
+   ],
+   "bridge": [
+    0.002,
+    -0.644
+   ],
+   "body": [
+    0.002,
+    -0.844
+   ]
+  }
+ },
+ {
+  "id": "football",
+  "look": "a football, a ball with pentagon and hexagon panels",
+  "seen": "Round, viewed straight on, flat panels facing viewer",
+  "points": {
+   "pentagon panel": [
+    0.017,
+    0.025
+   ],
+   "hexagon panel": [
+    0.003,
+    -0.554
+   ],
+   "seam": [
+    0.033,
+    -0.262
+   ]
+  }
+ },
+ {
+  "id": "star",
+  "look": "a rounded five-pointed star from the front",
+  "seen": "Upright, faces the viewer, top point up",
+  "points": {
+   "top point": [
+    -0.002,
+    0.747
+   ],
+   "left point": [
+    -0.796,
+    0.181
+   ],
+   "right point": [
+    0.799,
+    0.181
+   ],
+   "left eye": [
+    -0.292,
+    -0.002
+   ],
+   "right eye": [
+    0.284,
+    -0.002
+   ],
+   "smile": [
+    0.0,
+    -0.309
+   ]
+  }
+ },
+ {
+  "id": "moon",
+  "look": "a crescent moon with small craters",
+  "seen": "Front view, eyes closed, arms crossed, tips point right",
+  "points": {
+   "upper crater": [
+    -0.224,
+    0.745
+   ],
+   "closed eye": [
+    -0.348,
+    0.108
+   ],
+   "smile": [
+    -0.157,
+    -0.028
+   ],
+   "crossed arms": [
+    -0.144,
+    -0.21
+   ],
+   "lower crater": [
+    0.299,
+    -0.541
+   ],
+   "foot": [
+    0.066,
+    -0.812
+   ]
+  }
+ },
+ {
+  "id": "sun",
+  "look": "a round sun with thick rounded rays from the front",
+  "seen": "Front view, smiles at viewer, rounded rays spread outward",
+  "points": {
+   "top ray": [
+    0.0,
+    0.763
+   ],
+   "left ray": [
+    -0.775,
+    -0.012
+   ],
+   "right ray": [
+    0.775,
+    -0.012
+   ],
+   "left eye": [
+    -0.266,
+    0.073
+   ],
+   "right eye": [
+    0.242,
+    0.073
+   ],
+   "mouth": [
+    0.0,
+    -0.29
+   ]
+  }
+ },
+ {
+  "id": "cloud",
+  "look": "a puffy cloud",
+  "seen": "Front view, wide and low, with rounded lobes",
+  "points": {
+   "top puff": [
+    0.0,
+    0.404
+   ],
+   "left puff": [
+    -0.784,
+    -0.197
+   ],
+   "right puff": [
+    0.758,
+    -0.197
+   ],
+   "center puff": [
+    0.0,
+    -0.092
+   ],
+   "bottom puff": [
+    0.0,
+    -0.51
+   ]
+  }
+ },
+ {
+  "id": "planet",
+  "look": "the planet Saturn: a ball with a wide flat ring around it",
+  "seen": "Front view from slightly above, ring stretches sideways",
+  "points": {
+   "globe": [
+    0.0,
+    0.195
+   ],
+   "front ring": [
+    0.0,
+    -0.228
+   ],
+   "left ring": [
+    -0.868,
+    0.04
+   ],
+   "right ring": [
+    0.868,
+    0.04
+   ],
+   "wavy band": [
+    0.178,
+    0.173
+   ]
+  }
+ },
+ {
+  "id": "crown",
+  "look": "a royal crown with five points",
+  "seen": "upright, front view, five tips fan upward",
+  "points": {
+   "outer tip": [
+    0.905,
+    0.173
+   ],
+   "inner tip": [
+    0.534,
+    0.37
+   ],
+   "center tip": [
+    0.0,
+    0.594
+   ],
+   "base band": [
+    0.0,
+    -0.7
+   ]
+  }
+ },
+ {
+  "id": "pig",
+  "look": "a pig in side view, curly tail, snout and floppy ears",
+  "seen": "Standing in side view, facing left",
+  "points": {
+   "snout": [
+    -0.904,
+    0.141
+   ],
+   "eye": [
+    -0.615,
+    0.288
+   ],
+   "floppy ear": [
+    -0.34,
+    0.415
+   ],
+   "curly tail": [
+    0.921,
+    0.376
+   ],
+   "front hoof": [
+    -0.218,
+    -0.552
+   ],
+   "back hoof": [
+    0.591,
+    -0.547
+   ]
+  }
+ },
+ {
+  "id": "cow",
+  "look": "a cow in side view with horns and udder",
+  "seen": "Standing in side view, facing left, tail down",
+  "points": {
+   "horn": [
+    -0.561,
+    0.696
+   ],
+   "ear": [
+    -0.463,
+    0.539
+   ],
+   "eye": [
+    -0.694,
+    0.495
+   ],
+   "muzzle": [
+    -0.907,
+    0.324
+   ],
+   "udder": [
+    0.468,
+    -0.292
+   ],
+   "tail": [
+    0.938,
+    -0.288
+   ]
+  }
+ },
+ {
+  "id": "sheep",
+  "look": "a woolly sheep in side view",
+  "seen": "Standing in side view, facing left, mouth closed",
+  "points": {
+   "eye": [
+    -0.719,
+    0.461
+   ],
+   "ear": [
+    -0.476,
+    0.48
+   ],
+   "mouth": [
+    -0.897,
+    0.226
+   ],
+   "wool": [
+    0.148,
+    0.122
+   ],
+   "tail": [
+    0.927,
+    0.08
+   ],
+   "front hoof": [
+    -0.245,
+    -0.713
+   ]
+  }
+ },
+ {
+  "id": "goat",
+  "look": "a goat in side view with horns and beard",
+  "seen": "Standing in side view, facing left, tail raised",
+  "points": {
+   "horn": [
+    -0.304,
+    0.937
+   ],
+   "ear": [
+    -0.259,
+    0.678
+   ],
+   "eye": [
+    -0.584,
+    0.63
+   ],
+   "beard": [
+    -0.752,
+    0.227
+   ],
+   "tail": [
+    0.867,
+    0.167
+   ],
+   "front hoof": [
+    -0.312,
+    -0.941
+   ]
+  }
+ },
+ {
+  "id": "chicken",
+  "look": "a hen in side view",
+  "seen": "Standing in side view, facing left, tail raised",
+  "points": {
+   "comb": [
+    -0.492,
+    0.896
+   ],
+   "eye": [
+    -0.517,
+    0.733
+   ],
+   "beak": [
+    -0.672,
+    0.675
+   ],
+   "wattle": [
+    -0.6,
+    0.522
+   ],
+   "wing": [
+    0.025,
+    -0.017
+   ],
+   "tail": [
+    0.606,
+    0.312
+   ]
+  }
+ },
+ {
+  "id": "rooster",
+  "look": "a rooster in side view with comb and big tail feathers",
+  "seen": "Standing upright, side view, facing left, tail raised",
+  "points": {
+   "comb": [
+    -0.604,
+    0.833
+   ],
+   "eye": [
+    -0.659,
+    0.672
+   ],
+   "beak": [
+    -0.81,
+    0.603
+   ],
+   "wattle": [
+    -0.748,
+    0.432
+   ],
+   "wing": [
+    -0.22,
+    -0.143
+   ],
+   "tail feathers": [
+    0.541,
+    0.234
+   ]
+  }
+ },
+ {
+  "id": "chick",
+  "look": "a small round chick",
+  "seen": "Sitting, front view, looking toward the viewer",
+  "points": {
+   "crest": [
+    0.008,
+    0.817
+   ],
+   "eye": [
+    -0.332,
+    0.057
+   ],
+   "beak": [
+    -0.004,
+    -0.103
+   ],
+   "wing": [
+    -0.744,
+    -0.267
+   ],
+   "foot": [
+    0.384,
+    -0.775
+   ]
+  }
+ },
+ {
+  "id": "duck",
+  "look": "a duck in side view",
+  "seen": "Standing, side view, faces left, bill closed, tail raised",
+  "points": {
+   "eye": [
+    -0.52,
+    0.716
+   ],
+   "bill": [
+    -0.804,
+    0.513
+   ],
+   "wing": [
+    0.195,
+    0.004
+   ],
+   "tail": [
+    0.902,
+    0.234
+   ],
+   "left foot": [
+    -0.259,
+    -0.759
+   ],
+   "right foot": [
+    0.347,
+    -0.825
+   ]
+  }
+ },
+ {
+  "id": "swan",
+  "look": "a swimming swan in side view, curved neck",
+  "seen": "Side view, swimming left, neck curved, tail raised",
+  "points": {
+   "eye": [
+    -0.699,
+    0.61
+   ],
+   "beak": [
+    -0.855,
+    0.427
+   ],
+   "neck": [
+    -0.596,
+    0.084
+   ],
+   "wing": [
+    0.051,
+    -0.214
+   ],
+   "tail": [
+    0.89,
+    -0.113
+   ]
+  }
+ },
+ {
+  "id": "donkey",
+  "look": "a donkey in side view with long ears",
+  "seen": "Standing, three-quarter side view, facing picture left",
+  "points": {
+   "near ear": [
+    -0.401,
+    0.803
+   ],
+   "far ear": [
+    -0.574,
+    0.805
+   ],
+   "eye": [
+    -0.518,
+    0.476
+   ],
+   "muzzle": [
+    -0.744,
+    0.219
+   ],
+   "front hoof": [
+    -0.175,
+    -0.935
+   ],
+   "tail tuft": [
+    0.775,
+    -0.37
+   ]
+  }
+ },
+ {
+  "id": "zebra",
+  "look": "a zebra in side view, stripes as engraved grooves",
+  "seen": "Standing in side view, facing left, tail down",
+  "points": {
+   "ear": [
+    -0.635,
+    0.719
+   ],
+   "eye": [
+    -0.726,
+    0.531
+   ],
+   "mane": [
+    -0.346,
+    0.552
+   ],
+   "stripe": [
+    -0.025,
+    -0.011
+   ],
+   "front hoof": [
+    -0.396,
+    -0.782
+   ],
+   "tail tuft": [
+    0.92,
+    -0.271
+   ]
+  }
+ },
+ {
+  "id": "tiger",
+  "look": "a tiger walking in side view, stripes as engraved grooves",
+  "seen": "Walking in side view, facing right, tail curled",
+  "points": {
+   "eye": [
+    0.827,
+    0.366
+   ],
+   "ear": [
+    0.639,
+    0.491
+   ],
+   "muzzle": [
+    0.901,
+    0.222
+   ],
+   "stripe": [
+    -0.164,
+    0.121
+   ],
+   "front paw": [
+    0.269,
+    -0.507
+   ],
+   "tail": [
+    -0.919,
+    -0.203
+   ]
+  }
+ },
+ {
+  "id": "leopard",
+  "look": "a leopard walking in side view, spots as engraved dimples",
+  "seen": "Walking in side view, facing right, tail curled",
+  "points": {
+   "eye": [
+    0.854,
+    0.286
+   ],
+   "ear": [
+    0.689,
+    0.413
+   ],
+   "nose": [
+    0.973,
+    0.17
+   ],
+   "dimple": [
+    0.042,
+    0.136
+   ],
+   "front paw": [
+    0.725,
+    -0.408
+   ],
+   "tail tip": [
+    -0.939,
+    -0.078
+   ]
+  }
+ },
+ {
+  "id": "hippo",
+  "look": "a hippopotamus in side view",
+  "seen": "Standing, side view, facing left, mouth closed",
+  "points": {
+   "eye": [
+    -0.594,
+    0.289
+   ],
+   "ear": [
+    -0.42,
+    0.447
+   ],
+   "mouth": [
+    -0.772,
+    -0.095
+   ],
+   "belly": [
+    0.334,
+    -0.154
+   ],
+   "front foot": [
+    -0.071,
+    -0.457
+   ],
+   "rear foot": [
+    0.736,
+    -0.452
+   ]
+  }
+ },
+ {
+  "id": "rhino",
+  "look": "a rhinoceros in side view with a big horn",
+  "seen": "Standing in side view, facing left, tail down",
+  "points": {
+   "big horn": [
+    -0.94,
+    0.194
+   ],
+   "small horn": [
+    -0.736,
+    0.244
+   ],
+   "eye": [
+    -0.591,
+    0.114
+   ],
+   "ear": [
+    -0.405,
+    0.513
+   ],
+   "front foot": [
+    -0.043,
+    -0.565
+   ],
+   "tail": [
+    0.963,
+    -0.206
+   ]
+  }
+ },
+ {
+  "id": "crocodile",
+  "look": "a crocodile in side view, mouth open",
+  "seen": "Side view, crouching, faces left, mouth open",
+  "points": {
+   "eye": [
+    -0.584,
+    0.215
+   ],
+   "teeth": [
+    -0.809,
+    -0.006
+   ],
+   "back scales": [
+    -0.056,
+    0.096
+   ],
+   "front foot": [
+    -0.387,
+    -0.258
+   ],
+   "hind foot": [
+    0.162,
+    -0.227
+   ],
+   "tail": [
+    0.628,
+    -0.092
+   ]
+  }
+ },
+ {
+  "id": "kangaroo",
+  "look": "a kangaroo in side view, sitting upright",
+  "seen": "Sitting upright in side view, looking left",
+  "points": {
+   "ear": [
+    -0.442,
+    0.846
+   ],
+   "eye": [
+    -0.634,
+    0.61
+   ],
+   "nose": [
+    -0.85,
+    0.504
+   ],
+   "front paw": [
+    -0.648,
+    -0.351
+   ],
+   "hind foot": [
+    -0.538,
+    -0.916
+   ],
+   "tail": [
+    0.472,
+    -0.822
+   ]
+  }
+ },
+ {
+  "id": "koala",
+  "look": "a koala sitting, front view",
+  "seen": "Sitting, front view, looking straight at the viewer",
+  "points": {
+   "left ear": [
+    -0.582,
+    0.695
+   ],
+   "right eye": [
+    0.232,
+    0.424
+   ],
+   "nose": [
+    -0.002,
+    0.318
+   ],
+   "smile": [
+    -0.014,
+    0.141
+   ],
+   "front paw": [
+    0.15,
+    -0.494
+   ],
+   "hind foot": [
+    -0.316,
+    -0.808
+   ]
+  }
+ },
+ {
+  "id": "panda",
+  "look": "a panda sitting, front view",
+  "seen": "Sitting, front view, facing the viewer",
+  "points": {
+   "left ear": [
+    -0.377,
+    0.835
+   ],
+   "right eye": [
+    0.243,
+    0.458
+   ],
+   "nose": [
+    0.0,
+    0.323
+   ],
+   "mouth": [
+    0.0,
+    0.189
+   ],
+   "left paw": [
+    -0.35,
+    -0.35
+   ],
+   "right foot": [
+    0.674,
+    -0.755
+   ]
+  }
+ },
+ {
+  "id": "polarbear",
+  "look": "a polar bear walking in side view",
+  "seen": "Walking in side view, facing right, mouth closed",
+  "points": {
+   "ear": [
+    0.555,
+    0.397
+   ],
+   "eye": [
+    0.783,
+    0.311
+   ],
+   "nose": [
+    0.965,
+    0.193
+   ],
+   "mouth": [
+    0.847,
+    0.125
+   ],
+   "front paw": [
+    0.112,
+    -0.476
+   ],
+   "hind paw": [
+    -0.822,
+    -0.454
+   ]
+  }
+ },
+ {
+  "id": "wolf",
+  "look": "a howling wolf in side view",
+  "seen": "Standing, side view, howling up and left",
+  "points": {
+   "nose": [
+    -0.889,
+    0.903
+   ],
+   "mouth": [
+    -0.894,
+    0.676
+   ],
+   "eye": [
+    -0.676,
+    0.711
+   ],
+   "ear": [
+    -0.456,
+    0.559
+   ],
+   "front paw": [
+    -0.562,
+    -0.875
+   ],
+   "tail": [
+    0.76,
+    -0.51
+   ]
+  }
+ },
+ {
+  "id": "deer",
+  "look": "a deer with antlers in side view",
+  "seen": "Standing in side view, facing left, mouth closed",
+  "points": {
+   "antler": [
+    0.095,
+    0.754
+   ],
+   "ear": [
+    -0.189,
+    0.522
+   ],
+   "eye": [
+    -0.396,
+    0.474
+   ],
+   "muzzle": [
+    -0.613,
+    0.409
+   ],
+   "tail": [
+    0.626,
+    -0.12
+   ],
+   "front hoof": [
+    -0.187,
+    -0.954
+   ]
+  }
+ },
+ {
+  "id": "squirrel",
+  "look": "a squirrel with a bushy tail holding a nut, side view",
+  "seen": "Seated side view, faces left, holds an acorn",
+  "points": {
+   "eye": [
+    -0.521,
+    0.583
+   ],
+   "ear": [
+    -0.195,
+    0.828
+   ],
+   "acorn": [
+    -0.745,
+    0.084
+   ],
+   "front paw": [
+    -0.747,
+    -0.089
+   ],
+   "hind foot": [
+    -0.396,
+    -0.909
+   ],
+   "bushy tail": [
+    0.501,
+    0.459
+   ]
+  }
+ },
+ {
+  "id": "hedgehog",
+  "look": "a hedgehog in side view with spines",
+  "seen": "Standing in side view, facing left, mouth closed",
+  "points": {
+   "nose": [
+    -0.955,
+    -0.141
+   ],
+   "eye": [
+    -0.633,
+    -0.026
+   ],
+   "ear": [
+    -0.389,
+    0.129
+   ],
+   "spines": [
+    0.208,
+    0.34
+   ],
+   "front foot": [
+    -0.298,
+    -0.581
+   ],
+   "back foot": [
+    0.512,
+    -0.581
+   ]
+  }
+ },
+ {
+  "id": "hamster",
+  "look": "a hamster sitting, front view",
+  "seen": "Sitting upright, front view, looking at the viewer",
+  "points": {
+   "left ear": [
+    -0.457,
+    0.809
+   ],
+   "right eye": [
+    0.251,
+    0.51
+   ],
+   "nose": [
+    0.0,
+    0.292
+   ],
+   "mouth": [
+    0.0,
+    0.136
+   ],
+   "front paw": [
+    -0.168,
+    -0.357
+   ],
+   "hind foot": [
+    0.472,
+    -0.794
+   ]
+  }
+ },
+ {
+  "id": "bat",
+  "look": "a bat with spread wings, front view",
+  "seen": "Front view, wings spread, feet dangling, looks toward viewer",
+  "points": {
+   "ear": [
+    -0.229,
+    0.458
+   ],
+   "eye": [
+    -0.117,
+    0.229
+   ],
+   "mouth": [
+    0.0,
+    0.094
+   ],
+   "left wing": [
+    -0.583,
+    0.042
+   ],
+   "right wing": [
+    0.583,
+    0.042
+   ],
+   "foot": [
+    0.156,
+    -0.552
+   ]
+  }
+ },
+ {
+  "id": "spider",
+  "look": "a round friendly spider with eight legs seen from above",
+  "seen": "Top view, legs spread, smiling toward the viewer",
+  "points": {
+   "left eye": [
+    -0.129,
+    0.482
+   ],
+   "right eye": [
+    0.124,
+    0.482
+   ],
+   "smile": [
+    0.0,
+    0.303
+   ],
+   "abdomen": [
+    0.0,
+    -0.102
+   ],
+   "upper leg": [
+    -0.544,
+    0.621
+   ],
+   "lower leg": [
+    0.564,
+    -0.559
+   ]
+  }
+ },
+ {
+  "id": "ladybug",
+  "look": "a ladybug seen from above, spots as shallow dimples",
+  "seen": "Top view, head points up, six legs spread",
+  "points": {
+   "antenna": [
+    -0.226,
+    0.887
+   ],
+   "eye": [
+    -0.199,
+    0.608
+   ],
+   "head": [
+    0.0,
+    0.413
+   ],
+   "wing seam": [
+    0.0,
+    -0.36
+   ],
+   "dimple": [
+    0.233,
+    -0.336
+   ],
+   "leg": [
+    0.777,
+    -0.106
+   ]
+  }
+ },
+ {
+  "id": "ant",
+  "look": "an ant in side view",
+  "seen": "Side view, faces left, legs bent, antennae forward",
+  "points": {
+   "antenna": [
+    -0.817,
+    0.458
+   ],
+   "eye": [
+    -0.548,
+    0.201
+   ],
+   "jaw": [
+    -0.705,
+    -0.063
+   ],
+   "thorax": [
+    -0.039,
+    0.18
+   ],
+   "abdomen": [
+    0.66,
+    0.071
+   ],
+   "middle leg": [
+    0.096,
+    -0.2
+   ]
+  }
+ },
+ {
+  "id": "caterpillar",
+  "look": "a caterpillar in side view made of round segments",
+  "seen": "Side view, faces left, rounded segments held low",
+  "points": {
+   "antenna": [
+    -0.75,
+    0.399
+   ],
+   "eye": [
+    -0.827,
+    0.074
+   ],
+   "mouth": [
+    -0.92,
+    -0.102
+   ],
+   "body segment": [
+    0.137,
+    -0.115
+   ],
+   "foot": [
+    0.148,
+    -0.398
+   ],
+   "tail": [
+    0.857,
+    -0.306
+   ]
+  }
+ },
+ {
+  "id": "cocoon",
+  "look": "a butterfly chrysalis hanging from a small twig",
+  "seen": "Side view, hangs straight down from a forked twig",
+  "points": {
+   "twig": [
+    -0.295,
+    0.685
+   ],
+   "fork": [
+    0.35,
+    0.657
+   ],
+   "stalk": [
+    -0.0,
+    0.475
+   ],
+   "ridges": [
+    -0.014,
+    0.096
+   ],
+   "wing outline": [
+    -0.014,
+    -0.437
+   ],
+   "rounded tip": [
+    -0.014,
+    -0.858
+   ]
+  }
+ },
+ {
+  "id": "egg",
+  "look": "a plain chicken egg standing upright, perfectly smooth shell and nothing else",
+  "seen": "Upright, straight-on view, narrow end pointing up",
+  "points": {
+   "narrow tip": [
+    0.0,
+    0.946
+   ],
+   "smooth shell": [
+    0.0,
+    0.003
+   ],
+   "rounded base": [
+    0.0,
+    -0.913
+   ]
+  }
+ },
+ {
+  "id": "dragonfly",
+  "look": "a dragonfly seen from above",
+  "seen": "Viewed from above, head up, four wings spread",
+  "points": {
+   "left eye": [
+    -0.145,
+    0.713
+   ],
+   "right eye": [
+    0.139,
+    0.713
+   ],
+   "upper wing": [
+    -0.577,
+    0.615
+   ],
+   "lower wing": [
+    0.549,
+    0.041
+   ],
+   "thorax": [
+    -0.002,
+    0.338
+   ],
+   "abdomen": [
+    -0.002,
+    -0.445
+   ]
+  }
+ },
+ {
+  "id": "fly",
+  "look": "a fly seen from above",
+  "seen": "Top view, head upward, wings and legs spread",
+  "points": {
+   "antenna": [
+    -0.078,
+    0.654
+   ],
+   "eye": [
+    -0.16,
+    0.457
+   ],
+   "wing": [
+    -0.574,
+    0.115
+   ],
+   "thorax": [
+    0.0,
+    0.053
+   ],
+   "abdomen": [
+    0.0,
+    -0.432
+   ],
+   "leg": [
+    0.332,
+    -0.412
+   ]
+  }
+ },
+ {
+  "id": "worm",
+  "look": "a curved earthworm",
+  "seen": "Front view, S-shaped, smiles at viewer, tail down",
+  "points": {
+   "left eye": [
+    -0.517,
+    0.751
+   ],
+   "right eye": [
+    -0.244,
+    0.658
+   ],
+   "smile": [
+    -0.428,
+    0.501
+   ],
+   "body segment": [
+    -0.401,
+    -0.254
+   ],
+   "tail tip": [
+    0.422,
+    -0.933
+   ]
+  }
+ },
+ {
+  "id": "crab",
+  "look": "a crab with raised claws, front view",
+  "seen": "Front view, faces the viewer, both claws raised",
+  "points": {
+   "left claw": [
+    -0.726,
+    0.514
+   ],
+   "right claw": [
+    0.721,
+    0.514
+   ],
+   "left eye": [
+    -0.237,
+    0.345
+   ],
+   "right eye": [
+    0.228,
+    0.345
+   ],
+   "smile": [
+    -0.002,
+    0.062
+   ],
+   "shell": [
+    -0.002,
+    -0.119
+   ]
+  }
+ },
+ {
+  "id": "seahorse",
+  "look": "a seahorse in side view",
+  "seen": "Upright side view, facing left, tail curled inward",
+  "points": {
+   "snout": [
+    -0.395,
+    0.439
+   ],
+   "eye": [
+    -0.094,
+    0.664
+   ],
+   "crest": [
+    0.042,
+    0.912
+   ],
+   "belly": [
+    -0.16,
+    -0.07
+   ],
+   "back fin": [
+    0.36,
+    -0.023
+   ],
+   "tail tip": [
+    -0.021,
+    -0.702
+   ]
+  }
+ },
+ {
+  "id": "jellyfish",
+  "look": "a jellyfish with long tentacles",
+  "seen": "Upright, front view, facing viewer, tentacles dangling",
+  "points": {
+   "bell": [
+    0.002,
+    0.776
+   ],
+   "left eye": [
+    -0.196,
+    0.535
+   ],
+   "right eye": [
+    0.206,
+    0.531
+   ],
+   "left tentacle": [
+    -0.582,
+    -0.229
+   ],
+   "middle tentacle": [
+    0.152,
+    -0.498
+   ],
+   "right tentacle": [
+    0.577,
+    -0.206
+   ]
+  }
+ },
+ {
+  "id": "seal",
+  "look": "a seal in side view, head up",
+  "seen": "Side view, head raised, looking up and left",
+  "points": {
+   "eye": [
+    -0.755,
+    0.457
+   ],
+   "nose": [
+    -0.943,
+    0.548
+   ],
+   "front flipper": [
+    -0.552,
+    -0.444
+   ],
+   "body": [
+    0.049,
+    -0.221
+   ],
+   "rear flippers": [
+    0.797,
+    -0.421
+   ]
+  }
+ },
+ {
+  "id": "starfish",
+  "look": "a starfish seen from above",
+  "seen": "top view, five arms spread, one points straight up",
+  "points": {
+   "center": [
+    -0.002,
+    -0.127
+   ],
+   "top arm": [
+    0.005,
+    0.511
+   ],
+   "left arm": [
+    -0.594,
+    0.097
+   ],
+   "right arm": [
+    0.601,
+    0.092
+   ],
+   "lower arm": [
+    0.383,
+    -0.624
+   ]
+  }
+ },
+ {
+  "id": "shell",
+  "look": "a scallop sea shell",
+  "seen": "Front view, upright, broad edge up, hinge down",
+  "points": {
+   "scalloped rim": [
+    0.0,
+    0.927
+   ],
+   "central ridge": [
+    0.0,
+    0.091
+   ],
+   "side groove": [
+    -0.468,
+    0.061
+   ],
+   "hinge": [
+    -0.015,
+    -0.875
+   ],
+   "left ear": [
+    -0.445,
+    -0.831
+   ],
+   "right ear": [
+    0.451,
+    -0.831
+   ]
+  }
+ },
+ {
+  "id": "orca",
+  "look": "a jumping orca in side view",
+  "seen": "Side view, leaping up and right, tail down",
+  "points": {
+   "eye": [
+    0.552,
+    0.595
+   ],
+   "mouth": [
+    0.798,
+    0.568
+   ],
+   "dorsal fin": [
+    -0.25,
+    0.744
+   ],
+   "front flipper": [
+    0.231,
+    0.142
+   ],
+   "far flipper": [
+    0.429,
+    0.098
+   ],
+   "tail": [
+    -0.771,
+    -0.624
+   ]
+  }
+ },
+ {
+  "id": "stingray",
+  "look": "a manta ray seen from above",
+  "seen": "Underside view, head points up, fins spread wide",
+  "points": {
+   "mouth": [
+    0.0,
+    0.691
+   ],
+   "eye": [
+    -0.322,
+    0.676
+   ],
+   "gills": [
+    0.267,
+    0.352
+   ],
+   "left fin": [
+    -0.656,
+    0.232
+   ],
+   "right fin": [
+    0.656,
+    0.232
+   ],
+   "tail": [
+    -0.013,
+    -0.644
+   ]
+  }
+ },
+ {
+  "id": "eagle",
+  "look": "an eagle with spread wings, front view",
+  "seen": "Front view, wings spread upward, looking toward the viewer",
+  "points": {
+   "left wing": [
+    -0.656,
+    0.291
+   ],
+   "right wing": [
+    0.656,
+    0.291
+   ],
+   "eye": [
+    0.109,
+    0.472
+   ],
+   "beak": [
+    0.0,
+    0.389
+   ],
+   "talons": [
+    0.171,
+    -0.738
+   ],
+   "tail": [
+    0.0,
+    -0.847
+   ]
+  }
+ },
+ {
+  "id": "parrot",
+  "look": "a parrot sitting on a branch, side view",
+  "seen": "Perched, side view, looks left, tail angles down right",
+  "points": {
+   "eye": [
+    -0.419,
+    0.816
+   ],
+   "beak": [
+    -0.641,
+    0.72
+   ],
+   "wing": [
+    0.03,
+    0.169
+   ],
+   "feet": [
+    -0.139,
+    -0.403
+   ],
+   "branch": [
+    0.199,
+    -0.507
+   ],
+   "tail": [
+    0.532,
+    -0.785
+   ]
+  }
+ },
+ {
+  "id": "flamingo",
+  "look": "a flamingo standing on one leg, side view",
+  "seen": "Side view, faces left, stands on one leg",
+  "points": {
+   "eye": [
+    -0.359,
+    0.895
+   ],
+   "beak": [
+    -0.519,
+    0.755
+   ],
+   "neck": [
+    -0.332,
+    0.551
+   ],
+   "wing": [
+    0.114,
+    0.322
+   ],
+   "bent leg": [
+    0.305,
+    -0.169
+   ],
+   "standing foot": [
+    -0.103,
+    -0.942
+   ]
+  }
+ },
+ {
+  "id": "peacock",
+  "look": "a peacock with its tail spread, front view",
+  "seen": "Standing, front view, looks at viewer, tail spread",
+  "points": {
+   "crest": [
+    0.002,
+    0.862
+   ],
+   "eye": [
+    -0.095,
+    0.582
+   ],
+   "beak": [
+    0.002,
+    0.474
+   ],
+   "tail feather": [
+    0.714,
+    0.388
+   ],
+   "wing": [
+    0.293,
+    -0.323
+   ],
+   "foot": [
+    0.151,
+    -0.888
+   ]
+  }
+ },
+ {
+  "id": "camel",
+  "look": "a camel with two humps, side view",
+  "seen": "Standing, side view, faces left, tail hangs down",
+  "points": {
+   "eye": [
+    -0.694,
+    0.804
+   ],
+   "ear": [
+    -0.505,
+    0.827
+   ],
+   "front hump": [
+    -0.038,
+    0.735
+   ],
+   "rear hump": [
+    0.466,
+    0.735
+   ],
+   "tail": [
+    0.949,
+    -0.008
+   ],
+   "front hoof": [
+    -0.101,
+    -0.89
+   ]
+  }
+ },
+ {
+  "id": "llama",
+  "look": "a llama in side view",
+  "seen": "Standing in side view, facing left, mouth closed",
+  "points": {
+   "ear": [
+    -0.361,
+    0.866
+   ],
+   "eye": [
+    -0.496,
+    0.722
+   ],
+   "mouth": [
+    -0.703,
+    0.616
+   ],
+   "neck": [
+    -0.372,
+    0.366
+   ],
+   "tail": [
+    0.691,
+    -0.018
+   ],
+   "front hoof": [
+    -0.241,
+    -0.968
+   ]
+  }
+ },
+ {
+  "id": "sloth",
+  "look": "a sloth hanging from a branch",
+  "seen": "Front view, hangs with legs curled, looks toward viewer",
+  "points": {
+   "branch": [
+    0.026,
+    0.562
+   ],
+   "left claws": [
+    -0.237,
+    0.588
+   ],
+   "right claws": [
+    0.276,
+    0.693
+   ],
+   "nose": [
+    0.105,
+    0.075
+   ],
+   "smile": [
+    0.105,
+    0.017
+   ],
+   "curled leg": [
+    -0.29,
+    -0.623
+   ]
+  }
+ },
+ {
+  "id": "raccoon",
+  "look": "a raccoon sitting, front view, ringed tail",
+  "seen": "Sitting upright, front view, looking toward the viewer",
+  "points": {
+   "ear": [
+    -0.505,
+    0.838
+   ],
+   "eye": [
+    0.069,
+    0.463
+   ],
+   "nose": [
+    -0.121,
+    0.291
+   ],
+   "front paw": [
+    -0.298,
+    -0.612
+   ],
+   "hind paw": [
+    0.204,
+    -0.892
+   ],
+   "ringed tail": [
+    0.582,
+    -0.585
+   ]
+  }
+ },
+ {
+  "id": "beaver",
+  "look": "a beaver with a flat tail, side view",
+  "seen": "Crouched, side view, looks left, tail flat",
+  "points": {
+   "eye": [
+    -0.756,
+    0.229
+   ],
+   "ear": [
+    -0.524,
+    0.281
+   ],
+   "front tooth": [
+    -0.876,
+    -0.006
+   ],
+   "front paw": [
+    -0.574,
+    -0.347
+   ],
+   "hind paw": [
+    -0.015,
+    -0.356
+   ],
+   "flat tail": [
+    0.739,
+    -0.278
+   ]
+  }
+ },
+ {
+  "id": "mole",
+  "look": "a mole with big digging paws, front view",
+  "seen": "Seated upright, front view, facing the viewer",
+  "points": {
+   "left eye": [
+    -0.26,
+    0.471
+   ],
+   "right eye": [
+    0.265,
+    0.471
+   ],
+   "snout": [
+    -0.0,
+    0.012
+   ],
+   "left paw": [
+    -0.403,
+    -0.371
+   ],
+   "right paw": [
+    0.422,
+    -0.371
+   ]
+  }
+ },
+ {
+  "id": "gorilla",
+  "look": "a gorilla on all fours, side view",
+  "seen": "On all fours, side view, facing left",
+  "points": {
+   "eye": [
+    -0.765,
+    0.455
+   ],
+   "ear": [
+    -0.559,
+    0.523
+   ],
+   "mouth": [
+    -0.83,
+    0.214
+   ],
+   "shoulder": [
+    -0.351,
+    0.182
+   ],
+   "front knuckles": [
+    -0.893,
+    -0.709
+   ],
+   "rear foot": [
+    0.369,
+    -0.727
+   ]
+  }
+ },
+ {
+  "id": "lizard",
+  "look": "a lizard seen from above",
+  "seen": "From above, legs splayed, head points upper left",
+  "points": {
+   "head": [
+    -0.599,
+    0.704
+   ],
+   "left eye": [
+    -0.772,
+    0.674
+   ],
+   "right eye": [
+    -0.462,
+    0.826
+   ],
+   "front foot": [
+    -0.817,
+    0.298
+   ],
+   "back": [
+    -0.221,
+    0.12
+   ],
+   "tail": [
+    0.41,
+    -0.648
+   ]
+  }
+ },
+ {
+  "id": "tadpole",
+  "look": "a young tadpole in side view: only a round body and a long tail fin, without any legs",
+  "seen": "Side view, facing left, tail extended straight right",
+  "points": {
+   "body": [
+    -0.528,
+    0.005
+   ],
+   "eye": [
+    -0.726,
+    0.003
+   ],
+   "mouth": [
+    -0.94,
+    -0.115
+   ],
+   "tail fin": [
+    0.339,
+    -0.146
+   ],
+   "tail tip": [
+    0.972,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "triceratops",
+  "look": "a triceratops dinosaur in side view",
+  "seen": "Standing, side view, looks left, tail curves right",
+  "points": {
+   "eye": [
+    -0.698,
+    0.15
+   ],
+   "brow horn": [
+    -0.793,
+    0.326
+   ],
+   "nose horn": [
+    -0.953,
+    0.095
+   ],
+   "frill": [
+    -0.405,
+    0.326
+   ],
+   "mouth": [
+    -0.843,
+    -0.084
+   ],
+   "tail": [
+    0.634,
+    -0.209
+   ]
+  }
+ },
+ {
+  "id": "stegosaurus",
+  "look": "a stegosaurus dinosaur in side view with back plates",
+  "seen": "Standing, side view, looks left, tail curves right",
+  "points": {
+   "eye": [
+    -0.854,
+    0.154
+   ],
+   "mouth": [
+    -0.928,
+    0.065
+   ],
+   "back plate": [
+    -0.074,
+    0.423
+   ],
+   "front foot": [
+    -0.422,
+    -0.552
+   ],
+   "hind foot": [
+    0.163,
+    -0.556
+   ],
+   "tail spike": [
+    0.888,
+    0.037
+   ]
+  }
+ },
+ {
+  "id": "pterosaur",
+  "look": "a pterosaur with spread wings",
+  "seen": "Front view, wings spread, feet dangling, looks slightly left",
+  "points": {
+   "crest": [
+    0.099,
+    0.57
+   ],
+   "eye": [
+    0.054,
+    0.415
+   ],
+   "beak": [
+    -0.065,
+    0.284
+   ],
+   "left wing": [
+    -0.613,
+    0.206
+   ],
+   "right wing": [
+    0.613,
+    0.206
+   ],
+   "foot": [
+    0.131,
+    -0.549
+   ]
+  }
+ },
+ {
+  "id": "mammoth",
+  "look": "a woolly mammoth in side view with long tusks",
+  "seen": "Standing on all fours, side view, facing left",
+  "points": {
+   "eye": [
+    -0.398,
+    0.292
+   ],
+   "ear": [
+    -0.11,
+    0.297
+   ],
+   "trunk": [
+    -0.572,
+    -0.374
+   ],
+   "front tusk": [
+    -0.709,
+    -0.27
+   ],
+   "back tusk": [
+    -0.809,
+    -0.212
+   ],
+   "tail": [
+    0.956,
+    -0.2
+   ]
+  }
+ },
+ {
+  "id": "ghost",
+  "look": "a cute friendly ghost floating, wavy bottom edge, smiling",
+  "seen": "Front view, floating, smiling at viewer, arms raised",
+  "points": {
+   "left eye": [
+    -0.181,
+    0.544
+   ],
+   "right eye": [
+    0.205,
+    0.464
+   ],
+   "smile": [
+    -0.048,
+    0.25
+   ],
+   "left arm": [
+    -0.741,
+    0.437
+   ],
+   "right arm": [
+    0.725,
+    0.117
+   ],
+   "wavy hem": [
+    0.059,
+    -0.923
+   ]
+  }
+ },
+ {
+  "id": "monster",
+  "look": "a round cute friendly monster with two small horns",
+  "seen": "Front view, faces viewer, standing with arms raised, smiling",
+  "points": {
+   "left horn": [
+    -0.344,
+    0.697
+   ],
+   "right horn": [
+    0.347,
+    0.695
+   ],
+   "left eye": [
+    -0.234,
+    0.192
+   ],
+   "mouth": [
+    -0.017,
+    -0.12
+   ],
+   "left hand": [
+    -0.839,
+    0.271
+   ],
+   "right hand": [
+    0.835,
+    0.219
+   ]
+  }
+ },
+ {
+  "id": "alien",
+  "look": "a friendly alien with big eyes and two antennas",
+  "seen": "Front view, faces viewer, standing, smiling, waving left",
+  "points": {
+   "left antenna": [
+    -0.074,
+    0.829
+   ],
+   "right antenna": [
+    0.445,
+    0.815
+   ],
+   "left eye": [
+    -0.127,
+    0.243
+   ],
+   "right eye": [
+    0.339,
+    0.184
+   ],
+   "smile": [
+    0.073,
+    -0.037
+   ],
+   "waving hand": [
+    -0.448,
+    0.096
+   ]
+  }
+ },
+ {
+  "id": "mermaid",
+  "look": "a mermaid figurine with a fish tail, side view",
+  "seen": "Side view, looks left, hand under chin, tail up",
+  "points": {
+   "eye": [
+    -0.644,
+    0.708
+   ],
+   "hair": [
+    -0.273,
+    0.356
+   ],
+   "raised hand": [
+    -0.785,
+    0.448
+   ],
+   "shell top": [
+    -0.678,
+    0.098
+   ],
+   "scaly tail": [
+    -0.292,
+    -0.665
+   ],
+   "tail fin": [
+    0.475,
+    -0.276
+   ]
+  }
+ },
+ {
+  "id": "fairy",
+  "look": "a small fairy figurine with butterfly wings and a wand",
+  "seen": "Front view, smiling toward viewer, wand raised right",
+  "points": {
+   "smile": [
+    0.027,
+    0.349
+   ],
+   "hair bun": [
+    -0.185,
+    0.908
+   ],
+   "left wing": [
+    -0.481,
+    0.272
+   ],
+   "right wing": [
+    0.437,
+    0.141
+   ],
+   "wand star": [
+    0.708,
+    0.899
+   ],
+   "dress flower": [
+    0.092,
+    -0.095
+   ]
+  }
+ },
+ {
+  "id": "wizardhat",
+  "look": "a pointed wizard hat with a wide brim",
+  "seen": "Upright, front view from slightly above, tip curls right",
+  "points": {
+   "curled tip": [
+    0.491,
+    0.771
+   ],
+   "crown": [
+    -0.026,
+    0.06
+   ],
+   "crown base": [
+    0.0,
+    -0.457
+   ],
+   "wide brim": [
+    0.0,
+    -0.819
+   ]
+  }
+ },
+ {
+  "id": "treasure",
+  "look": "an open treasure chest full of coins",
+  "seen": "Front view from slightly above, lid raised, facing viewer",
+  "points": {
+   "lid": [
+    -0.037,
+    0.847
+   ],
+   "lid emblem": [
+    -0.003,
+    0.577
+   ],
+   "coins": [
+    -0.037,
+    0.013
+   ],
+   "lock plate": [
+    0.08,
+    -0.47
+   ],
+   "front panel": [
+    -0.47,
+    -0.737
+   ]
+  }
+ },
+ {
+  "id": "sword",
+  "look": "a medieval sword standing upright",
+  "seen": "Upright, front view, blade points down",
+  "points": {
+   "pommel": [
+    0.0,
+    0.886
+   ],
+   "grip": [
+    0.0,
+    0.62
+   ],
+   "crossguard": [
+    0.0,
+    0.387
+   ],
+   "blade": [
+    0.0,
+    -0.251
+   ],
+   "tip": [
+    0.0,
+    -0.962
+   ]
+  }
+ },
+ {
+  "id": "knight",
+  "look": "a knight figurine in full armor with a shield, front view",
+  "seen": "Front view, standing, facing viewer, sword pointing down",
+  "points": {
+   "helmet": [
+    0.033,
+    0.699
+   ],
+   "plume": [
+    0.09,
+    0.917
+   ],
+   "shield": [
+    -0.301,
+    -0.132
+   ],
+   "chest emblem": [
+    0.042,
+    0.134
+   ],
+   "sword blade": [
+    0.444,
+    -0.599
+   ]
+  }
+ },
+ {
+  "id": "pirate",
+  "look": "a pirate figurine with hat and eye patch, front view",
+  "seen": "Front view, smiling at viewer, sword raised right",
+  "points": {
+   "hat": [
+    -0.072,
+    0.8
+   ],
+   "eye patch": [
+    0.025,
+    0.533
+   ],
+   "smile": [
+    -0.076,
+    0.41
+   ],
+   "sword": [
+    0.506,
+    0.297
+   ],
+   "belt buckle": [
+    -0.069,
+    -0.194
+   ],
+   "boot": [
+    0.221,
+    -0.887
+   ]
+  }
+ },
+ {
+  "id": "astronaut",
+  "look": "an astronaut figurine in a space suit, front view",
+  "seen": "Standing upright, arms down, front view, facing viewer",
+  "points": {
+   "helmet": [
+    -0.002,
+    0.929
+   ],
+   "eye": [
+    -0.145,
+    0.548
+   ],
+   "smile": [
+    -0.002,
+    0.398
+   ],
+   "chest panel": [
+    -0.002,
+    -0.036
+   ],
+   "glove": [
+    0.462,
+    -0.381
+   ],
+   "boot": [
+    0.224,
+    -0.869
+   ]
+  }
+ },
+ {
+  "id": "santa",
+  "look": "a Santa Claus figurine with a sack, front view",
+  "seen": "Front view, faces viewer, stands with one hand raised",
+  "points": {
+   "hat": [
+    -0.044,
+    0.883
+   ],
+   "raised hand": [
+    -0.572,
+    0.443
+   ],
+   "beard": [
+    -0.066,
+    0.377
+   ],
+   "sack": [
+    0.573,
+    0.112
+   ],
+   "belt buckle": [
+    -0.044,
+    -0.152
+   ],
+   "boot": [
+    0.221,
+    -0.879
+   ]
+  }
+ },
+ {
+  "id": "present",
+  "look": "a gift box with a bow",
+  "seen": "Upright, facing viewer, slightly from above",
+  "points": {
+   "left loop": [
+    -0.376,
+    0.874
+   ],
+   "right loop": [
+    0.371,
+    0.874
+   ],
+   "bow knot": [
+    0.0,
+    0.509
+   ],
+   "lid": [
+    -0.455,
+    0.065
+   ],
+   "ribbon": [
+    0.0,
+    -0.346
+   ],
+   "box front": [
+    -0.427,
+    -0.558
+   ]
+  }
+ },
+ {
+  "id": "snowflake",
+  "look": "a six-armed snowflake",
+  "seen": "Front view, eight arms radiating outward",
+  "points": {
+   "center": [
+    0.0,
+    -0.0
+   ],
+   "top arm": [
+    0.0,
+    0.85
+   ],
+   "right arm": [
+    0.85,
+    -0.0
+   ],
+   "bottom arm": [
+    0.0,
+    -0.85
+   ],
+   "left arm": [
+    -0.85,
+    -0.0
+   ],
+   "side branch": [
+    0.432,
+    0.604
+   ]
+  }
+ },
+ {
+  "id": "pumpkin",
+  "look": "a pumpkin",
+  "seen": "Upright, front view, curved stem points right",
+  "points": {
+   "stem": [
+    -0.014,
+    0.667
+   ],
+   "stem tip": [
+    0.313,
+    0.894
+   ],
+   "center rib": [
+    -0.02,
+    -0.34
+   ],
+   "left rib": [
+    -0.571,
+    -0.284
+   ],
+   "right rib": [
+    0.551,
+    -0.284
+   ]
+  }
+ },
+ {
+  "id": "candle",
+  "look": "a burning candle on a small plate",
+  "seen": "Upright, front view from slightly above, flame points up",
+  "points": {
+   "flame": [
+    0.014,
+    0.64
+   ],
+   "wick": [
+    0.003,
+    0.316
+   ],
+   "wax drip": [
+    -0.148,
+    -0.139
+   ],
+   "body": [
+    0.006,
+    -0.49
+   ],
+   "plate": [
+    0.003,
+    -0.903
+   ]
+  }
+ },
+ {
+  "id": "bell",
+  "look": "a bell with a loop on top",
+  "seen": "Upright, front view from slightly below, opening points down",
+  "points": {
+   "top loop": [
+    0.0,
+    0.919
+   ],
+   "body": [
+    0.0,
+    -0.018
+   ],
+   "rim": [
+    0.355,
+    -0.638
+   ],
+   "clapper": [
+    0.0,
+    -0.865
+   ]
+  }
+ },
+ {
+  "id": "firetruck",
+  "look": "a fire truck with a ladder, side view",
+  "seen": "Side view, faces left, ladder angled up right",
+  "points": {
+   "front wheel": [
+    -0.548,
+    -0.343
+   ],
+   "rear wheel": [
+    0.405,
+    -0.343
+   ],
+   "cab window": [
+    -0.372,
+    0.172
+   ],
+   "ladder": [
+    0.339,
+    0.328
+   ],
+   "bucket": [
+    0.905,
+    0.419
+   ],
+   "side hatch": [
+    0.119,
+    -0.198
+   ]
+  }
+ },
+ {
+  "id": "policecar",
+  "look": "a police car with a light bar, side view",
+  "seen": "Side view, slightly from above, facing right",
+  "points": {
+   "light bar": [
+    -0.127,
+    0.463
+   ],
+   "front wheel": [
+    0.571,
+    -0.4
+   ],
+   "rear wheel": [
+    -0.626,
+    -0.392
+   ],
+   "side mirror": [
+    0.277,
+    -0.023
+   ],
+   "headlight": [
+    0.868,
+    -0.135
+   ],
+   "door handle": [
+    -0.011,
+    -0.13
+   ]
+  }
+ },
+ {
+  "id": "ambulance",
+  "look": "an ambulance, side view",
+  "seen": "Still, side view, front points left",
+  "points": {
+   "roof light": [
+    -0.002,
+    0.468
+   ],
+   "side window": [
+    -0.324,
+    0.14
+   ],
+   "headlight": [
+    -0.88,
+    -0.106
+   ],
+   "front wheel": [
+    -0.643,
+    -0.348
+   ],
+   "rear wheel": [
+    0.493,
+    -0.348
+   ],
+   "door handle": [
+    0.798,
+    -0.033
+   ]
+  }
+ },
+ {
+  "id": "bus",
+  "look": "a bus in side view",
+  "seen": "Side view, faces right, doors closed",
+  "points": {
+   "rear wheel": [
+    -0.525,
+    -0.276
+   ],
+   "front wheel": [
+    0.472,
+    -0.278
+   ],
+   "doors": [
+    0.762,
+    -0.069
+   ],
+   "side window": [
+    0.047,
+    0.102
+   ],
+   "roof": [
+    0.036,
+    0.365
+   ],
+   "mirror": [
+    0.969,
+    0.16
+   ]
+  }
+ },
+ {
+  "id": "tractor",
+  "look": "a tractor in side view with a big rear wheel",
+  "seen": "Side view, facing left, large rear wheel",
+  "points": {
+   "rear wheel": [
+    0.583,
+    -0.305
+   ],
+   "front wheel": [
+    -0.686,
+    -0.449
+   ],
+   "roof": [
+    0.308,
+    0.643
+   ],
+   "exhaust pipe": [
+    -0.357,
+    0.37
+   ],
+   "steering wheel": [
+    0.068,
+    0.313
+   ],
+   "hood": [
+    -0.575,
+    0.144
+   ]
+  }
+ },
+ {
+  "id": "truck",
+  "look": "a dump truck in side view with plain headlights and an empty windshield",
+  "seen": "Side view, facing left, bed lowered",
+  "points": {
+   "window": [
+    -0.594,
+    0.273
+   ],
+   "headlight": [
+    -0.912,
+    -0.112
+   ],
+   "dump bed": [
+    0.345,
+    0.161
+   ],
+   "front wheel": [
+    -0.536,
+    -0.362
+   ],
+   "rear wheel": [
+    0.55,
+    -0.36
+   ],
+   "step": [
+    -0.116,
+    -0.289
+   ]
+  }
+ },
+ {
+  "id": "helicopter",
+  "look": "a helicopter in side view",
+  "seen": "Side view, nose left, skids level",
+  "points": {
+   "nose": [
+    -0.852,
+    -0.171
+   ],
+   "cockpit window": [
+    -0.593,
+    0.001
+   ],
+   "side door": [
+    -0.314,
+    -0.107
+   ],
+   "main rotor": [
+    -0.228,
+    0.377
+   ],
+   "tail rotor": [
+    0.876,
+    0.031
+   ],
+   "landing skid": [
+    -0.335,
+    -0.425
+   ]
+  }
+ },
+ {
+  "id": "submarine",
+  "look": "a submarine in side view with a periscope",
+  "seen": "Side view, points left, periscope raised",
+  "points": {
+   "bow": [
+    -0.835,
+    -0.223
+   ],
+   "periscope": [
+    -0.027,
+    0.386
+   ],
+   "tower": [
+    0.0,
+    0.115
+   ],
+   "porthole": [
+    -0.273,
+    -0.111
+   ],
+   "front fin": [
+    -0.451,
+    -0.404
+   ],
+   "propeller": [
+    0.923,
+    -0.208
+   ]
+  }
+ },
+ {
+  "id": "balloonship",
+  "look": "a hot air balloon with a basket",
+  "seen": "front view, upright, rounded top above hanging basket",
+  "points": {
+   "balloon": [
+    0.002,
+    0.399
+   ],
+   "collar": [
+    0.002,
+    -0.355
+   ],
+   "left rope": [
+    -0.175,
+    -0.465
+   ],
+   "right rope": [
+    0.162,
+    -0.465
+   ],
+   "basket": [
+    0.002,
+    -0.798
+   ]
+  }
+ },
+ {
+  "id": "motorcycle",
+  "look": "a motorcycle in side view",
+  "seen": "Upright in side view, facing left",
+  "points": {
+   "front wheel": [
+    -0.698,
+    -0.324
+   ],
+   "rear wheel": [
+    0.686,
+    -0.306
+   ],
+   "headlight": [
+    -0.598,
+    0.253
+   ],
+   "fuel tank": [
+    -0.109,
+    0.169
+   ],
+   "seat": [
+    0.347,
+    0.092
+   ],
+   "engine": [
+    -0.064,
+    -0.304
+   ]
+  }
+ },
+ {
+  "id": "scooter",
+  "look": "a kick scooter in side view",
+  "seen": "Upright in side view, front points left",
+  "points": {
+   "handlebar": [
+    -0.619,
+    0.52
+   ],
+   "stem": [
+    -0.665,
+    0.267
+   ],
+   "front wheel": [
+    -0.803,
+    -0.424
+   ],
+   "deck": [
+    0.071,
+    -0.401
+   ],
+   "rear wheel": [
+    0.808,
+    -0.424
+   ],
+   "rear fender": [
+    0.785,
+    -0.148
+   ]
+  }
+ },
+ {
+  "id": "skateboard",
+  "look": "a skateboard seen from the side and slightly above",
+  "seen": "Side view from slightly above, horizontal, both ends up",
+  "points": {
+   "deck": [
+    -0.002,
+    0.121
+   ],
+   "left tip": [
+    -0.936,
+    0.231
+   ],
+   "right tip": [
+    0.929,
+    0.218
+   ],
+   "left wheel": [
+    -0.603,
+    -0.169
+   ],
+   "right wheel": [
+    0.621,
+    -0.172
+   ],
+   "truck": [
+    0.478,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "ufo",
+  "look": "a flying saucer with a glass dome",
+  "seen": "Level, seen broadside, dome up, no visible front",
+  "points": {
+   "dome": [
+    0.0,
+    0.391
+   ],
+   "dome rim": [
+    0.0,
+    0.174
+   ],
+   "saucer rim": [
+    0.174,
+    -0.171
+   ],
+   "round bump": [
+    0.0,
+    -0.179
+   ],
+   "underside": [
+    0.0,
+    -0.526
+   ]
+  }
+ },
+ {
+  "id": "satellite",
+  "look": "a satellite with two solar panels",
+  "seen": "Front view, dish faces viewer, panels extend sideways",
+  "points": {
+   "left panel": [
+    -0.784,
+    -0.034
+   ],
+   "right panel": [
+    0.782,
+    -0.034
+   ],
+   "dish": [
+    0.0,
+    -0.167
+   ],
+   "antenna": [
+    0.0,
+    0.503
+   ],
+   "body": [
+    0.0,
+    0.229
+   ]
+  }
+ },
+ {
+  "id": "crane",
+  "look": "a tower crane",
+  "seen": "Side view, upright, long arm points left",
+  "points": {
+   "long arm": [
+    -0.364,
+    0.512
+   ],
+   "hook": [
+    -0.696,
+    -0.081
+   ],
+   "cabin": [
+    0.159,
+    0.383
+   ],
+   "tower": [
+    0.231,
+    -0.302
+   ],
+   "counterweight": [
+    0.844,
+    0.413
+   ],
+   "top joint": [
+    0.236,
+    0.919
+   ]
+  }
+ },
+ {
+  "id": "gamepad",
+  "look": "a video game controller seen from the front with buttons and two sticks",
+  "seen": "Front view, buttons face viewer, grips point down",
+  "points": {
+   "direction pad": [
+    -0.562,
+    0.274
+   ],
+   "face button": [
+    0.723,
+    0.281
+   ],
+   "left stick": [
+    -0.284,
+    0.003
+   ],
+   "right stick": [
+    0.276,
+    0.003
+   ],
+   "left grip": [
+    -0.771,
+    -0.384
+   ],
+   "right grip": [
+    0.771,
+    -0.384
+   ]
+  }
+ },
+ {
+  "id": "phone",
+  "look": "a smartphone seen from the front",
+  "seen": "Upright, front view, facing the viewer",
+  "points": {
+   "screen": [
+    -0.002,
+    0.007
+   ],
+   "earpiece": [
+    -0.005,
+    0.857
+   ],
+   "camera": [
+    0.151,
+    0.857
+   ],
+   "home button": [
+    0.0,
+    -0.847
+   ]
+  }
+ },
+ {
+  "id": "computer",
+  "look": "an open laptop computer",
+  "seen": "Open, front view from slightly above, screen faces viewer",
+  "points": {
+   "screen": [
+    0.0,
+    0.313
+   ],
+   "camera": [
+    0.0,
+    0.803
+   ],
+   "hinge": [
+    0.0,
+    -0.202
+   ],
+   "keyboard": [
+    0.0,
+    -0.369
+   ],
+   "touchpad": [
+    -0.011,
+    -0.599
+   ]
+  }
+ },
+ {
+  "id": "tv",
+  "look": "an old television set with two antennas and a plain empty screen",
+  "seen": "Upright, facing the viewer, two antennas spread upward",
+  "points": {
+   "screen": [
+    -0.165,
+    -0.234
+   ],
+   "left antenna": [
+    -0.241,
+    0.663
+   ],
+   "right antenna": [
+    0.262,
+    0.689
+   ],
+   "upper knob": [
+    0.534,
+    0.053
+   ],
+   "lower knob": [
+    0.534,
+    -0.201
+   ],
+   "speaker grille": [
+    0.534,
+    -0.498
+   ]
+  }
+ },
+ {
+  "id": "camera",
+  "look": "a photo camera seen from the front",
+  "seen": "Upright, seen from the front, lens facing the viewer",
+  "points": {
+   "lens": [
+    0.094,
+    -0.214
+   ],
+   "viewfinder": [
+    0.11,
+    0.503
+   ],
+   "shutter button": [
+    -0.693,
+    0.324
+   ],
+   "top dial": [
+    -0.441,
+    0.49
+   ],
+   "hand grip": [
+    -0.784,
+    -0.253
+   ],
+   "front button": [
+    0.729,
+    0.195
+   ]
+  }
+ },
+ {
+  "id": "book",
+  "look": "an open book",
+  "seen": "Spread wide, viewed from above, page edges facing viewer",
+  "points": {
+   "left page": [
+    -0.411,
+    0.181
+   ],
+   "right page": [
+    0.411,
+    0.181
+   ],
+   "center fold": [
+    0.0,
+    0.036
+   ],
+   "page edges": [
+    0.555,
+    -0.109
+   ],
+   "cover": [
+    0.0,
+    -0.423
+   ]
+  }
+ },
+ {
+  "id": "pencil",
+  "look": "a thick sharpened pencil, diagonal",
+  "seen": "Diagonal side view, sharpened tip points down left",
+  "points": {
+   "tip": [
+    -0.875,
+    -0.792
+   ],
+   "taper": [
+    -0.682,
+    -0.528
+   ],
+   "barrel": [
+    -0.033,
+    0.025
+   ],
+   "collar": [
+    0.592,
+    0.53
+   ],
+   "end cap": [
+    0.736,
+    0.626
+   ]
+  }
+ },
+ {
+  "id": "schoolbag",
+  "look": "a school backpack seen from the front",
+  "seen": "Upright, front view, facing the viewer",
+  "points": {
+   "handle": [
+    0.0,
+    0.956
+   ],
+   "shoulder strap": [
+    0.328,
+    0.785
+   ],
+   "zipper pull": [
+    -0.525,
+    0.249
+   ],
+   "front pocket": [
+    0.26,
+    -0.633
+   ],
+   "buckle": [
+    0.0,
+    -0.55
+   ]
+  }
+ },
+ {
+  "id": "clock",
+  "look": "an alarm clock with two bells on top",
+  "seen": "Upright, front view, facing the viewer",
+  "points": {
+   "left bell": [
+    -0.398,
+    0.558
+   ],
+   "right bell": [
+    0.403,
+    0.558
+   ],
+   "handle": [
+    0.003,
+    0.958
+   ],
+   "hour hand": [
+    -0.151,
+    -0.102
+   ],
+   "minute hand": [
+    0.172,
+    -0.058
+   ],
+   "clock face": [
+    0.003,
+    -0.202
+   ]
+  }
+ },
+ {
+  "id": "key",
+  "look": "an old key",
+  "seen": "Flat face visible, angled from upper left to lower right",
+  "points": {
+   "handle": [
+    -0.657,
+    0.183
+   ],
+   "collar": [
+    -0.141,
+    0.131
+   ],
+   "shaft": [
+    0.246,
+    -0.255
+   ],
+   "upper tooth": [
+    0.684,
+    -0.333
+   ],
+   "lower tooth": [
+    0.298,
+    -0.694
+   ],
+   "tip": [
+    0.762,
+    -0.797
+   ]
+  }
+ },
+ {
+  "id": "lightbulb",
+  "look": "a light bulb",
+  "seen": "Upright, side view, rounded end up, screw base down",
+  "points": {
+   "glass dome": [
+    0.0,
+    0.419
+   ],
+   "neck": [
+    0.0,
+    -0.244
+   ],
+   "screw threads": [
+    0.0,
+    -0.642
+   ],
+   "bottom tip": [
+    0.0,
+    -0.96
+   ]
+  }
+ },
+ {
+  "id": "umbrella",
+  "look": "an open umbrella, side view",
+  "seen": "Open, side view, tip points up, underside visible",
+  "points": {
+   "top tip": [
+    0.0,
+    0.905
+   ],
+   "canopy": [
+    0.0,
+    0.595
+   ],
+   "support rib": [
+    0.129,
+    0.31
+   ],
+   "shaft": [
+    0.0,
+    -0.233
+   ],
+   "curved handle": [
+    -0.155,
+    -0.905
+   ]
+  }
+ },
+ {
+  "id": "balloon",
+  "look": "a balloon with a string",
+  "seen": "Front view, upright, with a short string curling downward",
+  "points": {
+   "balloon body": [
+    0.002,
+    0.384
+   ],
+   "knot": [
+    0.002,
+    -0.365
+   ],
+   "string": [
+    -0.026,
+    -0.664
+   ],
+   "string tip": [
+    0.012,
+    -0.961
+   ]
+  }
+ },
+ {
+  "id": "kite",
+  "look": "a diamond shaped kite with a tail of bows",
+  "seen": "Front view, upright, tip points up, tail curves down",
+  "points": {
+   "top tip": [
+    -0.002,
+    0.964
+   ],
+   "crosspiece": [
+    0.0,
+    0.549
+   ],
+   "top bow": [
+    0.002,
+    -0.043
+   ],
+   "middle bow": [
+    -0.163,
+    -0.419
+   ],
+   "bottom bow": [
+    -0.006,
+    -0.783
+   ],
+   "tail tip": [
+    -0.022,
+    -0.985
+   ]
+  }
+ },
+ {
+  "id": "drum",
+  "look": "a drum with two drumsticks",
+  "seen": "Front view from slightly above, two sticks crossed",
+  "points": {
+   "drumhead": [
+    0.003,
+    0.503
+   ],
+   "shell": [
+    -0.408,
+    0.028
+   ],
+   "top rim": [
+    0.028,
+    0.421
+   ],
+   "drumstick": [
+    -0.359,
+    0.2
+   ]
+  }
+ },
+ {
+  "id": "piano",
+  "look": "a grand piano",
+  "seen": "Side view, keyboard left, lid raised, standing upright",
+  "points": {
+   "keyboard": [
+    -0.498,
+    0.064
+   ],
+   "lid": [
+    0.181,
+    0.494
+   ],
+   "lid prop": [
+    -0.453,
+    0.449
+   ],
+   "front leg": [
+    -0.702,
+    -0.412
+   ],
+   "back leg": [
+    0.793,
+    -0.367
+   ],
+   "pedals": [
+    -0.521,
+    -0.616
+   ]
+  }
+ },
+ {
+  "id": "trumpet",
+  "look": "a trumpet in side view",
+  "seen": "Side view, horizontal, bell points right",
+  "points": {
+   "mouthpiece": [
+    -0.959,
+    0.086
+   ],
+   "bell": [
+    0.883,
+    0.101
+   ],
+   "valve button": [
+    0.046,
+    0.287
+   ],
+   "curved tube": [
+    0.538,
+    -0.101
+   ]
+  }
+ },
+ {
+  "id": "violin",
+  "look": "a violin standing upright with its bow",
+  "seen": "Upright, front view, neck pointing up, bow right",
+  "points": {
+   "scroll": [
+    -0.074,
+    0.92
+   ],
+   "tuning peg": [
+    0.061,
+    0.802
+   ],
+   "fingerboard": [
+    -0.081,
+    0.16
+   ],
+   "bridge": [
+    -0.088,
+    -0.405
+   ],
+   "chin rest": [
+    -0.269,
+    -0.796
+   ],
+   "bow": [
+    0.312,
+    -0.066
+   ]
+  }
+ },
+ {
+  "id": "microphone",
+  "look": "a stage microphone",
+  "seen": "Side view, tilted diagonally, head points upper left",
+  "points": {
+   "grille": [
+    -0.265,
+    0.608
+   ],
+   "collar": [
+    -0.074,
+    0.233
+   ],
+   "handle": [
+    0.188,
+    -0.294
+   ],
+   "end cap": [
+    0.495,
+    -0.85
+   ]
+  }
+ },
+ {
+  "id": "note",
+  "look": "two connected eighth notes, a music symbol",
+  "seen": "Front view, upright, beam slopes upward to the right",
+  "points": {
+   "left head": [
+    -0.526,
+    -0.679
+   ],
+   "right head": [
+    0.493,
+    -0.391
+   ],
+   "left stem": [
+    -0.343,
+    0.027
+   ],
+   "right stem": [
+    0.702,
+    0.236
+   ],
+   "beam": [
+    0.127,
+    0.654
+   ]
+  }
+ },
+ {
+  "id": "basketball",
+  "look": "a basketball with deep seams",
+  "seen": "Front view, round, with deep seams facing the viewer",
+  "points": {
+   "horizontal seam": [
+    -0.539,
+    -0.015
+   ],
+   "curved seam": [
+    0.383,
+    -0.248
+   ],
+   "upper panel": [
+    -0.225,
+    0.611
+   ],
+   "lower panel": [
+    -0.204,
+    -0.688
+   ]
+  }
+ },
+ {
+  "id": "tennisracket",
+  "look": "a tennis racket with a ball",
+  "seen": "Front view, angled up right, ball overlaps lower rim",
+  "points": {
+   "rim": [
+    0.223,
+    0.931
+   ],
+   "strings": [
+    0.213,
+    0.431
+   ],
+   "handle": [
+    -0.436,
+    -0.666
+   ],
+   "ball": [
+    0.365,
+    -0.162
+   ]
+  }
+ },
+ {
+  "id": "trophy",
+  "look": "a trophy cup with two handles",
+  "seen": "upright, front view from slightly above, opening faces up",
+  "points": {
+   "rim": [
+    0.002,
+    0.765
+   ],
+   "bowl": [
+    0.002,
+    0.232
+   ],
+   "left handle": [
+    -0.927,
+    0.389
+   ],
+   "right handle": [
+    0.93,
+    0.389
+   ],
+   "stem": [
+    0.002,
+    -0.47
+   ],
+   "base": [
+    0.002,
+    -0.748
+   ]
+  }
+ },
+ {
+  "id": "medal",
+  "look": "a medal on a ribbon",
+  "seen": "Front view, hanging straight down, facing the viewer",
+  "points": {
+   "ribbon": [
+    0.176,
+    0.538
+   ],
+   "clasp": [
+    -0.176,
+    0.089
+   ],
+   "star": [
+    0.0,
+    -0.504
+   ],
+   "rim": [
+    0.0,
+    -0.94
+   ]
+  }
+ },
+ {
+  "id": "shoe",
+  "look": "a plain sneaker in side view with laces, without any logo or stripes",
+  "seen": "Side view, resting flat, toe pointing left",
+  "points": {
+   "toe": [
+    -0.741,
+    -0.158
+   ],
+   "laces": [
+    -0.154,
+    0.177
+   ],
+   "tongue": [
+    0.169,
+    0.392
+   ],
+   "collar": [
+    0.573,
+    0.117
+   ],
+   "heel": [
+    0.838,
+    -0.061
+   ],
+   "sole": [
+    0.002,
+    -0.379
+   ]
+  }
+ },
+ {
+  "id": "hat",
+  "look": "a top hat",
+  "seen": "Upright, front view from slightly above, points up",
+  "points": {
+   "top": [
+    0.002,
+    0.764
+   ],
+   "crown": [
+    0.002,
+    0.068
+   ],
+   "brim": [
+    0.002,
+    -0.741
+   ]
+  }
+ },
+ {
+  "id": "glasses",
+  "look": "a pair of round glasses, front view",
+  "seen": "Front view, facing the viewer, arms folded behind",
+  "points": {
+   "left rim": [
+    -0.478,
+    0.327
+   ],
+   "right rim": [
+    0.478,
+    0.327
+   ],
+   "bridge": [
+    0.0,
+    0.128
+   ],
+   "left arm": [
+    -0.902,
+    -0.241
+   ],
+   "right arm": [
+    0.902,
+    -0.241
+   ]
+  }
+ },
+ {
+  "id": "chair",
+  "look": "a simple chair",
+  "seen": "Upright, seen from the front, facing the viewer",
+  "points": {
+   "backrest": [
+    0.002,
+    0.877
+   ],
+   "back slat": [
+    -0.149,
+    0.405
+   ],
+   "seat": [
+    0.002,
+    -0.095
+   ],
+   "left leg": [
+    -0.544,
+    -0.627
+   ],
+   "right leg": [
+    0.542,
+    -0.627
+   ]
+  }
+ },
+ {
+  "id": "bed",
+  "look": "a cozy bed with a pillow and a blanket",
+  "seen": "Side view, head left, foot right",
+  "points": {
+   "headboard": [
+    -0.79,
+    0.45
+   ],
+   "pillow": [
+    -0.57,
+    0.158
+   ],
+   "blanket": [
+    0.259,
+    -0.135
+   ],
+   "mattress": [
+    -0.643,
+    -0.135
+   ],
+   "footboard": [
+    0.917,
+    -0.184
+   ],
+   "leg": [
+    0.856,
+    -0.549
+   ]
+  }
+ },
+ {
+  "id": "bathtub",
+  "look": "a bathtub with feet, full of foam",
+  "seen": "Upright, facing viewer, seen slightly from above",
+  "points": {
+   "foam": [
+    0.0,
+    0.607
+   ],
+   "rim": [
+    0.0,
+    0.451
+   ],
+   "front panel": [
+    0.0,
+    -0.147
+   ],
+   "left foot": [
+    -0.576,
+    -0.59
+   ],
+   "right foot": [
+    0.576,
+    -0.59
+   ]
+  }
+ },
+ {
+  "id": "toilet",
+  "look": "a toilet bowl with an open lid, slightly from the side",
+  "seen": "Slight side view, bowl faces left, lid raised",
+  "points": {
+   "lid": [
+    0.155,
+    0.435
+   ],
+   "bowl": [
+    -0.377,
+    -0.382
+   ],
+   "tank": [
+    0.579,
+    0.143
+   ],
+   "flush button": [
+    0.551,
+    0.64
+   ],
+   "base": [
+    -0.151,
+    -0.822
+   ]
+  }
+ },
+ {
+  "id": "poop",
+  "look": "a cute swirly cartoon pile of poo like soft ice cream with a happy face",
+  "seen": "Front view, facing viewer, smiling with both arms raised",
+  "points": {
+   "swirl tip": [
+    -0.029,
+    0.887
+   ],
+   "left eye": [
+    -0.221,
+    -0.148
+   ],
+   "right eye": [
+    0.205,
+    -0.148
+   ],
+   "mouth": [
+    -0.007,
+    -0.44
+   ],
+   "thumbs up": [
+    -0.894,
+    0.007
+   ],
+   "waving hand": [
+    0.86,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "toothbrush",
+  "look": "a toothbrush with paste on it",
+  "seen": "Angled top view, points upper right",
+  "points": {
+   "handle": [
+    -0.45,
+    -0.346
+   ],
+   "neck": [
+    0.262,
+    0.137
+   ],
+   "bristles": [
+    0.717,
+    0.45
+   ],
+   "toothpaste": [
+    0.631,
+    0.649
+   ]
+  }
+ },
+ {
+  "id": "anchor",
+  "look": "a ship anchor",
+  "seen": "Front view, upright, curved tips point up",
+  "points": {
+   "top ring": [
+    -0.005,
+    0.939
+   ],
+   "crossbar": [
+    -0.189,
+    0.35
+   ],
+   "shank": [
+    -0.005,
+    -0.111
+   ],
+   "left fluke": [
+    -0.65,
+    -0.226
+   ],
+   "right fluke": [
+    0.641,
+    -0.226
+   ],
+   "crown": [
+    -0.005,
+    -0.734
+   ]
+  }
+ },
+ {
+  "id": "telescope",
+  "look": "a telescope on a tripod",
+  "seen": "Three-quarter side view, tripod spread, tube points upper right",
+  "points": {
+   "front lens": [
+    0.502,
+    0.836
+   ],
+   "tube": [
+    0.159,
+    0.676
+   ],
+   "eyepiece": [
+    -0.504,
+    0.356
+   ],
+   "pivot knob": [
+    -0.115,
+    0.402
+   ],
+   "tripod hub": [
+    -0.047,
+    -0.009
+   ],
+   "front leg": [
+    -0.047,
+    -0.398
+   ]
+  }
+ },
+ {
+  "id": "magnet",
+  "look": "a horseshoe magnet",
+  "seen": "Front view, upright U shape, both tips pointing up",
+  "points": {
+   "left tip": [
+    -0.59,
+    0.914
+   ],
+   "right tip": [
+    0.594,
+    0.914
+   ],
+   "left arm": [
+    -0.59,
+    0.295
+   ],
+   "right arm": [
+    0.591,
+    0.295
+   ],
+   "bottom curve": [
+    -0.003,
+    -0.759
+   ]
+  }
+ },
+ {
+  "id": "bridge",
+  "look": "a stone arch bridge, side view",
+  "seen": "Side view, spans left to right, arches upward",
+  "points": {
+   "top rail": [
+    0.0,
+    0.375
+   ],
+   "arch": [
+    0.0,
+    0.128
+   ],
+   "left pillar": [
+    -0.917,
+    -0.172
+   ],
+   "right pillar": [
+    0.915,
+    -0.172
+   ],
+   "stone block": [
+    -0.74,
+    -0.04
+   ]
+  }
+ },
+ {
+  "id": "tent",
+  "look": "a camping tent",
+  "seen": "Upright, front view, doorway faces viewer, peak points up",
+  "points": {
+   "peak": [
+    -0.002,
+    0.63
+   ],
+   "door flap": [
+    -0.169,
+    -0.301
+   ],
+   "doorway": [
+    0.117,
+    -0.421
+   ],
+   "left rope": [
+    -0.805,
+    -0.382
+   ],
+   "right rope": [
+    0.785,
+    -0.373
+   ],
+   "stake": [
+    0.929,
+    -0.564
+   ]
+  }
+ },
+ {
+  "id": "lighthouse",
+  "look": "a lighthouse",
+  "seen": "Upright, front and right sides visible, tower pointing up",
+  "points": {
+   "dome": [
+    -0.081,
+    0.858
+   ],
+   "lantern room": [
+    -0.077,
+    0.685
+   ],
+   "balcony": [
+    -0.083,
+    0.532
+   ],
+   "tower": [
+    -0.071,
+    0.049
+   ],
+   "door": [
+    0.095,
+    -0.583
+   ],
+   "stairs": [
+    0.006,
+    -0.839
+   ]
+  }
+ },
+ {
+  "id": "windmill",
+  "look": "a Dutch windmill",
+  "seen": "Upright, facing viewer, four sails form an X",
+  "points": {
+   "roof": [
+    0.0,
+    0.768
+   ],
+   "sail": [
+    0.363,
+    0.695
+   ],
+   "hub": [
+    0.0,
+    0.361
+   ],
+   "balcony": [
+    0.0,
+    -0.285
+   ],
+   "round window": [
+    0.0,
+    -0.435
+   ],
+   "front door": [
+    0.0,
+    -0.781
+   ]
+  }
+ },
+ {
+  "id": "pyramid",
+  "look": "an Egyptian stone pyramid",
+  "seen": "Front view, upright, flat face, tip points up",
+  "points": {
+   "tip": [
+    0.0,
+    0.8
+   ],
+   "capstone": [
+    0.0,
+    0.521
+   ],
+   "stone block": [
+    0.162,
+    0.045
+   ],
+   "base": [
+    0.0,
+    -0.769
+   ]
+  }
+ },
+ {
+  "id": "skyscraper",
+  "look": "a tall skyscraper with windows",
+  "seen": "Front view, standing upright, spire pointing straight up",
+  "points": {
+   "spire": [
+    0.0,
+    0.935
+   ],
+   "stepped crown": [
+    0.0,
+    0.722
+   ],
+   "windows": [
+    0.004,
+    -0.066
+   ],
+   "doorway": [
+    0.002,
+    -0.952
+   ]
+  }
+ },
+ {
+  "id": "eiffeltower",
+  "look": "the Eiffel Tower",
+  "seen": "Front view, standing upright, spire pointing up",
+  "points": {
+   "spire": [
+    0.0,
+    0.934
+   ],
+   "upper platform": [
+    0.0,
+    0.013
+   ],
+   "lower platform": [
+    0.0,
+    -0.465
+   ],
+   "arch": [
+    0.0,
+    -0.592
+   ],
+   "left foot": [
+    -0.371,
+    -0.954
+   ],
+   "right foot": [
+    0.368,
+    -0.954
+   ]
+  }
+ },
+ {
+  "id": "igloo",
+  "look": "an igloo made of blocks",
+  "seen": "Three-quarter front view, upright dome, entrance faces lower left",
+  "points": {
+   "entrance": [
+    -0.684,
+    -0.446
+   ],
+   "arch": [
+    -0.7,
+    -0.099
+   ],
+   "dome top": [
+    0.042,
+    0.591
+   ],
+   "wall block": [
+    0.188,
+    0.008
+   ],
+   "base block": [
+    0.194,
+    -0.517
+   ]
+  }
+ },
+ {
+  "id": "pizza",
+  "look": "a slice of pizza with toppings",
+  "seen": "Top view, wide crust above, tip pointing down",
+  "points": {
+   "crust": [
+    0.0,
+    0.852
+   ],
+   "mushroom": [
+    -0.076,
+    0.531
+   ],
+   "round topping": [
+    -0.018,
+    0.169
+   ],
+   "leaf topping": [
+    0.513,
+    0.406
+   ],
+   "tip": [
+    -0.005,
+    -0.935
+   ]
+  }
+ },
+ {
+  "id": "banana",
+  "look": "a banana",
+  "seen": "Side view, curves downward, stem upper left, tip right",
+  "points": {
+   "stem": [
+    -0.855,
+    0.549
+   ],
+   "peel": [
+    -0.098,
+    -0.342
+   ],
+   "tip": [
+    0.901,
+    -0.369
+   ]
+  }
+ },
+ {
+  "id": "strawberry",
+  "look": "a strawberry",
+  "seen": "Front view, upright, pointed end down",
+  "points": {
+   "stem": [
+    0.036,
+    0.884
+   ],
+   "leaf": [
+    -0.238,
+    0.681
+   ],
+   "seed": [
+    0.044,
+    -0.058
+   ],
+   "tip": [
+    -0.005,
+    -0.937
+   ]
+  }
+ },
+ {
+  "id": "carrot",
+  "look": "a carrot with leaves",
+  "seen": "Side view, diagonal, leaves upper left, tip lower right",
+  "points": {
+   "leaves": [
+    -0.427,
+    0.711
+   ],
+   "leaf stems": [
+    -0.332,
+    0.261
+   ],
+   "root": [
+    0.095,
+    -0.166
+   ],
+   "groove": [
+    0.261,
+    -0.427
+   ],
+   "tip": [
+    0.924,
+    -0.948
+   ]
+  }
+ },
+ {
+  "id": "cherry",
+  "look": "two cherries on their stems",
+  "seen": "Front view, fruits side by side, stems curve up-left",
+  "points": {
+   "left cherry": [
+    -0.475,
+    -0.504
+   ],
+   "right cherry": [
+    0.475,
+    -0.511
+   ],
+   "left stem": [
+    -0.186,
+    0.269
+   ],
+   "right stem": [
+    0.227,
+    0.361
+   ],
+   "stem tip": [
+    -0.336,
+    0.886
+   ]
+  }
+ },
+ {
+  "id": "melon",
+  "look": "a slice of watermelon with seeds",
+  "seen": "Front view, broad face forward, curved edge down",
+  "points": {
+   "rind": [
+    -0.003,
+    -0.55
+   ],
+   "flesh": [
+    0.05,
+    0.079
+   ],
+   "upper seed": [
+    0.076,
+    0.367
+   ],
+   "left seed": [
+    -0.448,
+    0.079
+   ],
+   "lower seed": [
+    0.037,
+    -0.199
+   ],
+   "right seed": [
+    0.521,
+    0.06
+   ]
+  }
+ },
+ {
+  "id": "pineapple",
+  "look": "a pineapple",
+  "seen": "upright, front view, leafy crown points upward",
+  "points": {
+   "leafy crown": [
+    0.0,
+    0.642
+   ],
+   "fruit body": [
+    0.0,
+    -0.335
+   ],
+   "diamond scale": [
+    0.178,
+    -0.424
+   ],
+   "rounded base": [
+    0.0,
+    -0.935
+   ]
+  }
+ },
+ {
+  "id": "burger",
+  "look": "a hamburger",
+  "seen": "Upright, front view, facing the viewer",
+  "points": {
+   "top bun": [
+    0.0,
+    0.314
+   ],
+   "sesame seed": [
+    -0.221,
+    0.477
+   ],
+   "lettuce": [
+    0.078,
+    0.019
+   ],
+   "cheese": [
+    -0.078,
+    -0.357
+   ],
+   "patty": [
+    0.388,
+    -0.442
+   ],
+   "bottom bun": [
+    0.0,
+    -0.737
+   ]
+  }
+ },
+ {
+  "id": "fries",
+  "look": "french fries in a paper box",
+  "seen": "Front view, upright, sticks fan upward",
+  "points": {
+   "tall fry": [
+    0.029,
+    0.832
+   ],
+   "left fry": [
+    -0.611,
+    0.395
+   ],
+   "right fry": [
+    0.582,
+    0.366
+   ],
+   "front rim": [
+    0.0,
+    -0.158
+   ],
+   "box front": [
+    0.0,
+    -0.536
+   ]
+  }
+ },
+ {
+  "id": "pretzel",
+  "look": "a Bavarian pretzel",
+  "seen": "Front view, upright, facing viewer, rounded loops above",
+  "points": {
+   "left loop": [
+    -0.512,
+    0.649
+   ],
+   "right loop": [
+    0.487,
+    0.649
+   ],
+   "twist": [
+    0.028,
+    0.115
+   ],
+   "left end": [
+    -0.59,
+    -0.41
+   ],
+   "right end": [
+    0.565,
+    -0.41
+   ],
+   "bottom curve": [
+    0.0,
+    -0.625
+   ]
+  }
+ },
+ {
+  "id": "cheese",
+  "look": "a wedge of cheese with holes",
+  "seen": "Broad side facing viewer, tapered end pointing right",
+  "points": {
+   "top edge": [
+    0.181,
+    0.331
+   ],
+   "upper hole": [
+    -0.578,
+    0.228
+   ],
+   "middle hole": [
+    0.083,
+    0.065
+   ],
+   "lower hole": [
+    -0.112,
+    -0.422
+   ],
+   "small hole": [
+    0.659,
+    -0.011
+   ],
+   "narrow end": [
+    0.904,
+    -0.088
+   ]
+  }
+ },
+ {
+  "id": "cupcake",
+  "look": "a cupcake with cream and a cherry",
+  "seen": "Front view, upright, stem curves up and right",
+  "points": {
+   "stem": [
+    0.069,
+    0.879
+   ],
+   "cherry": [
+    0.0,
+    0.572
+   ],
+   "cream swirl": [
+    -0.005,
+    0.061
+   ],
+   "wrapper": [
+    0.0,
+    -0.646
+   ]
+  }
+ },
+ {
+  "id": "lollipop",
+  "look": "a spiral lollipop on a stick",
+  "seen": "Front view, spiral faces viewer, stick points straight down",
+  "points": {
+   "spiral center": [
+    0.0,
+    0.456
+   ],
+   "candy rim": [
+    0.0,
+    0.96
+   ],
+   "stick": [
+    0.0,
+    -0.529
+   ]
+  }
+ },
+ {
+  "id": "donut",
+  "look": "a donut with icing",
+  "seen": "Lying flat, viewed from above and in front",
+  "points": {
+   "icing": [
+    0.003,
+    0.699
+   ],
+   "inner rim": [
+    0.003,
+    0.235
+   ],
+   "icing drip": [
+    -0.063,
+    -0.626
+   ],
+   "dough": [
+    0.301,
+    -0.626
+   ]
+  }
+ },
+ {
+  "id": "noodles",
+  "look": "a plate of spaghetti with a fork",
+  "seen": "Front view from above, fork angles up right",
+  "points": {
+   "noodles": [
+    -0.175,
+    -0.222
+   ],
+   "plate rim": [
+    -0.027,
+    -0.53
+   ],
+   "fork handle": [
+    0.713,
+    0.432
+   ],
+   "fork tines": [
+    0.294,
+    -0.086
+   ]
+  }
+ },
+ {
+  "id": "earth",
+  "look": "the planet Earth as a globe, continents raised",
+  "seen": "Upright, Atlantic facing viewer, north up, continents raised",
+  "points": {
+   "north america": [
+    -0.626,
+    0.381
+   ],
+   "south america": [
+    -0.354,
+    -0.409
+   ],
+   "europe": [
+    0.082,
+    0.381
+   ],
+   "africa": [
+    0.163,
+    -0.054
+   ],
+   "asia": [
+    0.545,
+    0.381
+   ],
+   "australia": [
+    0.654,
+    -0.517
+   ]
+  }
+ },
+ {
+  "id": "mountain",
+  "look": "a mountain with three snowy peaks",
+  "seen": "front view, three snowy peaks point up",
+  "points": {
+   "left peak": [
+    -0.498,
+    0.154
+   ],
+   "middle peak": [
+    0.024,
+    0.463
+   ],
+   "right peak": [
+    0.521,
+    0.131
+   ],
+   "base": [
+    0.0,
+    -0.557
+   ]
+  }
+ },
+ {
+  "id": "island",
+  "look": "a small island with one palm tree",
+  "seen": "Front view, rounded base, trunk curves up left",
+  "points": {
+   "palm leaves": [
+    -0.037,
+    0.505
+   ],
+   "trunk": [
+    0.043,
+    0.091
+   ],
+   "island": [
+    -0.017,
+    -0.357
+   ],
+   "waves": [
+    -0.006,
+    -0.607
+   ]
+  }
+ },
+ {
+  "id": "cactus",
+  "look": "a cactus with two arms",
+  "seen": "Front view, upright, both arms curving upward",
+  "points": {
+   "main stem": [
+    0.014,
+    -0.0
+   ],
+   "left arm": [
+    -0.474,
+    0.167
+   ],
+   "right arm": [
+    0.474,
+    0.383
+   ],
+   "base": [
+    0.01,
+    -0.909
+   ]
+  }
+ },
+ {
+  "id": "leaf",
+  "look": "a maple leaf",
+  "seen": "flat front view, upright, central tip points up",
+  "points": {
+   "top tip": [
+    0.007,
+    0.927
+   ],
+   "left lobe": [
+    -0.666,
+    0.155
+   ],
+   "right lobe": [
+    0.655,
+    0.152
+   ],
+   "central vein": [
+    0.0,
+    -0.188
+   ],
+   "stem": [
+    -0.005,
+    -0.838
+   ]
+  }
+ },
+ {
+  "id": "lightning",
+  "look": "a lightning bolt symbol",
+  "seen": "Front view, tilts diagonally, points down and left",
+  "points": {
+   "broad top": [
+    0.143,
+    0.824
+   ],
+   "right corner": [
+    0.551,
+    0.145
+   ],
+   "left corner": [
+    -0.537,
+    -0.014
+   ],
+   "lower tip": [
+    -0.446,
+    -0.897
+   ]
+  }
+ },
+ {
+  "id": "rainbow",
+  "look": "a rainbow arch with a cloud at each end, stripes as grooves",
+  "seen": "Front view, upright, arch curves upward",
+  "points": {
+   "arch top": [
+    0.0,
+    0.63
+   ],
+   "groove": [
+    0.0,
+    0.454
+   ],
+   "left cloud": [
+    -0.656,
+    -0.449
+   ],
+   "right cloud": [
+    0.656,
+    -0.449
+   ]
+  }
+ },
+ {
+  "id": "fire",
+  "look": "a flame",
+  "seen": "front view, upright, tallest tip curves upper left",
+  "points": {
+   "top tip": [
+    -0.054,
+    0.906
+   ],
+   "left tip": [
+    -0.29,
+    0.454
+   ],
+   "right tip": [
+    0.548,
+    -0.125
+   ],
+   "inner curl": [
+    0.089,
+    -0.334
+   ],
+   "rounded base": [
+    0.021,
+    -0.857
+   ]
+  }
+ },
+ {
+  "id": "tornado",
+  "look": "a tornado funnel",
+  "seen": "Front view, wide rounded top, spiraling downward, tip leftward",
+  "points": {
+   "cloud top": [
+    0.025,
+    0.846
+   ],
+   "upper swirl": [
+    0.101,
+    0.568
+   ],
+   "middle spiral": [
+    0.025,
+    -0.041
+   ],
+   "lower spiral": [
+    0.025,
+    -0.598
+   ],
+   "tip": [
+    -0.076,
+    -0.953
+   ]
+  }
+ },
+ {
+  "id": "wave",
+  "look": "a curling ocean wave",
+  "seen": "Side view, rises and curls right, tip points down",
+  "points": {
+   "splash": [
+    -0.252,
+    0.734
+   ],
+   "crest": [
+    0.349,
+    0.573
+   ],
+   "curl tip": [
+    0.711,
+    -0.008
+   ],
+   "inner face": [
+    0.116,
+    -0.094
+   ],
+   "base": [
+    -0.044,
+    -0.764
+   ]
+  }
+ },
+ {
+  "id": "comet",
+  "look": "a shooting star with a tail",
+  "seen": "front view, points upper right, tail sweeps lower left",
+  "points": {
+   "star center": [
+    0.392,
+    0.207
+   ],
+   "upper tip": [
+    0.323,
+    0.741
+   ],
+   "upper trail": [
+    -0.536,
+    0.021
+   ],
+   "middle trail": [
+    -0.56,
+    -0.281
+   ],
+   "lower trail": [
+    -0.327,
+    -0.513
+   ]
+  }
+ },
+ {
+  "id": "eye",
+  "look": "a human eye, front view, stylized",
+  "seen": "Front view, wide open, looking straight at viewer",
+  "points": {
+   "pupil": [
+    -0.003,
+    0.016
+   ],
+   "iris": [
+    0.329,
+    0.016
+   ],
+   "upper lid": [
+    -0.003,
+    0.549
+   ],
+   "lower lid": [
+    -0.003,
+    -0.558
+   ],
+   "left corner": [
+    -0.883,
+    -0.016
+   ],
+   "right corner": [
+    0.865,
+    0.004
+   ]
+  }
+ },
+ {
+  "id": "ear",
+  "look": "a human ear",
+  "seen": "upright side view, opening faces viewer, tragus right",
+  "points": {
+   "outer rim": [
+    -0.016,
+    0.91
+   ],
+   "inner ridge": [
+    -0.153,
+    0.363
+   ],
+   "ear opening": [
+    0.189,
+    -0.185
+   ],
+   "tragus": [
+    0.303,
+    -0.116
+   ],
+   "earlobe": [
+    -0.016,
+    -0.8
+   ]
+  }
+ },
+ {
+  "id": "hand",
+  "look": "an open hand, palm forward, five fingers",
+  "seen": "Palm faces viewer, five fingers spread and pointing upward",
+  "points": {
+   "palm": [
+    0.068,
+    -0.292
+   ],
+   "thumb": [
+    -0.61,
+    0.025
+   ],
+   "index finger": [
+    -0.249,
+    0.545
+   ],
+   "middle finger": [
+    0.113,
+    0.613
+   ],
+   "ring finger": [
+    0.429,
+    0.477
+   ],
+   "little finger": [
+    0.633,
+    0.183
+   ]
+  }
+ },
+ {
+  "id": "foot",
+  "look": "a human foot in side view",
+  "seen": "Side view, toes point left, ankle upright",
+  "points": {
+   "toes": [
+    -0.818,
+    -0.214
+   ],
+   "instep": [
+    -0.081,
+    0.007
+   ],
+   "arch": [
+    0.14,
+    -0.288
+   ],
+   "heel": [
+    0.779,
+    -0.288
+   ],
+   "ankle opening": [
+    0.533,
+    0.4
+   ]
+  }
+ },
+ {
+  "id": "nose",
+  "look": "a human nose, front view",
+  "seen": "Upright, front view, tip pointing toward the viewer",
+  "points": {
+   "bridge": [
+    0.003,
+    0.241
+   ],
+   "tip": [
+    0.003,
+    -0.666
+   ],
+   "left nostril": [
+    -0.418,
+    -0.828
+   ],
+   "right nostril": [
+    0.392,
+    -0.828
+   ]
+  }
+ },
+ {
+  "id": "lungs",
+  "look": "human lungs with windpipe, simplified",
+  "seen": "Front view, upright, facing viewer, windpipe points up",
+  "points": {
+   "windpipe": [
+    -0.005,
+    0.535
+   ],
+   "right bronchus": [
+    -0.106,
+    0.13
+   ],
+   "left bronchus": [
+    0.108,
+    0.118
+   ],
+   "right lung": [
+    -0.467,
+    -0.282
+   ],
+   "left lung": [
+    0.467,
+    -0.282
+   ]
+  }
+ },
+ {
+  "id": "stomach",
+  "look": "the human stomach organ like a plain anatomy model",
+  "seen": "Front view, inlet points up, outlet curves down right",
+  "points": {
+   "inlet": [
+    -0.352,
+    0.595
+   ],
+   "upper bulge": [
+    -0.701,
+    0.273
+   ],
+   "main body": [
+    -0.406,
+    -0.424
+   ],
+   "outlet": [
+    0.827,
+    -0.585
+   ]
+  }
+ },
+ {
+  "id": "bone",
+  "look": "a classic cartoon bone",
+  "seen": "Side view, horizontal, rounded ends point left and right",
+  "points": {
+   "left end": [
+    -0.742,
+    -0.005
+   ],
+   "shaft": [
+    0.0,
+    -0.005
+   ],
+   "right end": [
+    0.742,
+    -0.005
+   ]
+  }
+ },
+ {
+  "id": "atom",
+  "look": "an atom symbol: a small ball and three crossing orbits",
+  "seen": "Front view, upright, crossing loops face the viewer",
+  "points": {
+   "central ball": [
+    0.003,
+    0.003
+   ],
+   "upright orbit": [
+    -0.005,
+    0.932
+   ],
+   "sideways orbit": [
+    0.921,
+    0.006
+   ],
+   "rising orbit": [
+    0.535,
+    0.677
+   ],
+   "falling orbit": [
+    -0.556,
+    0.677
+   ]
+  }
+ },
+ {
+  "id": "hourglass",
+  "look": "an hourglass",
+  "seen": "Front view, upright, with sand flowing straight down",
+  "points": {
+   "top cap": [
+    -0.003,
+    0.886
+   ],
+   "upper sand": [
+    -0.003,
+    0.289
+   ],
+   "narrow neck": [
+    -0.003,
+    0.023
+   ],
+   "lower sand": [
+    -0.003,
+    -0.543
+   ],
+   "right pillar": [
+    0.472,
+    0.192
+   ],
+   "base": [
+    -0.003,
+    -0.882
+   ]
+  }
+ },
+ {
+  "id": "dice",
+  "look": "a playing dice with round dots",
+  "seen": "Straight-on view, six round dots face the viewer",
+  "points": {
+   "top left": [
+    -0.391,
+    0.51
+   ],
+   "top right": [
+    0.418,
+    0.514
+   ],
+   "middle left": [
+    -0.395,
+    0.004
+   ],
+   "middle right": [
+    0.418,
+    0.008
+   ],
+   "bottom left": [
+    -0.399,
+    -0.51
+   ],
+   "bottom right": [
+    0.418,
+    -0.506
+   ]
+  }
+ },
+ {
+  "id": "puzzle",
+  "look": "a jigsaw puzzle piece",
+  "seen": "Front view, upright, tabs point up and right",
+  "points": {
+   "top tab": [
+    -0.156,
+    0.809
+   ],
+   "right tab": [
+    0.763,
+    -0.137
+   ],
+   "center": [
+    -0.156,
+    -0.137
+   ],
+   "left notch": [
+    -0.545,
+    -0.165
+   ],
+   "bottom notch": [
+    -0.156,
+    -0.555
+   ]
+  }
+ },
+ {
+  "id": "chess",
+  "look": "a chess knight piece",
+  "seen": "Upright, side view, looks left, mouth closed",
+  "points": {
+   "ear": [
+    0.026,
+    0.852
+   ],
+   "eye": [
+    -0.169,
+    0.568
+   ],
+   "nostril": [
+    -0.533,
+    0.258
+   ],
+   "mane": [
+    0.488,
+    0.148
+   ],
+   "neck": [
+    0.087,
+    -0.132
+   ],
+   "base": [
+    0.044,
+    -0.911
+   ]
+  }
+ },
+ {
+  "id": "doll",
+  "look": "a simple rag doll, front view",
+  "seen": "Standing, arms out, front view, looks toward viewer",
+  "points": {
+   "eye": [
+    -0.156,
+    0.55
+   ],
+   "smile": [
+    0.0,
+    0.373
+   ],
+   "braid": [
+    0.387,
+    0.357
+   ],
+   "bow": [
+    0.0,
+    -0.0
+   ],
+   "hand": [
+    0.55,
+    -0.234
+   ],
+   "shoe": [
+    -0.211,
+    -0.894
+   ]
+  }
+ },
+ {
+  "id": "nest",
+  "look": "a bird nest with three eggs",
+  "seen": "Front view from slightly above, four eggs upright",
+  "points": {
+   "front weave": [
+    -0.003,
+    -0.261
+   ],
+   "left egg": [
+    -0.391,
+    0.238
+   ],
+   "back egg": [
+    -0.003,
+    0.433
+   ],
+   "right egg": [
+    0.414,
+    0.238
+   ],
+   "front egg": [
+    -0.003,
+    0.1
+   ]
+  }
+ },
+ {
+  "id": "hive",
+  "look": "a round beehive with a small entrance",
+  "seen": "Front view, upright dome, entrance faces the viewer",
+  "points": {
+   "entrance": [
+    -0.007,
+    -0.598
+   ],
+   "top opening": [
+    -0.007,
+    0.872
+   ],
+   "ridge": [
+    -0.446,
+    0.03
+   ],
+   "base": [
+    -0.007,
+    -0.862
+   ]
+  }
+ },
+ {
+  "id": "web",
+  "look": "a spider web",
+  "seen": "Flat and round, facing the viewer straight on",
+  "points": {
+   "center": [
+    0.0,
+    -0.009
+   ],
+   "top tip": [
+    0.0,
+    0.962
+   ],
+   "right tip": [
+    0.946,
+    0.002
+   ],
+   "bottom tip": [
+    0.002,
+    -0.959
+   ],
+   "left tip": [
+    -0.948,
+    -0.011
+   ]
+  }
+ },
+ {
+  "id": "axolotl",
+  "look": "an axolotl in side view, feathery gills, long tail",
+  "seen": "Side view, faces left, smiling, feathery gills, long flat tail",
+  "points": {
+   "eye": [
+    -0.761,
+    0.126
+   ],
+   "mouth": [
+    -0.891,
+    0.017
+   ],
+   "gills": [
+    -0.218,
+    0.176
+   ],
+   "front foot": [
+    -0.466,
+    -0.424
+   ],
+   "back foot": [
+    0.303,
+    -0.37
+   ],
+   "tail": [
+    0.723,
+    0.084
+   ]
+  }
+ }
+]

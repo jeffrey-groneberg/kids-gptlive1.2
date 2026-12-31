@@ -1,0 +1,122 @@
+---
+title: How the pictures are made
+description: The director writes a short script, the app checks every line, and the browser turns it into liquid animation on the right word.
+---
+
+import MakingOfAScene from '../../../components/MakingOfAScene.astro';
+import ScriptLines from '../../../components/ScriptLines.astro';
+
+There are no finished animations. For every question, the director writes a new script, usually 2 to 12 lines long. The browser draws it live, always from the same white liquid.
+
+## How the director creates a scene
+
+It answers seven questions, one after the other. Go through them with **Next step**:
+
+<MakingOfAScene />
+
+This is the first rule in its instructions: **an explanation is something that happens, not a collection of symbols with arrows.** So the director looks for the real reason first and then shows it as a chain of events. Most children who look at it can’t read, so the scene has to be clear without the labels.
+
+### What it can build with
+
+Each line of the script is one of these building blocks. The director chooses them, and the page does the work that needs exact numbers.
+
+| Building block | What it’s for | For example |
+| --- | --- | --- |
+| `thing` | Something with a body: a finished sculpture, a simple form, or something new made of parts | The Earth, a ball, a robot |
+| `figure`, a form of a thing | A person that moves, feels and does something | A child that sneezes |
+| `stream` | Many small things on their way | Rain, blood, electricity |
+| `link` | A body that holds on at both ends | A muscle that moves a bone |
+| `lens` | A round window that shows something much larger | The hairs inside a nose |
+| `layer` | One layer inside something that is cut open | Bark, wood and core of a tree |
+| `label`, `arrow`, `text`, `list` | Words and signs, if a picture isn’t enough | “3 + 2 = 5” |
+| `group`, `camera` | Move several things together, or come closer | A car with its wheels |
+
+### One thing can become another
+
+If the same name comes again, it’s still the same thing. That’s how the director shows a change. “What does a caterpillar turn into?” leads to this script. Only sizes and movements are left out here:
+
+```json wrap
+{"idea": "A caterpillar becomes a chrysalis, and a butterfly comes out of the chrysalis."}
+{"thing": "animal", "form": "caterpillar", "color": "green", "label": "caterpillar"}
+{"thing": "animal", "form": "cocoon", "color": "brown", "label": "chrysalis", "when": ["chrysalis", "cocoon", "sleep"]}
+{"thing": "animal", "form": "butterfly", "color": "orange", "label": "butterfly", "when": ["butterfly"]}
+```
+
+<ScriptLines />
+
+All three lines are about the same `animal`. So the liquid flows from one form into the next, and nothing is cut. You can [play this scene](./two-models.mdx) together with the voice.
+
+## From the script to the liquid
+
+1. **The director gets a request.** It contains the last part of the conversation, what is visible now, what is about to appear, the age of the child and the shape of the screen.
+2. **It writes line by line.** Every finished line goes on at once. The first thing is visible while the rest is still being written.
+3. **The app checks each line** against the grammar of the language, in less than a millisecond. Small slips are corrected, for example `colour`. Whatever remains unclear is refused with a reason.
+4. **The director repairs only what was refused.** It gets these lines back together with the reasons, such as “There is no thing, layer or named part "heart"”. The rest of the scene is already on the screen.
+5. **Texts pass the same check as speech**, unless the voice has already said them.
+6. **The browser draws the element**, now or as soon as its cue comes.
+
+The description of the language and the grammar that checks it are the same source in the code. The director can’t learn anything that the check doesn’t know.
+
+## How a word starts a movement
+
+The words reach the browser a little before their sound, together with the time until they’re heard. So the page can start a change exactly on the word.
+
+| In the script | It starts | Good for |
+| --- | --- | --- |
+| nothing | at once | the thing that everything is about |
+| `"when": ["chrysalis", "cocoon"]` | when the voice says one of these words | whatever is explained step by step |
+| `"once": "scent"` | when something else in the scene has happened, here when the scent has arrived | cause and effect |
+| `"after": 4.5` | after so many seconds | movements without a cause, such as a calculation |
+
+### How does the director know what the voice will say?
+
+It doesn’t. It guesses, and a wrong guess does no harm.
+
+- **Both start from the same question.** The true answer is the same for both, so its important words are easy to guess. Whoever explains what a caterpillar turns into will almost certainly say “chrysalis” or “cocoon”.
+- **It lists two to four likely words** in their basic form. A word from the question isn’t allowed: the answer often repeats it, and the picture would come too early.
+- **Sometimes it can read along.** If the voice is already answering when the director is asked, the request contains the words of that answer.
+- **Endings don’t matter.** “Butterflies” also starts `butterfly`, and “moving” starts `move`. In German, long words are found inside of others as well: “Erdkern” contains `Kern`. In English that would go wrong, because “flowing” contains “wing”.
+
+The page takes care of the rest:
+
+| What the voice does | When the part appears |
+| --- | --- |
+| It says one of the words | On this word |
+| It said one before the scene was ready | Right away |
+| It never says any of them | About a second after the answer, one part after the other |
+
+The app doesn’t tell the voice which words to use. The voice would have to wait for the script first.
+
+## In step with the conversation
+
+People go on talking while a scene is being written. A few rules keep the picture and the words together:
+
+- **Something to look at comes first.** If the screen is empty, GPT-6 Luna names the one thing the question is about, in about a second. The drop turns into it while the director still thinks.
+- **The director may decide against a scene.** It can also answer “leave it as it is” or “show nothing”, for example when somebody only says hello.
+- **The newest words count.** A finished scene waits until the director has decided about everything that was said since. If it no longer fits, nobody ever sees it.
+- **Nothing new begins while somebody speaks.** The change would distract from what the child is saying.
+- **A slow answer gets competition.** If the first word takes longer than 2.4 seconds, the app asks a second time. Whichever answer begins first is used.
+
+## The liquid
+
+The browser draws everything on the graphics chip with WebGL 2. For every form it knows how far each point is from the outline and how high the surface stands. Two of these can be mixed, and that’s why any form can flow into any other.
+
+- **240 finished sculptures** come with the app, from alien to zebra. You can [add your own](../develop/shapes.mdx).
+- **Simple bodies** such as balls, beams and tubes become whatever has no sculpture. The director puts them together.
+- **People** of liquid can move, look and reach for something.
+- **A new sculpture** takes about 15 seconds, because MAI-Image-2.7-Flash paints it first, without a background. Until then a rough form is visible. If you’ve chosen [the painter inside the EU](../getting-started/azure-prerequisites.md#keep-the-painter-inside-the-eu), it paints a green background, and the app cuts it away.
+
+The look is a decision: white liquid, no photos, no wood or metal. It holds everything together, and children learn quickly that this drop can become anything. Color is only used when it explains something.
+
+On a slow device the app lowers the resolution by itself until the movement is smooth.
+
+## Where to find it in the code
+
+| File | What it does |
+| --- | --- |
+| `Script` | Tells the director what it can decide, with examples |
+| `Grammar` and `Checker` | Know every element and field, check and correct |
+| `Director` | Passes on each line, asks for corrections |
+| `Stage` | Decides when a scene may begin and which one is out of date |
+| `web/src/scene/Cues.ts` | Finds the cue words in what the voice says |
+| `web/src/avatar/shaders.ts` | Draws the liquid |

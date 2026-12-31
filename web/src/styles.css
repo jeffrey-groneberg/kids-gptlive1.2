@@ -1,0 +1,927 @@
+@font-face {
+  font-family: Andika;
+  src: url('/fonts/Andika-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Andika;
+  src: url('/fonts/Andika-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --wall: rgb(39 51 95);
+  --deep: color-mix(in oklab, var(--wall), black 38%);
+  --raised: color-mix(in oklab, var(--wall), white 13%);
+  --line: color-mix(in oklab, var(--wall), white 30%);
+  --soft: color-mix(in oklab, var(--wall), white 74%);
+  --ink: color-mix(in oklab, var(--wall), black 45%);
+  --swift: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The wall display is read from a distance, so everything grows with the screen. */
+  font-size: clamp(16px, 2.15vmin, 30px);
+  font-family: Andika, system-ui, sans-serif;
+  color: white;
+  background: var(--wall);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: white;
+  color: var(--ink);
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  line-height: 1.4;
+}
+h1,
+h2,
+p,
+ul,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 0.2rem solid white;
+  outline-offset: 0.2rem;
+}
+small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+.icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The stage: a wall with daylight from the upper left, and the avatar in front of it. */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  /* A long link must not make the only column wider than the display. */
+  grid-template: auto 1fr auto auto / minmax(0, 1fr);
+  padding: max(1.6rem, env(safe-area-inset-top)) 1.8rem max(1.8rem, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(95vmax 75vmax at 26% 16%, color-mix(in oklab, var(--wall), white 14%), transparent 70%),
+    linear-gradient(var(--wall) 40%, color-mix(in oklab, var(--wall), black 20%));
+  transition: background-color 0.6s;
+}
+.stage > * {
+  z-index: 1;
+}
+.stage > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.4rem;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 3.4rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  padding: 0;
+}
+.round:active,
+.action:active,
+.rows button:active,
+.talks button:active {
+  background: var(--raised);
+}
+
+.avatar {
+  z-index: 0;
+  position: relative;
+  min-height: 0;
+  /* Up to the edge of the display. */
+  margin-inline: -1.8rem;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+}
+/* The avatar decides about the size of the canvas, see resize() in LiquidAvatar.ts. */
+.avatar canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.avatar:focus-visible {
+  outline: 0.2rem dashed white;
+  outline-offset: -1rem;
+  border-radius: 2rem;
+}
+
+/* The words and arrows of a scene. 0/0 is the middle of the canvas. */
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  line-height: 1.15;
+  text-shadow: 0 0.08em 0.3em color-mix(in oklab, var(--wall), black 55%);
+}
+.scene svg {
+  position: absolute;
+  overflow: visible;
+  width: 1px;
+  height: 1px;
+}
+.scene-text,
+.scene-label {
+  position: absolute;
+  width: max-content;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 700;
+  will-change: transform, opacity;
+}
+/* Written on something light. */
+.scene-text.is-on-light,
+.scene-label.is-on-light {
+  color: var(--ink) !important;
+  text-shadow: none;
+}
+.scene-arrow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene-lens {
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+}
+.scene-leader path {
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene-leader path:first-child {
+  stroke: rgb(12 18 34 / 0.55);
+}
+.scene-leader circle {
+  fill: white;
+  stroke: rgb(12 18 34 / 0.6);
+}
+.scene-items {
+  position: absolute;
+  text-align: left;
+}
+.scene-items h2 {
+  margin-bottom: 0.4em;
+  font-size: 1.3em;
+}
+.scene-items ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+  column-gap: 2.6em;
+}
+.scene-items .is-numbered {
+  padding-left: 1.6em;
+  list-style: decimal;
+}
+.scene-items .is-long {
+  columns: 2;
+}
+.scene-items li {
+  padding: 0.28em 0;
+  border-bottom: 0.1rem solid var(--line);
+  font-weight: 700;
+  break-inside: avoid;
+  animation: appear 0.45s var(--swift) backwards;
+}
+.scene-items .is-tight li {
+  padding: 0.04em 0;
+  border-bottom-width: 0.05rem;
+}
+
+.words {
+  display: grid;
+  align-content: end;
+  gap: 0.5rem;
+  /* Two lines of the question and three of the answer. The height never changes, because the stage above would jump. */
+  height: 14.6rem;
+  padding-bottom: 1.6rem;
+  overflow: hidden;
+  text-align: center;
+}
+.said {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* Recorded sentences can be long and contain a phone number, so they are shown as a whole. */
+.notice {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+/* Of a long question the end is visible. */
+.heard {
+  display: grid;
+  align-content: end;
+  max-height: 2.8em;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 1.4rem;
+}
+
+.work {
+  display: grid;
+  gap: 0.5rem;
+  animation: appear 0.45s var(--swift);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+/* The same three drops as at the shoulder of the avatar. */
+.drops {
+  display: inline-flex;
+  gap: 0.28em;
+  margin-left: 0.3em;
+}
+.drops i {
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: hop 1.2s ease-in-out infinite;
+}
+.drops i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.drops i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes hop {
+  0%,
+  55%,
+  100% {
+    translate: 0;
+  }
+  25% {
+    translate: 0 -0.32em;
+  }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 4rem;
+  padding: 0.4rem 1.6rem;
+  border-radius: 2rem;
+  background: var(--deep);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 0.15s, opacity 0.2s;
+}
+.action:disabled {
+  opacity: 0.5;
+}
+.action.is-strong {
+  background: white;
+  color: var(--ink);
+}
+.action.is-strong:active {
+  background: var(--soft);
+}
+.action.is-link {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.action.is-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.action.is-talk {
+  line-height: 1.2;
+}
+.action img {
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: -0.2rem 0 -0.2rem -0.6rem;
+}
+
+@media (orientation: landscape) {
+  .stage {
+    grid-template: auto 1fr auto / minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .stage > header {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  /* The upper edge belongs to the name of the person. */
+  .avatar {
+    grid-area: 2 / 1 / 4 / 2;
+    margin: 0 0 0 -1.8rem;
+  }
+  .words {
+    grid-area: 2 / 2;
+    height: auto;
+    align-content: center;
+    text-align: left;
+  }
+  nav {
+    grid-area: 3 / 2;
+    justify-content: flex-start;
+  }
+}
+
+/* Pages over the stage. */
+.sheet {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: white;
+  background: var(--ink);
+  overflow: hidden;
+}
+.sheet[open] {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  animation: arrive 0.38s var(--swift);
+}
+@keyframes arrive {
+  from {
+    translate: 0 6%;
+    opacity: 0;
+  }
+}
+.sheet::backdrop {
+  background: transparent;
+}
+/* On a phone, the button goes below the title. */
+.sheet > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.6rem 1.8rem 1rem 1.2rem;
+}
+.sheet > header h1 {
+  flex: 1;
+  font-size: 1.8rem;
+}
+.content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.8rem 1.8rem 3rem;
+  scrollbar-color: var(--line) transparent;
+}
+.hint {
+  max-width: 32em;
+  font-size: 1.25rem;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+.people button {
+  width: 100%;
+  min-height: 9rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 2rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-align: left;
+  display: flex;
+  align-items: end;
+}
+.people [aria-current='true'] {
+  box-shadow: inset 0 0 0 0.25rem white;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 2.2rem;
+}
+.gallery button {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.4rem;
+}
+.painting {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.painting img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 2rem;
+}
+
+.talks button,
+.rows button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: left;
+}
+.talks span,
+.rows span {
+  flex: 1;
+}
+.talks img {
+  width: 4rem;
+  height: 4rem;
+}
+.talks button > .icon:first-child {
+  margin: 1.2rem;
+}
+
+.show {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  font-size: 1.3rem;
+  text-align: center;
+}
+.show p {
+  max-width: 26em;
+}
+.show video {
+  width: 100%;
+  max-height: 66vh;
+  border-radius: 2rem;
+  background: black;
+}
+.qr {
+  width: min(24rem, 70vw);
+  padding: 1rem;
+  border-radius: 1.6rem;
+  background: white;
+}
+
+.pin {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 24rem;
+  margin: 2vh auto 0;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.pin output {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+}
+.pin i {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.14rem var(--soft);
+}
+.pin i.is-filled {
+  background: white;
+  box-shadow: none;
+}
+.pin .problem {
+  min-height: 1.7rem;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  width: 100%;
+}
+.keys button {
+  display: grid;
+  place-items: center;
+  height: 4.6rem;
+  border-radius: 2.3rem;
+  background: var(--raised);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.keys button:active {
+  background: var(--line);
+}
+.keys .is-strong {
+  background: white;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.keys .is-strong:disabled {
+  opacity: 0.45;
+}
+
+.parents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2.6rem 3rem;
+  align-items: start;
+}
+.parents h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+}
+.rows {
+  margin-bottom: 1rem;
+}
+.rows li {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+.rows li > strong {
+  font-size: 1.1rem;
+}
+.rows .is-serious > strong {
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  background: white;
+  color: var(--ink);
+}
+.rows button {
+  min-height: 3.6rem;
+  font-size: 1.1rem;
+}
+.rows i {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+}
+.rows button > .icon {
+  transition: rotate 0.2s;
+}
+.rows [aria-expanded='true'] > .icon {
+  rotate: 90deg;
+}
+/* A glass of liquid for each day. The canvases read the color of the wall from "color". */
+.costs {
+  grid-column: 1 / -1;
+}
+.overview {
+  display: grid;
+  gap: 1rem;
+}
+.costs > .form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.6rem 3rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+.rule {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.rule label {
+  width: 100%;
+}
+.costs h2 {
+  margin-bottom: 0.3rem;
+  font-size: 1.5rem;
+}
+.costs canvas {
+  display: block;
+  color: var(--wall);
+}
+.day {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem 2.5rem;
+  align-items: center;
+}
+.glass {
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1;
+  justify-self: center;
+  margin-block: -0.8rem -1.4rem;
+  touch-action: manipulation;
+}
+.story .sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.8rem;
+  font-size: 1.5rem;
+}
+.story strong {
+  font-size: clamp(3rem, 7vw, 4.6rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.story .rest {
+  max-width: 24em;
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+}
+.for-ears {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.legend {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+  font-size: 1.15rem;
+}
+.legend li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  transition: opacity 0.4s;
+}
+.legend .is-empty {
+  opacity: 0.5;
+}
+.legend i {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  box-shadow: inset -0.15rem -0.25rem 0.45rem rgb(20 28 70 / 0.38), inset 0.2rem 0.22rem 0.2rem rgb(255 255 255 / 0.55), 0 0.2rem 0.45rem rgb(0 0 0 / 0.4);
+}
+.legend b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.days {
+  --names: 2.1rem;
+  position: relative;
+  height: 14rem;
+  margin-bottom: 0.8rem;
+}
+.days canvas {
+  width: 100%;
+  height: calc(100% - var(--names));
+}
+.days hr {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0;
+  border: 0;
+  border-top: 0.14rem dashed color-mix(in oklab, var(--wall), white 58%);
+  transition: inset-block-end 0.7s var(--swift);
+  pointer-events: none;
+}
+.days div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+}
+.days button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  border-radius: 1rem;
+}
+.days button span {
+  display: grid;
+  place-items: center;
+  height: var(--names);
+  color: var(--soft);
+  transition: color 0.3s;
+}
+.days [aria-pressed='true'] span {
+  color: white;
+  font-weight: 700;
+}
+.days button i {
+  width: 70%;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--soft);
+}
+.is-flat canvas {
+  display: none;
+}
+.protocol {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.5rem 0.6rem 1.2rem;
+}
+.protocol .trace {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.protocol .trace code {
+  user-select: all;
+}
+.protocol .is-person {
+  font-weight: 700;
+}
+.protocol img {
+  display: block;
+  width: 10rem;
+  border-radius: 0.8rem;
+}
+.protocol .action {
+  justify-self: start;
+  background: var(--raised);
+}
+.parents .action:not(.is-strong) {
+  background: var(--raised);
+}
+
+.form {
+  display: grid;
+  gap: 1.2rem;
+}
+.form label:not(.check, .swatch) {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+.form input:not([type='checkbox'], [type='radio']),
+.form select,
+.form textarea {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.6rem 1rem;
+  border: 0.12rem solid var(--line);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--wall), black 62%);
+  font-weight: 400;
+  caret-color: white;
+}
+.form ::placeholder {
+  color: var(--soft);
+}
+.form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.form legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.swatch {
+  position: relative;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.12rem var(--line);
+}
+.swatch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch:has(:checked) {
+  box-shadow: inset 0 0 0 0.35rem white;
+}
+.swatch:has(:focus-visible) {
+  outline: 0.2rem solid white;
+  outline-offset: 0.2rem;
+}
+.check {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  font-weight: 700;
+}
+.check input {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0.1rem 0 0;
+  accent-color: white;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.phone {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2.4rem;
+  min-height: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+.phone h1 {
+  font-size: 1.7rem;
+}
+.phone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    animation: none;
+  }
+  .drops i {
+    animation: none;
+  }
+  .sheet[open] {
+    animation: fade 0.2s;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

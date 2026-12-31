@@ -1,0 +1,5 @@
+# Git on Windows would change the line endings. Azure builds the container from these files, and there the scripts would not start.
+* text=auto eol=lf
+# These stay exactly as they are.
+*.cmd -text
+OFL.txt -text

@@ -1,0 +1,13 @@
+paths:
+  evals: [children/]
+plugins:
+  executor: [./plugin]
+  grader: [./plugin]
+  reporter: [./plugin]
+suites:
+  quick:
+    description: Four children for a first impression.
+    filter: {visit: [stutters, shoutsOver, cancelsPicture, sad]}
+  all:
+    description: All children.
+    evals: [children/eval.yaml]

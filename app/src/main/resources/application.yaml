@@ -1,0 +1,84 @@
+server:
+  # Browsers only use the page as an app if they know what the file with its description is.
+  mime-mappings:
+    webmanifest: application/manifest+json
+  port: 8080
+  # Only this computer can open the app. The image sets SERVER_ADDRESS, because there App Service lets in only people who are signed in.
+  address: 127.0.0.1
+  # App Service ends HTTPS and tells the original address in headers.
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,application/octet-stream
+spring:
+  threads:
+    virtual:
+      enabled: true
+  # On your computer, everything is in one SQLite file. Azure has a database server, see application-postgresql.yaml.
+  datasource:
+    url: jdbc:sqlite:${ASSIST_DATA_DIR:data}/assist.db?journal_mode=WAL&foreign_keys=on&busy_timeout=5000
+    hikari:
+      # SQLite has a single writer. One connection avoids "database is locked".
+      maximum-pool-size: 1
+  flyway:
+    placeholders:
+      counter: INTEGER PRIMARY KEY AUTOINCREMENT
+  jpa:
+    # Database access happens in the services. Nothing is loaded later while the answer is written.
+    open-in-view: false
+    hibernate:
+      # Flyway owns the tables, see db/migration.
+      ddl-auto: none
+  jackson:
+    deserialization:
+      # Language models leave out numbers that do not matter. Then they are zero.
+      fail-on-null-for-primitives: false
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+
+logging:
+  level:
+    # Only what matters, so that a problem stands out: our own messages, the port, and which account signs in to Azure.
+    root: warn
+    de.jeffrey_groneberg: info
+    org.springframework.boot.tomcat: info
+    com.azure.identity: info
+
+assist:
+  azure:
+    # The only setting that everybody needs. All addresses of the models begin with this name.
+    resource: ${FOUNDRY_RESOURCE:}
+    live-deployment: ${ASSIST_LIVE_DEPLOYMENT:gpt-live-1.2}
+    text-deployment: ${ASSIST_TEXT_DEPLOYMENT:gpt-6-luna}
+    # Invents the scenes while people already talk about something. A small model saves little here: in blind comparisons of 98 scenes,
+    # those of gpt-6-luna were better 10 times and those of gpt-6.2-sol 88 times.
+    scene-deployment: ${ASSIST_SCENE_DEPLOYMENT:gpt-6.2-sol}
+    # Invents the first scene of a talk. It may take a little longer, so a larger model is possible here.
+    first-scene-deployment: ${ASSIST_FIRST_SCENE_DEPLOYMENT:gpt-6.2-sol}
+    # Or mai-image-26-flash, the painter inside the EU. The template says which one it has created.
+    image-deployment: ${ASSIST_IMAGE_DEPLOYMENT:mai-image-27-flash}
+    # The voice of GPT-Live.
+    voice: ${ASSIST_VOICE:marin}
+    # Where the traces go, see the package telemetry. Empty: nowhere.
+    application-insights: ${APPLICATIONINSIGHTS_CONNECTION_STRING:}
+  talk:
+    # The microphone switches off after this much silence from both sides.
+    idle-seconds: ${ASSIST_IDLE_SECONDS:45}
+  # What the services cost, without tax: Azure price list for Sweden Central, December 29 and 30, 2026. "Data Zone Standard" for all
+  # models except mai-image-27-flash, which only exists as "Global Standard".
+  # Tokens in euros for a million of them, everything else in cents for one piece. The app only uses it to
+  # show what a talk costs. The invoice is what counts. A new model needs a line here, or it seems to be free.
+  prices:
+    "[gpt-6-luna]": {read: 0.1094, cached: 0.0109, stored: 0.1367, written: 0.5469}
+    "[gpt-6.2-sol]": {read: 2.1877, cached: 0.1094, stored: 2.7346, stored-all-day: 5.4692, written: 10.9384}
+    # A second, also when nobody speaks: 3.2815 euros for an hour. The price list also has a lower "standby" price, but not when it applies.
+    "[gpt-live-1.2]": {piece: 0.09115}
+    # Up to 1000 characters.
+    "[text check]": {piece: 0.0342}
+    "[picture check]": {piece: 0.0684}
+    "[web search]": {piece: 1.2762}
+    # 1024 x 1024 points: 1600 tokens, and 70 for the description.
+    "[mai-image-27-flash]": {piece: 1.47}
+    "[mai-image-26-flash]": {piece: 3.34}

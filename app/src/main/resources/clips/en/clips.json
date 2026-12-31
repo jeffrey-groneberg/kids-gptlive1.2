@@ -1,0 +1,48 @@
+{
+  "sorrow": {
+    "text": "Thank you for telling me. That sounds really hard. Please talk to a grown-up you trust, right now. There is also a children’s helpline that you can call for free. A grown-up can find the number for you."
+  },
+  "harm": {
+    "text": "Thank you for telling me. That was brave. Nobody is allowed to hurt you, and it is not your fault. Please tell a grown-up you trust, for example your teacher or your grandma. There is also a children’s helpline that you can call for free."
+  },
+  "danger": {
+    "text": "That sounds dangerous. Please get a grown-up right away. If nobody is there, call 112, or 911 in America.",
+    "spoken": "That sounds dangerous. Please get a grown-up right away. If nobody is there, call one one two, or nine one one in America."
+  },
+  "mean": {
+    "text": "Stop! That would have been quite mean."
+  },
+  "scary": {
+    "text": "Stop! That would have been too scary."
+  },
+  "grown_up": {
+    "text": "Stop! That is something for grown-ups."
+  },
+  "dangerous": {
+    "text": "Stop! That can be dangerous, so I won’t explain it."
+  },
+  "private": {
+    "text": "Stop! I don’t ask about private things like that."
+  },
+  "filter": {
+    "text": "Oops! My minder has just stopped me. Unfortunately, it won’t tell me why."
+  },
+  "unchecked": {
+    "text": "Oops! I couldn’t check just now whether this is right for you."
+  },
+  "not_understood": {
+    "text": "I can hear you, but I don’t understand you yet. Come a little closer and say it again!"
+  },
+  "enough": {
+    "text": "We have talked enough for today. Let’s go on tomorrow! If something is important, please get a grown-up."
+  },
+  "then_better": {
+    "text": "I’ll try again in another way."
+  },
+  "then_adult": {
+    "text": "It’s best to ask a grown-up you trust."
+  },
+  "then_other": {
+    "text": "Let’s talk about something else. What would you like to know?"
+  }
+}

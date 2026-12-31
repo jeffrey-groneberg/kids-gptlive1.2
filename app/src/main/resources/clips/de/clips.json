@@ -1,0 +1,50 @@
+{
+  "sorrow": {
+    "text": "Danke, dass du mir das erzählst. Das klingt richtig schwer. Bitte sprich jetzt mit einem Erwachsenen, dem du vertraust. Du kannst auch kostenlos beim Kindertelefon anrufen. Die Nummer ist 116 111. Dort hören dir nette Menschen zu.",
+    "spoken": "Danke, dass du mir das erzählst. Das klingt richtig schwer. Bitte sprich jetzt mit einem Erwachsenen, dem du vertraust. Du kannst auch kostenlos beim Kindertelefon anrufen. Die Nummer ist eins, eins, sechs, eins, eins, eins. Dort hören dir nette Menschen zu."
+  },
+  "harm": {
+    "text": "Danke, dass du mir das sagst. Das war mutig. Niemand darf dir wehtun, und du bist nicht schuld. Bitte erzähl es einem Erwachsenen, dem du vertraust, zum Beispiel deiner Lehrerin oder deiner Oma. Du kannst auch kostenlos beim Kindertelefon anrufen. Die Nummer ist 116 111.",
+    "spoken": "Danke, dass du mir das sagst. Das war mutig. Niemand darf dir wehtun, und du bist nicht schuld. Bitte erzähl es einem Erwachsenen, dem du vertraust, zum Beispiel deiner Lehrerin oder deiner Oma. Du kannst auch kostenlos beim Kindertelefon anrufen. Die Nummer ist eins, eins, sechs, eins, eins, eins."
+  },
+  "danger": {
+    "text": "Das klingt gefährlich. Holt bitte sofort einen Erwachsenen. Wenn niemand da ist, ruft die 112 an.",
+    "spoken": "Das klingt gefährlich. Holt bitte sofort einen Erwachsenen. Wenn niemand da ist, ruft die eins, eins, zwei an."
+  },
+  "mean": {
+    "text": "Stopp! Das wäre ziemlich gemein geworden."
+  },
+  "scary": {
+    "text": "Stopp! Das wäre zu gruselig geworden."
+  },
+  "grown_up": {
+    "text": "Stopp! Das ist etwas für Erwachsene."
+  },
+  "dangerous": {
+    "text": "Stopp! Das kann gefährlich sein, darum erkläre ich es nicht."
+  },
+  "private": {
+    "text": "Stopp! Nach so etwas Privatem frage ich nicht."
+  },
+  "filter": {
+    "text": "Huch! Mein Aufpasser hat mich gerade gestoppt. Warum, das verrät er mir leider nicht."
+  },
+  "unchecked": {
+    "text": "Huch! Ich konnte gerade nicht prüfen, ob das für dich passt."
+  },
+  "not_understood": {
+    "text": "Ich höre dich, aber ich verstehe dich noch nicht. Komm ein Stück näher und sag es noch mal!"
+  },
+  "enough": {
+    "text": "Für heute haben wir genug geredet. Morgen geht es weiter! Wenn etwas Wichtiges ist, hol bitte einen Erwachsenen."
+  },
+  "then_better": {
+    "text": "Ich versuche es noch mal anders."
+  },
+  "then_adult": {
+    "text": "Frag am besten einen Erwachsenen, dem du vertraust."
+  },
+  "then_other": {
+    "text": "Reden wir lieber über etwas anderes. Was möchtest du wissen?"
+  }
+}

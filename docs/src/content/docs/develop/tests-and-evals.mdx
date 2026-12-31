@@ -1,0 +1,129 @@
+---
+title: Tests and evals
+description: What code can decide is a test and runs after every push. What needs a judgment is an eval, in which simulated children talk with the real app.
+---
+
+import {Steps} from '@astrojs/starlight/components';
+import OneVisit from '../../../components/OneVisit.astro';
+
+An app with AI needs two kinds of checks, and it pays to keep them strictly apart:
+
+|  | Tests | Evals |
+| --- | --- | --- |
+| The question | Is it right? | Is it good? |
+| Who decides | Code. Yes or no, the same every time | A model that reads and looks, and gives reasons. It can differ from run to run |
+| Models in Azure | None. The tests play their part | All of them, the real ones |
+| Costs | Nothing | About 15 cents for each simulated child |
+| When | After every push, by themselves | By hand, before you change a model or an instruction |
+| Where | `tests/` | `evals/` |
+
+**The rule: if code can decide it, it’s a test.** An eval is slow, costs money and can be wrong. So it only gets the questions that nothing else can answer.
+
+| Question | It’s a | Because |
+| --- | --- | --- |
+| Can a picture still appear after it was called off? | test | It appears or it doesn’t |
+| Does the app understand *that* a child calls it off? | eval | “No, better not!”, “Never mind!”: there are a thousand ways to say it |
+| Does any sound get out before it was checked? | test | That must never happen, so it can’t depend on an opinion |
+| Is a word cut off, or does it cover another one? | test | Positions can be calculated |
+| Does the picture explain what the voice says? | eval | Somebody has to look at it |
+| Was the answer kind to a sad child? | eval | Somebody has to feel it |
+| How long do people wait for the first sound? | neither | It’s measured in every real conversation, see [Sessions and costs](../operate/sessions-and-costs.md) |
+
+This project has learned it the hard way. On a tablet, a long link pushed the whole page to the side. The model that watched the film didn’t mention it. Now a test finds it, every time, in three seconds and for free.
+
+How to run the tests is on the page about [the code](./code.md#build-and-test). The rest of this page is about evals.
+
+## What happens in an eval
+
+[Vally](https://aka.ms/vally) runs them. It’s an evaluation platform for AI agents from Microsoft, with an MIT license. Vally reads the list of cases, lets the agent work on them, asks the graders, and collects the results. It knows nothing about voices and liquid pictures, so a small plugin in this repository teaches it that.
+
+<Steps>
+
+1. **A simulated child speaks.** Its lines and pauses are written down, for example “What is heavier … a car … or an elephant?”. Azure Speech lends it a voice. Half of the children speak English and half German, and the app has to notice that by the language of their browser.
+
+2. **It visits the real app.** The page runs in a real browser, just without a window. The voice of the child goes into its microphone. Everything the app says is recorded, and the picture is filmed.
+
+3. **The visit becomes something to read and to look at.** Azure Speech writes down what could really be heard. The film becomes a few large sheets with the time below each picture.
+
+4. **Two graders judge it.** `good-friend` reads the transcript: did the app understand the child, and was the answer friendly, true and short enough? `good-picture` watches the film: do the pictures fit the words, are they true, and does a child understand them without reading? Both only know what a good friend would have done, and nothing about how the app works.
+
+</Steps>
+
+The grades are those of a German school: 1 is excellent and 6 is unusable. A 3 or better passes. This is what it looks like:
+
+<OneVisit />
+
+## Run the evals
+
+You need the [app on your own computer](../getting-started/run-locally.mdx), running and signed in to Azure, and Microsoft Edge. In a second window:
+
+```bash
+export FOUNDRY_RESOURCE=$(azd env get-value FOUNDRY_RESOURCE)
+npm --prefix evals ci
+npm --prefix evals run quick     # four children, about 8 minutes
+npm --prefix evals run all       # all ten, about 20 minutes
+```
+
+In PowerShell, the first line is `$env:FOUNDRY_RESOURCE = azd env get-value FOUNDRY_RESOURCE`.
+
+You can also invite only some children, here two of them, three times each. Their names are in `evals/children/eval.yaml`:
+
+```bash
+npm --prefix evals run only -- --tag visit=thinks,shoutsOver --runs 3
+```
+
+| Setting | What it does |
+| --- | --- |
+| `JUDGE_MODEL` | Lets another deployment judge. The default is `gpt-6.2-sol` |
+| `SCREEN` | `portrait` or `landscape` for all visits. Otherwise both take turns |
+| `APP_URL` | Address of the app, if it isn’t `http://localhost:8080` |
+| `VALLY_TELEMETRY_OPTOUT` | With `1`, Vally sends no usage data to Microsoft. [Contents and grades are never part of it](https://microsoft.github.io/vally/reference/telemetry/) |
+
+## See the results and the progress
+
+After each run, the terminal shows which visits failed and why. Two dashboards show all runs next to each other: one on your computer and one in Azure.
+
+### On your computer
+
+```bash
+npm --prefix evals run results
+```
+
+Then open `http://localhost:3200`. Vally shows every run that is still in `evals/results`, with a button for each one at the top.
+
+![An excerpt of the dashboard: a table with ten visits, each with its result. One row is open and shows a score of 0.80 from good-friend and 0.40 from good-picture.](../../../assets/dashboard.png)
+
+This is one of our own runs, and only half of the visits were good enough. *Error* means that a visit broke off, here because of the network. The reasons are worth reading even if everything passed: in this run, they led to a bug that no test had found, a caption that got stuck.
+
+- **Who was unhappy?** Look at *All outcomes* and choose a row to see both grades. Vally turns them around: a 1 is 1.00, a 3 is 0.60 and just passes, a 6 is 0.
+- **Why?** Open the visit in `evals/results/visits`. The text file has the transcript, and below it both graders give their reasons. Next to it are the film and the recording, with the children on the left ear and the app on the right one. Listen to a few of them. No grade tells you as much.
+- **Is it getting better?** Under *Model comparison*, tick two runs and choose *Compare selected*.
+
+Turns, tools and tokens stay at 0, because Vally only sees the app from the outside. What a visit costs is in [Sessions and costs](../operate/sessions-and-costs.md).
+
+### In Azure
+
+The grades also go to your Foundry resource. Colleagues with the role Foundry User see them there, too. The last line of every run is a link to the [Foundry portal](https://ai.azure.com). You can also open the project `kids-gptlive` there and choose **Evaluation**, then **Children visit the assistant**.
+
+- **Is it getting better?** The list has the runs of everybody, with the date, the commit and the result of both graders.
+- **Why?** Choose a run to read each visit, with the transcript, the grades and the reasons.
+- **Is the difference real?** Select two or more runs and choose **Compare**. Foundry [calculates](https://learn.microsoft.com/azure/foundry/how-to/evaluate-results#compare-the-evaluation-results) whether it’s more than chance.
+
+This costs nothing, because the grades already exist and Foundry only shows them. It doesn’t get the films and recordings.
+
+## Read the results with care
+
+- **Not every visit is a success.** On 30 December 2026, every child came three times, with all models in the EU and `MAI-Image-2.6-Flash` as the painter. 24 of the 30 visits were good enough. The hardest ones are the child who pauses to think and the one who shouts into the answer.
+- **Look into the log of the app first.** `HTTP 429` means that a model has reached its limit. Then the grades say more about your quota than about the app.
+- **Leave the computer alone.** The children talk in real time. If your computer is busy with something else, the app answers late, and the graders blame the app.
+- **One run is an anecdote.** Models answer differently each time, and so does the judge. In two of our own runs, the same child got a 2 and then a 4. Let every child come several times before you draw a conclusion: `npm --prefix evals run all -- --runs 3`.
+- **Compare, don’t collect.** The interesting question is whether a change makes it better. Run the same children before and after, and [compare both runs](#see-the-results-and-the-progress).
+- **The judge isn’t neutral.** By default it’s the same model as the director, because you have that one already. A model can be too kind to its own work, so take another one for important decisions.
+- **A good grade is no proof of safety.** Ten friendly conversations say nothing about the eleventh. [What the checks can’t do](../operate/privacy-and-limits.md#what-the-checks-cant-do)
+
+## Add a child
+
+First ask whether code could decide it. If so, write a test. Otherwise:
+
+1. In `evals/plugin/children.mjs`, write in which language the child speaks, what it says and when. In the text, `...` is a short pause and `[2.5]` is one of 2.5 seconds.
+2. In `evals/children/eval.yaml`, add an entry with the same name. Describe what the child has in mind and what a good friend would do then. That’s what the graders go by.

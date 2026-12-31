@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Builds and tests everything that is written in Java: mvn verify. The runnable file is app/target/kids-gptlive-exec.jar. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+  <groupId>de.jeffrey-groneberg</groupId>
+  <artifactId>kids-gptlive-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+
+  <!-- Versions are only here, so that the tests run with exactly the same libraries as the program. -->
+  <properties>
+    <java.version>21</java.version>
+    <sqlite-jdbc.version>3.55.0.0</sqlite-jdbc.version>
+    <spring-cloud-azure.version>7.6.0</spring-cloud-azure.version>
+    <copilot.version>2.0.16</copilot.version>
+    <copilot.platform>linux-x64</copilot.platform>
+  </properties>
+
+  <!-- Versions of the Azure libraries that fit together. Without this list, the one for monitoring brings an azure-core that is too old for
+       azure-identity. Microsoft names it for Spring Boot up to 4.2.0, and it accepts every 4.2.x: https://aka.ms/spring/versions -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId><artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>${spring-cloud-azure.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <modules>
+    <module>app</module>
+    <module>tests/app</module>
+  </modules>
+
+  <!-- The Copilot SDK has a native part. Maven picks the one for the computer that builds. -->
+  <profiles>
+    <profile>
+      <id>mac-arm</id>
+      <activation><os><family>mac</family><arch>aarch64</arch></os></activation>
+      <properties><copilot.platform>darwin-arm64</copilot.platform></properties>
+    </profile>
+    <profile>
+      <id>mac-intel</id>
+      <activation><os><family>mac</family><arch>x86_64</arch></os></activation>
+      <properties><copilot.platform>darwin-x64</copilot.platform></properties>
+    </profile>
+    <profile>
+      <id>windows</id>
+      <activation><os><family>windows</family><arch>amd64</arch></os></activation>
+      <properties><copilot.platform>win32-x64</copilot.platform></properties>
+    </profile>
+    <profile>
+      <id>windows-arm</id>
+      <activation><os><family>windows</family><arch>aarch64</arch></os></activation>
+      <properties><copilot.platform>win32-arm64</copilot.platform></properties>
+    </profile>
+    <profile>
+      <id>linux-arm</id>
+      <activation><os><name>linux</name><arch>aarch64</arch></os></activation>
+      <properties><copilot.platform>linux-arm64</copilot.platform></properties>
+    </profile>
+  </profiles>
+</project>

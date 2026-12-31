@@ -1,0 +1,79 @@
+---
+/** What becomes of each line of a script: one line, one picture. */
+import butterfly from '../assets/scene-butterfly.jpg';
+import caterpillar from '../assets/scene-caterpillar.jpg';
+import chrysalis from '../assets/scene-chrysalis.jpg';
+
+const lines = [
+  {picture: caterpillar, alt: 'A green liquid caterpillar with its name below', form: 'caterpillar', when: 'at once'},
+  {picture: chrysalis, alt: 'A brown liquid chrysalis on a branch with its name below', form: 'cocoon', when: 'on “chrysalis”'},
+  {picture: butterfly, alt: 'An orange liquid butterfly with its name below', form: 'butterfly', when: 'on “butterfly”'},
+];
+---
+
+<figure class="lines not-content">
+  <ol>
+    {lines.map(line => (
+      <li>
+        <img src={line.picture.src} width={line.picture.width} height={line.picture.height} alt={line.alt} loading="lazy" />
+        <p><code>{line.form}</code><span>{line.when}</span></p>
+      </li>
+    ))}
+  </ol>
+  <figcaption>One line, one picture. The same liquid flows from the first form into the second and then into the third.</figcaption>
+</figure>
+
+<style>
+  .lines {
+    margin: 1.5rem 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--porcelain);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  p {
+    display: grid;
+    gap: 0;
+    align-items: baseline;
+    justify-items: center;
+    margin: 0;
+    padding: 0 0.75rem 1rem;
+  }
+
+  code {
+    font-size: 0.875rem;
+  }
+
+  span {
+    color: var(--cue);
+    font: 700 1rem/1.3 var(--display);
+  }
+
+  figcaption {
+    padding: 0.75rem 1.25rem;
+    background: var(--night-deep);
+    color: #c3cbe6;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 34rem) {
+    ol {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

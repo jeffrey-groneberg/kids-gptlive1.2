@@ -1,0 +1,107 @@
+---
+title: Run it on your own computer
+description: Use the models in Azure and run the app locally, for a demo from your laptop or for changing the code.
+---
+
+import {Steps, TabItem, Tabs} from '@astrojs/starlight/components';
+
+The app is one Java program that also serves its page. The models stay in Azure, everything else runs on your computer. Only you can open it, because it doesn’t accept connections from the network.
+
+## Before you begin
+
+- The [source code](./deploy-to-azure.md#before-you-begin)
+- The [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), version 1.33 or later
+- A [JDK 21](https://learn.microsoft.com/java/openjdk/download)
+- [Node.js 24](https://nodejs.org) or later, which builds the page
+
+Maven comes with the repository. It works on Windows, macOS and Linux, on x64 and Arm.
+
+## Start it
+
+Run all commands from the root of the repository.
+
+<Steps>
+
+1. Create the models. Skip this if you have already run `azd up`: the local app then uses the same ones.
+
+   ```bash
+   azd auth login
+   azd env new demo
+   azd env set HOST_APP false
+   azd provision
+   ```
+
+   Not sure about your quota? `node infra/check.mjs` tells you before `azd provision`, and [only reads](./azure-prerequisites.md#check-your-subscription).
+
+2. Build the page and then the app:
+
+   <Tabs syncKey="system">
+     <TabItem label="macOS and Linux">
+       ```bash
+       npm --prefix web ci
+       npm --prefix web run build
+       ./mvnw -pl app package
+       ```
+     </TabItem>
+     <TabItem label="Windows">
+       ```powershell
+       npm --prefix web ci
+       npm --prefix web run build
+       .\mvnw.cmd -pl app package
+       ```
+     </TabItem>
+   </Tabs>
+
+3. Tell the app where its models are, and start it:
+
+   <Tabs syncKey="system">
+     <TabItem label="macOS and Linux">
+       ```bash
+       export FOUNDRY_RESOURCE=$(azd env get-value FOUNDRY_RESOURCE)
+       export ASSIST_IMAGE_DEPLOYMENT=$(azd env get-value ASSIST_IMAGE_DEPLOYMENT)
+       export APPLICATIONINSIGHTS_CONNECTION_STRING=$(azd env get-value APPLICATIONINSIGHTS_CONNECTION_STRING)
+       java -jar app/target/kids-gptlive-exec.jar
+       ```
+     </TabItem>
+     <TabItem label="Windows">
+       ```powershell
+       $env:FOUNDRY_RESOURCE = azd env get-value FOUNDRY_RESOURCE
+       $env:ASSIST_IMAGE_DEPLOYMENT = azd env get-value ASSIST_IMAGE_DEPLOYMENT
+       $env:APPLICATIONINSIGHTS_CONNECTION_STRING = azd env get-value APPLICATIONINSIGHTS_CONNECTION_STRING
+       java -jar app/target/kids-gptlive-exec.jar
+       ```
+     </TabItem>
+   </Tabs>
+
+4. Wait for the line `The sign-in to Azure works`. Then open `http://localhost:8080`, touch the drop and allow the microphone.
+
+</Steps>
+
+The second line tells the app which painter you have, because you can [choose one inside the EU](./azure-prerequisites.md#keep-the-painter-inside-the-eu). The connection string is optional. Without it, the app sends no [traces](../operate/sessions-and-costs.md).
+
+There is no key to enter anywhere. The app uses the account with which you’re signed in: the Azure CLI comes first, then the Azure Developer CLI. If the Azure CLI is signed in to another tenant, sign it in to the right one with `az login`.
+
+## Settings
+
+All of them are environment variables, and only the first one is required.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `FOUNDRY_RESOURCE` | none | Name of your Foundry resource |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | empty | Where the traces go |
+| `ASSIST_VOICE` | `marin` | Voice of GPT-Live |
+| `ASSIST_IDLE_SECONDS` | `45` | After so much silence the conversation ends |
+| `ASSIST_DATA_DIR` | `data` | Folder for the database file, with conversations, pictures and settings |
+| `ASSIST_SCENE_DEPLOYMENT`, `ASSIST_FIRST_SCENE_DEPLOYMENT` | `gpt-6.2-sol` | The director. The second one is for the first scene on an empty screen, where it may think a little longer |
+| `ASSIST_TEXT_DEPLOYMENT` | `gpt-6-luna` | The helper |
+| `ASSIST_LIVE_DEPLOYMENT` | `gpt-live-1.2` | The voice |
+| `ASSIST_IMAGE_DEPLOYMENT` | `mai-image-27-flash` | The painter. `mai-image-26-flash` is the one inside the EU |
+| `SERVER_PORT` | `8080` | Port of the app |
+
+## Start over
+
+Stop the app and delete the folder `data`. It holds everything the app remembers: conversations, pictures, profiles and the parents’ PIN. On your computer, that’s a single SQLite file, so you don’t need a database server. The hosted app uses PostgreSQL with the same tables.
+
+## Why there is no Docker Compose
+
+There is only one container, so nothing has to be composed. And inside a container, the app couldn’t use your sign-in without copying it there. For a local run, Java is the shorter and safer way. The `Dockerfile` in the root of the repository is what Azure builds.

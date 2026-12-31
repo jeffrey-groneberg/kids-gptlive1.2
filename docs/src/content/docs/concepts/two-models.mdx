@@ -1,0 +1,97 @@
+---
+title: Why two models
+description: One model holds the conversation, another one directs the picture. Who decides what, where tool calls belong, and how the two stay together.
+---
+
+import Lanes from '../../../components/Lanes.astro';
+import TwoCalls from '../../../components/TwoCalls.astro';
+import TwoTracks from '../../../components/TwoTracks.astro';
+
+Whoever explains something to a child does two things at once: they talk, and their hands show what they mean. Kids GPT Live gives these two jobs to two models.
+
+- **The voice** is GPT-Live-1.2. It hears the child, knows when it’s its turn, and talks.
+- **The director** is GPT-6.2 Sol. It reads along and decides what can be seen, down to the word on which something moves.
+
+<TwoTracks />
+
+## Why one model isn’t enough
+
+**The two jobs run at different speeds.** In a conversation, even a short silence feels long. A good picture needs thought: what really happens, in which order, and what does a four-year-old recognize? That takes the director a few seconds. If the voice had to wait for it, there would be no conversation.
+
+**They need different strengths.** GPT-Live-1.2 works directly on sound, so it notices pauses and interruptions. The director never hears anything. It has to write a small, strict language without mistakes, and size matters for that: in a blind comparison of 98 scenes while the app was being developed, the scenes of the large GPT-6.2 Sol were better 88 times, and those of the small GPT-6 Luna 10 times.
+
+**One may fail without the other.** If the director is slow or finds nothing to show, the conversation simply goes on. If the child changes the subject, a half-finished scene is dropped before anybody sees it.
+
+**You can change one without the other.** Another voice or another model for the pictures is one setting. Each job also has its own line in the [costs](../operate/sessions-and-costs.md).
+
+## Who decides what
+
+The split follows a simple rule: **the voice decides about everything you hear, the director about everything you see.** Neither gives orders to the other.
+
+| | The voice | The director |
+| --- | --- | --- |
+| **Gets** | The sound from the microphone, and short notes from the app | The conversation in words, what is on the screen, what is about to appear, the child’s age and the shape of the screen |
+| **Works** | All the time | Only when the app asks it |
+| **Delivers** | Speech | A script of a few lines |
+| **Decides** | What is said, when it’s its turn, and whether it needs help | Whether anything is shown, what happens in it, and on which word |
+| **Never does** | Choose or describe a picture | Talk, use a tool or look something up |
+| **If it’s slow** | There is a pause in the conversation | The picture stays as it is |
+
+The app asks the director on three occasions: when the child has finished a sentence, when an answer gets long or gives a new idea, and when the agent has found something out.
+
+## Where tool calls belong
+
+There are tool calls in this app, but not between the voice and the director. The two ways begin in different places:
+
+<TwoCalls />
+
+**The voice has no tools.** It can do only one thing: say that it needs help. This is called delegation, and the app decides what happens next. An agent then picks the right tool. [One tool call, step by step](./conversation.mdx#when-the-voice-needs-help)
+
+**The director has no tools either.** Its answer is the script itself, plain lines of text.
+
+### Why the picture isn’t a tool call
+
+You’ll hear this question in almost every demo, and it’s a fair one: couldn’t the voice have a tool called “show a scene”? There are three reasons against it.
+
+- **Somebody would have to think of it.** The voice would have to decide in every sentence whether a picture is needed, in the middle of talking. The app simply asks the director after every sentence, also about the voice’s own answer.
+- **A tool only knows what it’s told.** The director sees the conversation, the screen and what is about to appear. Only then can it decide whether the picture stays, changes or disappears.
+- **A tool call has to be complete before it starts.** A script doesn’t. Its first line is already on the screen while the director still writes the others.
+
+### Where both ways meet
+
+Some questions need both, for example “What will the weather be like tomorrow?”
+
+1. The voice doesn’t know the answer, hands over and says something in the meantime.
+2. The director doesn’t know it either. Its instructions forbid guessing, so it shows nothing yet.
+3. The agent searches the web. Its answer goes to **both** at the same time.
+4. The voice tells the forecast, and the director draws it.
+
+## What keeps them together
+
+If neither waits for the other, how does the butterfly appear on the word “butterfly”? Three agreements are enough.
+
+1. **Both follow the same conversation.** The app writes down what the child and the voice say. The director gets the last part of it with every request.
+2. **Words are the clock.** The director never plans seconds for what is being explained. It writes: show the chrysalis as soon as the voice says “chrysalis” or “cocoon”. It can only guess these words, but [a wrong guess does no harm](./pictures.mdx#how-does-the-director-know-what-the-voice-will-say). The page knows when each word is heard and starts the change at that moment. [How cue words work](./pictures.mdx#how-a-word-starts-a-movement)
+3. **The voice knows what can be seen.** When a scene begins, the app tells the voice in one sentence what is visible. It can refer to it, but it doesn’t have to.
+
+## Who does what
+
+<Lanes />
+
+“Two models” means the two jobs that your audience sees and hears. To be exact, the app uses four models and a service:
+
+| Job | Runs on | When |
+| --- | --- | --- |
+| Listen and talk | `gpt-live-1.2` | During the whole conversation |
+| Direct the picture | `gpt-6.2-sol` | After every sentence of the child, and again during longer answers |
+| Understand and help | `gpt-6-luna` | Reads what was meant, checks sentences by their meaning, is the agent that uses the tools, searches the web and picks a first thing to look at |
+| Paint | `MAI-Image-2.7-Flash`, or [`MAI-Image-2.6-Flash`](../getting-started/azure-prerequisites.md#keep-the-painter-inside-the-eu) inside the EU | Only if somebody asks for a painted picture, or a scene needs a new sculpture |
+| Rate text and pictures | Azure AI Content Safety, part of the Foundry resource | Before something is heard or shown |
+
+GPT-6.2 Sol and GPT-6 Luna are called through the Microsoft Copilot SDK. That isn’t GitHub Copilot: the models come from your own Foundry resource, and the app runs without a GitHub account.
+
+## In one minute, for your customer
+
+> GPT-Live is one model for the whole conversation. It listens and talks at the same time, so you can interrupt it like a person. But it doesn’t draw. That’s why a second model reads along and writes stage directions, and the browser turns them into animation. Both work at the same time, and words connect them: the picture changes when the word is said.
+
+Next: [how a conversation flows](./conversation.mdx) and [how the pictures are made](./pictures.mdx).

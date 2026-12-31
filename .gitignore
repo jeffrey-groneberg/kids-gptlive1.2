@@ -1,0 +1,19 @@
+# Settings and secrets of your own environment
+.azure/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Build output
+node_modules/
+target/
+dist/
+.astro/
+
+# Data of the running app
+data/
+
+.DS_Store

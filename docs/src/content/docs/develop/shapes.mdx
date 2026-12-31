@@ -1,0 +1,103 @@
+---
+title: Add shapes to the library
+description: Teach the director a new shape. Describe it, let the image model paint it, and write down what can be seen.
+---
+
+import {Steps, TabItem, Tabs} from '@astrojs/starlight/components';
+import ShapePoints from '../../../components/ShapePoints.astro';
+
+The app comes with 240 finished shapes, from alien to zebra. The director uses them whenever one fits, because they look best and are there at once. This page shows how you add your own.
+
+## Do you need a new one?
+
+Often you don’t. If no shape fits, the director helps itself:
+
+- **It builds simple things** from balls, beams and tubes.
+- **It orders a new sculpture** during the conversation. That takes about 15 seconds, and the app keeps it for the next time.
+
+A shape of your own is worth it if people will ask for it often, if it has to be there at once, or if you want to check how it looks.
+
+## Add a shape
+
+You need the repository, a [setup for running the app locally](../getting-started/run-locally.mdx), and the image model from it. As an example, we add an axolotl. It’s shape number 240 now.
+
+<Steps>
+
+1. **Describe it.** Open `app/src/main/resources/shapes/shapes.json` and add an entry at the end of the list:
+
+   ```json
+   {
+     "id": "axolotl",
+     "look": "an axolotl in side view, feathery gills, long tail",
+     "seen": "",
+     "points": {}
+   }
+   ```
+
+   | Field | What it says | Who reads it |
+   | --- | --- | --- |
+   | `id` | An English name in lower case, with hyphens. The picture gets the same name | The director, to choose the shape |
+   | `look` | What to paint: a single thing, from which side, in which pose | The image model |
+   | `seen` | What can really be seen in the picture | The director |
+   | `points` | Where its parts are | The director and the page |
+
+2. **Let the image model paint it.** Stop the app if it’s running, then:
+
+   <Tabs syncKey="system">
+     <TabItem label="macOS and Linux">
+       ```bash
+       export FOUNDRY_RESOURCE=$(azd env get-value FOUNDRY_RESOURCE)
+       export ASSIST_IMAGE_DEPLOYMENT=$(azd env get-value ASSIST_IMAGE_DEPLOYMENT)
+       ./mvnw -pl app spring-boot:run -Dspring-boot.run.profiles=paint-shapes
+       ```
+     </TabItem>
+     <TabItem label="Windows">
+       ```powershell
+       $env:FOUNDRY_RESOURCE = azd env get-value FOUNDRY_RESOURCE
+       $env:ASSIST_IMAGE_DEPLOYMENT = azd env get-value ASSIST_IMAGE_DEPLOYMENT
+       .\mvnw.cmd -pl app spring-boot:run "-Dspring-boot.run.profiles=paint-shapes"
+       ```
+     </TabItem>
+   </Tabs>
+
+   This paints every shape in the list that has no picture yet, and then stops. A picture takes about 15 seconds and costs about 1.5 cents. It’s in the same folder afterwards, here `axolotl.png`.
+
+3. **Look at it.** If you don’t like it, delete the file, change `look` and paint again. The outline matters most, because it becomes the outline of the liquid. A child should recognize it from the outline alone.
+
+4. **Write down what can be seen.** The director never sees the picture. It only knows the name, `seen` and the names of the points. So write what counts in a scene, above all which way the thing faces:
+
+   ```json
+   "seen": "Side view, faces left, smiling, feathery gills, long flat tail",
+   "points": {
+     "eye": [-0.761, 0.126],
+     "mouth": [-0.891, 0.017],
+     "gills": [-0.218, 0.176],
+     "tail": [0.723, 0.084]
+   }
+   ```
+
+   With points, the director can write “the bubble comes out of the mouth” instead of guessing a position. They are optional.
+
+5. **Test it.** `./mvnw verify` checks that every shape has a picture, a description and valid points. Then start the app and ask for it: “Zeig mir einen Axolotl!”
+
+</Steps>
+
+<ShapePoints />
+
+## Use your own picture
+
+You can also put a picture there yourself. It needs the name of the `id`, 512 × 512 pixels, a transparent background, and a white or light gray object with soft light from the upper left. The outline becomes the form, and light and shadow become the surface. Colors are lost, because the director chooses them.
+
+Only use pictures that you’re allowed to use. Protected characters and other companies’ brands don’t belong in the library.
+
+## Keep what the app has learned
+
+Shapes that the app ordered itself are only in the database of that installation. To make one of them part of the library, open `http://localhost:8080/api/shapes/platypus/picture` with its name, save the picture in the folder, and add an entry as above. On your own computer, this lists their names:
+
+```bash
+sqlite3 data/assist.db "select id, look from learned_shape"
+```
+
+## How many are too many?
+
+The director reads the whole list with every request. The 240 entries are almost half of its instructions. They come from the cache, so a few dozen more hardly matter. For several hundred, measure the time until the first picture in the [workbook](../operate/sessions-and-costs.md) before and after.

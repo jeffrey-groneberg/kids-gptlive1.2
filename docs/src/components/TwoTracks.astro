@@ -1,0 +1,423 @@
+---
+/** The two models at work on one question: the video, what both do at each moment, and the words that connect them. */
+const length = 14.17;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Every word gets the second in which it is heard. A cue word starts something on the screen. */
+const spoken = (who: string, from: number, until: number, text: string, begins: number, pace: number, cue = '') => ({
+  who, from, until, words: text.split(' ').map((word, i) => ({word, second: (begins + i * pace).toFixed(2), isCue: cue !== '' && word.startsWith(cue)})),
+});
+const sentences = [
+  spoken('Child', 0, 3.19, 'What does a caterpillar turn into?', 0.5, 0.24),
+  spoken('Voice', 3.19, 5.85, 'First, it eats until it is full.', 3.19, 0.38),
+  spoken('Voice', 5.85, 9.65, 'Then it becomes a chrysalis and rests for a while.', 5.85, 0.38, 'chrysalis'),
+  spoken('Voice', 9.65, length, 'And then a butterfly comes out!', 9.65, 0.38, 'butterfly'),
+];
+
+const cues = [[3.84, 'caterpillar'], [7.49, 'chrysalis'], [10.91, 'butterfly']] as const;
+
+const steps = [
+  [0.5, 'The child asks', 'The voice hears the sound itself. The director reads the words as soon as they’re recognized.'],
+  [2.09, 'The director writes', 'Its script arrives line by line. Every line is checked and shown at once, so the caterpillar is there before the script is finished.'],
+  [3.19, 'The voice answers', 'It doesn’t wait for the director, and it doesn’t know the script.', 5.2],
+  [7.37, '“chrysalis” is a cue', 'The director has tied the second picture to this word. The page holds it back until the voice says it.', 8.5],
+  [10.79, '“butterfly” is the next', 'If the voice uses a different word, the picture can still follow at the end of the sentence.', 12.5],
+] as const;
+
+const at = (second: number) => `${(second / length * 100).toFixed(2)}%`;
+---
+
+<figure class="tracks not-content" data-tracks>
+  <div class="picture">
+    <video src={`${base}/caterpillar.mp4`} poster={`${base}/caterpillar.jpg`} width="1280" height="720" muted loop playsinline preload="metadata"
+      aria-label="A green liquid caterpillar turns into a chrysalis and then into an orange butterfly."></video>
+    <button class="play" type="button" data-play>Play</button>
+  </div>
+
+  <div class="said">
+    {sentences.map(sentence => (
+      <p data-from={sentence.from} data-until={sentence.until} class:list={{'is-now': sentence.from === 0}}>
+        <span class="who">{sentence.who}</span>
+        <span class="words">{sentence.words.map(({word, second, isCue}) => <><span data-at={second} class:list={{hit: isCue}}>{word}</span>{' '}</>)}</span>
+      </p>
+    ))}
+  </div>
+
+  <div class="board" aria-hidden="true">
+    <div class="name"><b>GPT-Live-1.2</b><span>listens and talks</span></div>
+    <div class="lane" data-seek>
+      <i class="bar listens" style={`left:${at(0.5)};width:${at(1.44)}`}>listens</i>
+      <i class="bar talks" style={`left:${at(3.19)};width:${at(9.06)}`}>talks</i>
+    </div>
+    <div class="name"><b>GPT-6.2 Sol</b><span>directs the picture</span></div>
+    <div class="lane" data-seek>
+      <i class="bar writes" style={`left:${at(2.09)};width:${at(3.45)}`}>writes</i>
+      {cues.map(([second, thing]) => <i class="cue" data-at={second} style={`left:${at(second)}`}><span>{thing}</span></i>)}
+    </div>
+    <div class="time"><i class="needle"></i></div>
+  </div>
+
+  <ol class="steps">
+    {steps.map(([second, title, text, still]) => (
+      <li><button type="button" data-step={second} data-still={still ?? second}><b>{title}</b><span>{text}</span></button></li>
+    ))}
+  </ol>
+
+  <figcaption>The app’s real renderer draws this scene. Script and timing are written by hand for this page, so that everybody sees the same. Choose a step to jump to it.</figcaption>
+</figure>
+
+<style>
+  .tracks {
+    container-type: inline-size;
+    margin: 1.5rem 0 2.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--porcelain);
+  }
+
+  .picture {
+    position: relative;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .play {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.25rem;
+    min-width: 5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 2rem;
+    background: var(--night-deep);
+    color: inherit;
+    font: 700 0.875rem/1.2 var(--display);
+    cursor: pointer;
+  }
+
+  .play:hover {
+    background: var(--director);
+    color: var(--night-deep);
+  }
+
+  .tracks :is(button, .lane):focus-visible {
+    outline: 3px solid var(--cue);
+    outline-offset: -3px;
+  }
+
+  .said {
+    display: grid;
+    padding: 0.5rem 1.25rem 1.5rem;
+    text-align: center;
+  }
+
+  .said p {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    margin: 0;
+  }
+
+  .said .is-now {
+    visibility: visible;
+  }
+
+  .who {
+    display: block;
+    color: #c3cbe6;
+    font-size: 0.9375rem;
+  }
+
+  .words {
+    display: block;
+    font: 700 clamp(1.375rem, 4.2vw, 2rem)/1.3 var(--display);
+  }
+
+  .words [data-at] {
+    opacity: 0.4;
+    transition: opacity 0.12s;
+  }
+
+  .words .is-over {
+    opacity: 1;
+  }
+
+  .words .hit.is-over {
+    color: var(--cue);
+  }
+
+  .board {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .name b,
+  .name span {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .name b {
+    font-family: var(--display);
+  }
+
+  .name span {
+    color: #c3cbe6;
+    font-size: 0.8125rem;
+  }
+
+  .lane {
+    position: relative;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    background: rgb(255 255 255 / 8%);
+    cursor: pointer;
+  }
+
+  .bar,
+  .cue,
+  .needle {
+    position: absolute;
+    font-style: normal;
+  }
+
+  .bar {
+    top: 0.5rem;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    font: 700 0.8125rem/1.5rem var(--display);
+    white-space: nowrap;
+  }
+
+  .listens {
+    overflow: visible;
+    background: rgb(255 255 255 / 28%);
+  }
+
+  .talks {
+    background: var(--porcelain);
+    color: var(--night);
+  }
+
+  .writes {
+    padding: 0 0.25rem;
+    background: #3f63b8;
+  }
+
+  .cue {
+    top: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    margin-left: -0.5rem;
+    border: 2px solid var(--cue);
+    border-radius: 50%;
+    background: var(--night);
+  }
+
+  .cue.is-over {
+    background: var(--cue);
+  }
+
+  .cue span {
+    position: absolute;
+    top: -0.25rem;
+    left: 1.2rem;
+    color: var(--cue);
+    font: 700 0.875rem/1.25rem var(--display);
+  }
+
+  .time {
+    position: absolute;
+    inset: -0.25rem 1.25rem 1rem 11.75rem;
+    pointer-events: none;
+  }
+
+  .needle {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--part, 0) * 100%);
+    width: 2px;
+    background: var(--porcelain);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    list-style: none;
+  }
+
+  .steps li + li {
+    border-left: 1px solid rgb(255 255 255 / 14%);
+  }
+
+  .steps button {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 0.875rem 1rem 1.125rem;
+    border: 0;
+    background: none;
+    color: #d7ddf0;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .steps b {
+    margin-bottom: 0.25rem;
+    color: var(--porcelain);
+    font: 700 1rem/1.3 var(--display);
+  }
+
+  .steps button:hover {
+    background: rgb(255 255 255 / 7%);
+  }
+
+  .steps .is-now {
+    background: var(--night-deep);
+  }
+
+  .steps .is-now b {
+    color: var(--cue);
+  }
+
+  figcaption {
+    padding: 0.875rem 1.25rem;
+    background: var(--night-deep);
+    color: #c3cbe6;
+    font-size: 0.8125rem;
+  }
+
+  @container (max-width: 60rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .steps li + li {
+      border-top: 1px solid rgb(255 255 255 / 14%);
+      border-left: 0;
+    }
+
+    .steps button {
+      display: grid;
+      grid-template-columns: 12.5rem 1fr;
+      gap: 0 1rem;
+      align-items: baseline;
+      padding: 0.625rem 1.25rem 0.75rem;
+    }
+  }
+
+  @container (max-width: 34rem) {
+    .board {
+      grid-template-columns: 1fr;
+      gap: 0.375rem;
+    }
+
+    .name + .lane {
+      margin-bottom: 0.5rem;
+    }
+
+    .name b,
+    .name span {
+      display: inline;
+      margin-right: 0.5rem;
+    }
+
+    .time {
+      left: 1.25rem;
+      bottom: 1.5rem;
+    }
+
+    .cue span {
+      font-size: 0.75rem;
+    }
+
+    .steps button {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-tracks]')) {
+    const video = figure.querySelector('video')!;
+    const play = figure.querySelector<HTMLButtonElement>('[data-play]')!;
+    const sentences = [...figure.querySelectorAll<HTMLElement>('[data-from]')];
+    const moments = [...figure.querySelectorAll<HTMLElement>('[data-at]')];
+    const steps = [...figure.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /** Whoever has pressed "Pause" does not want it to go on by itself. */
+    let wanted = !calm;
+    /** Without movement, the last moment tells the most. */
+    let begins = calm;
+    if (calm) video.currentTime = Number(steps.at(-1)!.dataset.still);
+
+    let frame = 0;
+    const show = () => {
+      cancelAnimationFrame(frame);
+      const now = video.currentTime;
+      figure.style.setProperty('--part', String(video.duration ? Math.min(1, now / video.duration) : 0));
+      for (const one of sentences) one.classList.toggle('is-now', now >= Number(one.dataset.from) && now < Number(one.dataset.until));
+      for (const one of moments) one.classList.toggle('is-over', now >= Number(one.dataset.at));
+      const step = steps.findLast(one => now >= Number(one.dataset.step) - 0.02);
+      for (const one of steps) {
+        one.classList.toggle('is-now', one === step);
+        if (one === step) one.setAttribute('aria-current', 'step');
+        else one.removeAttribute('aria-current');
+      }
+      if (!video.paused) frame = requestAnimationFrame(show);
+    };
+
+    const name = () => {
+      play.textContent = video.paused ? 'Play' : 'Pause';
+    };
+    video.addEventListener('play', () => {
+      name();
+      show();
+    });
+    video.addEventListener('pause', name);
+    video.addEventListener('seeked', show);
+
+    play.addEventListener('click', () => {
+      wanted = video.paused;
+      if (begins) video.currentTime = 0;
+      begins = false;
+      if (wanted) void video.play();
+      else video.pause();
+    });
+    for (const step of steps) {
+      step.addEventListener('click', () => {
+        begins = false;
+        // During playback show the change. When paused, show the finished shape.
+        video.currentTime = Number(video.paused ? step.dataset.still : step.dataset.step);
+      });
+    }
+    for (const lane of figure.querySelectorAll<HTMLElement>('[data-seek]')) {
+      lane.addEventListener('click', event => {
+        const {left, width} = lane.getBoundingClientRect();
+        video.currentTime = (event.clientX - left) / width * video.duration;
+      });
+    }
+    new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting && wanted) video.play().catch(() => undefined);
+      else video.pause();
+    }, {threshold: 0.4}).observe(figure.querySelector('.picture')!);
+  }
+</script>

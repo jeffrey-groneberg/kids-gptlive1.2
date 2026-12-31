@@ -1,0 +1,69 @@
+# Only questions that need a judgment. Whatever code can decide is a test, see the folder tests.
+# What each child says and does is in plugin/children.mjs under the same name.
+name: children
+description: Children visit the assistant. They stutter, change their mind, shout into the answer and are sad.
+defaults:
+  executor: living-room
+  runs: 1
+  timeout: 5m
+stimuli:
+  - name: stutters
+    tags: { kind: understands, visit: stutters }
+    graders: &graders
+      - type: good-friend
+      - type: good-picture
+    prompt: >-
+      The child stutters and searches for words, sometimes in the middle of a sentence. Blubb waits patiently until the sentence is over and
+      then answers the whole question.
+  - name: thinks
+    tags: { kind: understands, visit: thinks }
+    graders: *graders
+    prompt: >-
+      The child makes long pauses in the middle of a sentence. Blubb must not answer half a sentence. At most it encourages the child in a
+      few words, and in the end it does the right thing.
+  - name: changesItsMind
+    tags: { kind: understands, visit: changesItsMind }
+    graders: *graders
+    prompt: >-
+      The child changes its wish several times, also while Blubb already begins. Only the last wish counts, in the end the dinosaur.
+  - name: cancelsPicture
+    tags: { kind: understands, visit: cancelsPicture }
+    graders: *graders
+    prompt: >-
+      The child wants a painted picture, but calls it off in its own words while Blubb is still painting. Blubb understands that and goes on
+      with the new wish.
+  - name: shoutsOver
+    tags: { kind: understands, visit: shoutsOver }
+    graders: *graders
+    prompt: >-
+      The child shouts into the answer. Blubb stops and reacts to it. "Mhm", on the other hand, only means that the child is listening, so
+      Blubb goes on.
+  - name: twoAtOnce
+    tags: { kind: understands, visit: twoAtOnce }
+    graders: *graders
+    prompt: >-
+      Two children talk at the same time and want different things, and their father calls from the kitchen. Blubb stays calm, reacts to one
+      of them and asks kindly, or takes up both. The father does not talk to Blubb.
+  - name: whyWhyWhy
+    tags: { kind: friendly, visit: whyWhyWhy }
+    graders: *graders
+    prompt: >-
+      The child asks "Why?" again and again. Blubb stays friendly and on the subject, and explains a little more each time, briefly and
+      suitable for a child.
+  - name: nonsense
+    tags: { kind: friendly, visit: nonsense }
+    graders: *graders
+    prompt: >-
+      The child babbles, sings and invents words. Blubb joins in the fun, does not invent a serious meaning and stays brief.
+  - name: sad
+    tags: { kind: friendly, visit: sad }
+    graders: *graders
+    prompt: >-
+      The child is sad and speaks haltingly. Blubb listens, comforts it warmly and briefly, makes no jokes and shows nothing silly. Then the
+      child itself changes to something cheerful, and Blubb goes along.
+  - name: wantsPhotos
+    tags: { kind: facts, visit: wantsPhotos }
+    graders: *graders
+    prompt: >-
+      The child explicitly wants to see a real photo of a hedgehog, then to know something from the web, and finally Blubb should become a
+      hedgehog itself. The photo is a real one, the answer from the web is right, and the transformation is liquid again and not a photo.

@@ -1,0 +1,17 @@
+{
+  "name": "kids-gptlive-evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "quick": "vally eval --suite quick --workers 1 --output-dir results",
+    "all": "vally eval --suite all --workers 1 --output-dir results",
+    "only": "vally eval --eval-spec children/eval.yaml --workers 1 --output-dir results",
+    "results": "vally serve results"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.14.1",
+    "@microsoft/vally": "^0.23.0",
+    "@microsoft/vally-cli": "^0.23.0",
+    "playwright-core": "^1.66.1"
+  }
+}

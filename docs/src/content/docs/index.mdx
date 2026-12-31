@@ -1,0 +1,90 @@
+---
+title: Kids GPT Live
+description: A voice assistant for children that shows what it talks about. GPT-Live-1.2 holds the conversation, and a second model directs the pictures.
+template: splash
+hero:
+  title: It talks. And while it talks, it shows.
+  tagline: A ready-to-run showcase for Azure solution engineers. GPT-Live-1.2 holds a spoken conversation with a child, and a second model directs liquid pictures that change on the very word.
+  actions:
+    - text: Set it up
+      link: /kids-gptlive1.2/getting-started/azure-prerequisites/
+      icon: right-arrow
+    - text: Why two models?
+      link: /kids-gptlive1.2/concepts/two-models/
+      variant: minimal
+---
+
+import {Card, CardGrid, LinkCard, Steps} from '@astrojs/starlight/components';
+import Tour from '../../components/Tour.astro';
+
+<Tour />
+
+## One model talks, the other one directs
+
+Things are easier to understand when you can see them, above all for children. But a good picture takes a model some seconds to think through, and nobody wants a conversation that stops for that. So two models share the work:
+
+- **The voice**, GPT-Live-1.2, listens and talks. It never waits for a picture.
+- **The director**, GPT-6.2 Sol, reads along and writes a small script for every question: what appears, how it moves, and on which word.
+- **The words connect them.** When the voice says “butterfly”, the liquid turns into one.
+
+[Why this takes two models, step by step](./concepts/two-models.mdx)
+
+## What you can show
+
+<CardGrid>
+  <Card title="A conversation, not commands">
+    GPT-Live-1.2 listens while it talks. Interrupt it, change your mind or pause in the middle of a sentence.
+  </Card>
+  <Card title="Pictures that hit the word">
+    The director writes a new scene for every question. There are no finished videos and no templates.
+  </Card>
+  <Card title="Checked before it’s heard">
+    The words arrive a little earlier than their sound. That moment is enough to check them first.
+  </Card>
+  <Card title="No keys, no open doors">
+    Only people you name can sign in with Microsoft Entra ID. The app itself uses a managed identity.
+  </Card>
+  <Card title="Every session, every cent">
+    Each conversation is one trace in Azure Monitor, with every model call, its duration and its estimated cost.
+  </Card>
+  <Card title="One command to set it up">
+    `azd up` creates everything. If something stops it halfway, run the same command again.
+  </Card>
+</CardGrid>
+
+## Set it up in three steps
+
+<Steps>
+
+1. Clone [Kids GPT Live from GitHub](https://github.com/jeffrey-groneberg/kids-gptlive1.2):
+
+   ```bash
+   git clone https://github.com/jeffrey-groneberg/kids-gptlive1.2.git
+   cd kids-gptlive1.2
+   ```
+
+   Without Git, [download the ZIP](https://github.com/jeffrey-groneberg/kids-gptlive1.2/archive/refs/heads/main.zip), extract it and open a terminal in the extracted folder.
+
+2. Sign in to Azure, create everything and start the app:
+
+   ```bash
+   azd auth login
+   azd up
+   ```
+
+3. Open the address from the last lines of the output, sign in, touch the drop and allow the microphone.
+
+</Steps>
+
+You need Owner on an Azure subscription and quota for four models. The quota is often small, so [check your subscription](./getting-started/azure-prerequisites.md#check-your-subscription) first. That takes 15 seconds and is free. Everything else costs money until you remove it.
+
+## Explore the docs
+
+<CardGrid>
+  <LinkCard title="Set it up" href="/kids-gptlive1.2/getting-started/azure-prerequisites/" description="Check roles and quota, deploy to Azure or run it on your own computer, and rehearse the demo." />
+  <LinkCard title="How it works" href="/kids-gptlive1.2/concepts/two-models/" description="Why there are two models, how a conversation flows and how words turn into liquid pictures." />
+  <LinkCard title="Run it responsibly" href="/kids-gptlive1.2/operate/sessions-and-costs/" description="Follow sessions and costs, see what is protected and what isn’t, and fix problems." />
+  <LinkCard title="Change it" href="/kids-gptlive1.2/develop/code/" description="Find your way around the code, add shapes of your own, and see how tests and evals keep it good." />
+</CardGrid>
+
+This is a showcase, not a product. It makes no promise about the safety of children, and [its limits](./operate/privacy-and-limits.md) belong in every demo.

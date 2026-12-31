@@ -1,0 +1,121 @@
+---
+/** Who does what: three ways from the browser through the app to the models. On a phone they stand below each other. */
+const lanes = [
+  {
+    kind: 'voice', title: 'The conversation',
+    browser: 'Microphone and loudspeaker', there: 'sound', back: 'checked sound and words',
+    app: 'Holds every sound until its words are checked', model: 'gpt-live-1.2', role: 'listens and talks',
+  },
+  {
+    kind: 'director', title: 'The picture',
+    browser: 'Liquid scene that starts on cue words', there: '', back: 'checked elements',
+    app: 'Checks every line of the script and shows it at once', model: 'gpt-6.2-sol', role: 'directs the picture',
+  },
+  {
+    kind: 'helper', title: 'The helpers',
+    browser: 'Photos, links and painted pictures', there: '', back: 'results',
+    app: 'Reads what was meant, paints, searches the web', model: 'gpt-6-luna, MAI-Image-2.7-Flash and Azure AI Content Safety', role: 'check and support',
+  },
+];
+---
+
+<div class="lanes not-content">
+  <div class="heads" aria-hidden="true"><span>Browser</span><span>App, one Java process</span><span>Microsoft Foundry</span></div>
+  {lanes.map(lane => (
+    <section class={lane.kind}>
+      <h3>{lane.title}</h3>
+      <div class="way">
+        <p><span class="place">Browser</span>{lane.browser}</p>
+        <i>{lane.there ? '⇄' : '←'}<span class="for-ears">{lane.there ? `sends ${lane.there}, receives ${lane.back}` : `receives ${lane.back}`}</span></i>
+        <p><span class="place">App</span>{lane.app}</p>
+        <i aria-hidden="true">⇄</i>
+        <p><span class="place">Foundry</span><b>{lane.model}</b><br />{lane.role}</p>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .lanes {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--night);
+    color: var(--porcelain);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .heads,
+  .way {
+    display: grid;
+    grid-template-columns: 1fr 1.75rem 1.15fr 1.75rem 1.15fr;
+    align-items: stretch;
+  }
+
+  .heads {
+    color: #c3cbe6;
+    font-size: 0.875rem;
+  }
+
+  .heads span:nth-child(2) {
+    grid-column: 3;
+  }
+
+  .heads span:nth-child(3) {
+    grid-column: 5;
+  }
+
+  h3 {
+    margin: 0.875rem 0 0.375rem;
+    color: inherit;
+    font-size: 1.0625rem;
+  }
+
+  .way p {
+    margin: 0;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.6rem;
+    background: rgb(255 255 255 / 9%);
+  }
+
+  .way i {
+    align-self: center;
+    font-style: normal;
+    text-align: center;
+  }
+
+  .voice p {
+    background: var(--porcelain);
+    color: var(--night);
+  }
+
+  .director p {
+    background: #3f63b8;
+  }
+
+  .place {
+    display: none;
+  }
+
+  @media (max-width: 45rem) {
+    .heads {
+      display: none;
+    }
+
+    .way {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    .way i {
+      transform: rotate(90deg);
+    }
+
+    .place {
+      display: block;
+      font-size: 0.8125rem;
+      opacity: 0.8;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: kids-gptlive
+requiredVersions:
+  # Older versions reset the settings of the app when they deploy a new image, or explain quota errors poorly.
+  azd: ">= 1.33.0"
+infra:
+  path: infra/azure
+services:
+  app:
+    project: .
+    host: appservice
+    language: docker
+    docker:
+      path: ./Dockerfile
+      # Azure builds the image, so nobody needs Docker on their computer.
+      remoteBuild: true
